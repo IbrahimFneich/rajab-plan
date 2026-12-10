@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة شهر رجب</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<meta name="description" content="خطة يومية لأعمال شهر رجب من المصادر المعتمدة: أعمال كل نهار وليلته، مع علامات إنجاز وعدّادات للأذكار ونصوص الأدعية.">
+<meta name="theme-color" content="#11153A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="رجب">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  /* Milk, honey, night: a night-blue band carries the moon at tonight's phase; the deeds sit on milk white, ruled by hairlines; honey marks what is done. */
+  --milk:#F4F3EC; --paper:#FCFBF6; --ink:#161A3A; --ink2:#5A5E7D; --line:#D9D7C9;
+  --honey:#D7981C; --honey2:#F3E3B5; --on-honey:#2B1D00; --grief:#8E3A4C;
+  --night:#11153A; --night2:#262C6E; --moon:#F5EFD9; --on-night:#EEECDD; --on-night2:#A9ADD2; --honey-n:#EDB84A; --grief-n:#E5A9B6;
+  --display:'Aref Ruqaa','Amiri','Geeza Pro',serif;
+  --ui:'Readex Pro','Geeza Pro','Segoe UI',Tahoma,sans-serif;
+  --naskh:'Amiri','Geeza Pro','Traditional Arabic',serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --milk:#0C0F27; --paper:#151939; --ink:#ECEADB; --ink2:#A3A6C6; --line:#2B305F;
+    --honey:#EBB442; --honey2:#3A3016; --on-honey:#211600; --grief:#E09AAA;
+    --night:#07091B; --night2:#1B2057;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --milk:#0C0F27; --paper:#151939; --ink:#ECEADB; --ink2:#A3A6C6; --line:#2B305F;
+  --honey:#EBB442; --honey2:#3A3016; --on-honey:#211600; --grief:#E09AAA;
+  --night:#07091B; --night2:#1B2057;
+  color-scheme:dark;
+}
+/* the viewer's own choice (the toggle) sets every colour token, so it wins over the system and the host theme */
+:root[data-mode="light"]{
+  --milk:#F4F3EC; --paper:#FCFBF6; --ink:#161A3A; --ink2:#5A5E7D; --line:#D9D7C9;
+  --honey:#D7981C; --honey2:#F3E3B5; --on-honey:#2B1D00; --grief:#8E3A4C;
+  --night:#11153A; --night2:#262C6E;
+  color-scheme:light;
+}
+:root[data-mode="dark"]{
+  --milk:#0C0F27; --paper:#151939; --ink:#ECEADB; --ink2:#A3A6C6; --line:#2B305F;
+  --honey:#EBB442; --honey2:#3A3016; --on-honey:#211600; --grief:#E09AAA;
+  --night:#07091B; --night2:#1B2057;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{position:relative;margin:0;background:var(--milk);color:var(--ink);font:400 15px/1.6 var(--ui);display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--honey);outline-offset:2px;border-radius:6px}
+main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:0}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 32px}
+
+/* the night band */
+.band{background:var(--night);background-image:radial-gradient(170px 130px at 90% 62%,var(--night2),transparent 72%);color:var(--on-night)}
+.band-in{max-width:560px;margin:0 auto;padding:6px 16px 14px;display:grid;grid-template-columns:50px 1fr;column-gap:12px}
+.topline{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--on-night2);min-height:40px}
+.nav{display:inline-flex;align-items:center;gap:2px;min-height:40px;padding:0 4px;text-decoration:none;color:var(--on-night)}
+.nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav[aria-disabled="true"]{opacity:.3}
+.sync{text-align:center;flex:1}
+.thm{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.thm svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.titlebar{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.when{align-self:center;min-width:0}
+.eyebrow{font-size:11.5px;color:var(--honey-n)}
+.when h1{font:700 22px/1.25 var(--display);display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.when .num{font-size:36px;line-height:1;color:var(--moon)}
+.when .hy{font:400 12px var(--ui);color:var(--on-night2)}
+.when .g{font-size:12.5px;line-height:1.65;color:var(--on-night2);margin-top:2px;text-wrap:balance}
+.when .g b{font-weight:500;color:var(--on-night)}
+.moon{align-self:center}
+.moon svg{width:50px;height:50px;display:block}
+.moon .dk{fill:#fff;fill-opacity:.07}
+.moon .lt{fill:var(--moon)}
+.moon .lt.gd{fill:var(--honey-n)}
+.occ{grid-column:1/-1;margin-top:10px;font-size:13.5px;line-height:1.8}
+.occ li::before{content:"✦";margin-inline-end:6px;font-size:11px}
+.occ .b{color:var(--honey-n)}
+.occ .g{color:var(--grief-n)}
+.occ .e{color:var(--on-night)}
+.occ small{color:var(--on-night2);font-size:12px}
+.meter{grid-column:1/-1;margin-top:14px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--on-night2);font-variant-numeric:tabular-nums}
+.meter .bar{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--honey-n);border-radius:2px;transition:width .3s}
+.back{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--honey-n)}
+
+.tip{margin-top:16px;padding:10px 12px;border-inline-start:3px solid var(--honey);background:var(--paper);font-size:13.5px;line-height:1.8}
+
+/* sections and rows */
+.sec{margin-top:26px}
+.sec>h2{font:700 23px/1.25 var(--display);display:flex;align-items:baseline;gap:8px;padding-bottom:7px;border-bottom:1.5px solid var(--ink);text-wrap:balance}
+.sec>h2 small{font:400 12.5px var(--ui);color:var(--ink2);margin-inline-start:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grp>h3{font:600 13px/1.5 var(--ui);color:var(--ink2);padding:14px 0 2px;display:flex;gap:6px;align-items:baseline}
+.grp>h3 b{color:var(--ink);font-weight:600}
+.hint{font-size:12.5px;color:var(--ink2);padding:6px 0 0;line-height:1.7}
+.quote{font:400 19px/2.05 var(--naskh);padding:2px 0 10px}
+.why{font-size:13px;line-height:1.75;color:var(--ink2);padding-top:4px}
+.why b{color:var(--ink);font-weight:600}
+.row{display:flex;align-items:center;border-bottom:1px solid var(--line);min-height:58px}
+.chk{flex:none;width:46px;height:58px;display:grid;place-items:center;margin-inline-start:-8px}
+.body{flex:1;min-width:0;align-self:stretch;padding:9px 0;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.t{font-weight:500;font-size:15.5px;line-height:1.5;display:flex;align-items:center;gap:6px}
+.t svg{flex:none;width:17px;height:17px;stroke:var(--ink2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.m{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.n{flex:none;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;padding-inline-start:8px;color:var(--ink)}
+.n i{font-style:normal;color:var(--ink2);font-weight:400}
+.go{flex:none;width:22px;text-align:center;color:var(--ink2);font-size:18px;line-height:1}
+.row.done .t{color:var(--ink2)}
+.mc{width:30px;height:30px;display:block}
+.mc .tr{fill:none;stroke:var(--ink2);stroke-opacity:.5;stroke-width:2}
+.mc .pg{fill:none;stroke:var(--honey);stroke-width:3;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.mc .ck{fill:none;stroke:var(--on-honey);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.done .mc .tr{fill:var(--honey);stroke:var(--honey);stroke-opacity:1}
+.pop .mc{animation:pop .3s ease-out}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+/* the day tab: the five prayers and the section tabs stay pinned under the band; one section shows at a time */
+.day{min-height:100%}
+.pin{position:sticky;top:0;z-index:2;background:var(--milk);border-bottom:1px solid var(--line)}
+.pin-in{max-width:560px;margin:0 auto;padding:4px 16px 0}
+.mini{display:flex;align-items:center;gap:6px;width:100%;min-height:40px;font-size:12.5px;color:var(--ink2)}
+.mini>span:first-of-type{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini b{font-weight:500;font-variant-numeric:tabular-nums}
+.mini svg,.dot svg,.sects svg{flex:none;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.five{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
+.five:last-child{margin-bottom:10px}
+.dot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:12.5px}
+.dot.done{background:var(--honey);border-color:var(--honey);color:var(--on-honey)}
+.dot.pop{animation:pop .3s ease-out}
+.sects{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:6px}
+.sects button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:60px;border-bottom:3px solid transparent;color:var(--ink2);font-size:13px}
+.sects b{font-weight:500}
+.sects i{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap;padding:0 7px;border-radius:99px}
+.sects [aria-selected="true"]{color:var(--ink);border-bottom-color:var(--honey)}
+.sects [aria-selected="true"] b{font-weight:600}
+.sects .full i{background:var(--honey2);color:var(--ink);font-weight:600}
+.day .sec,.day .tip{margin-top:14px}
+.pick{display:flex;flex-wrap:wrap;gap:4px 18px;padding:8px 0 2px}
+.pick button{min-height:40px;font-size:13.5px;color:var(--ink2);border-bottom:2px solid transparent}
+.pick button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--honey)}
+
+/* month */
+.title{font:700 36px/1.2 var(--display);padding:20px 0 2px}
+.sub{font-size:13px;color:var(--ink2)}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);border-block:1.5px solid var(--ink);margin-top:14px}
+.figs div{padding:10px 0 9px;display:flex;flex-direction:column;gap:2px}
+.figs div+div{border-inline-start:1px solid var(--line);padding-inline-start:12px}
+.figs b{font:700 32px/1.05 var(--display);font-variant-numeric:tabular-nums}
+.figs b i{font:400 13px var(--ui);color:var(--ink2);font-style:normal}
+.figs span{font-size:12px;color:var(--ink2)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;margin-top:18px}
+.wd{font-size:11.5px;color:var(--ink2);text-align:center;padding-bottom:4px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0 5px;text-decoration:none;border-radius:10px;min-width:0}
+.cell .rg{position:relative;width:40px;height:40px;display:grid;place-items:center}
+.cell .rg .mc{position:absolute;inset:0;width:40px;height:40px}
+.cell .rg .ev{position:relative;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cell .rg b{position:relative;font:700 18px/1 var(--display);font-variant-numeric:tabular-nums}
+.cell.full .rg b{color:var(--on-honey)}
+.cell small{font-size:10.5px;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.3}
+.cell .mk{display:flex;gap:3px;height:6px;align-items:center}
+.cell .mk i{width:5px;height:5px;border-radius:50%}
+.mk .b,.key .b{background:var(--honey)}
+.mk .g,.key .g{background:var(--grief)}
+.mk .s,.key .s{background:var(--ink)}
+.mk .f,.key .f{background:none;border:1.5px solid var(--ink2)}
+.cell.now{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12px;color:var(--ink2)}
+.key span{display:inline-flex;align-items:center;gap:5px}
+.key i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.stn a{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.stn b{font:700 22px/1 var(--display);font-variant-numeric:tabular-nums}
+.stn b i{font:400 11px var(--ui);color:var(--ink2);font-style:normal;margin-inline-start:3px}
+.stn span{font-size:14.5px;line-height:1.5}
+.stn small{font-size:12px;color:var(--ink2);white-space:nowrap}
+
+/* more */
+.set{padding:12px 0;border-bottom:1px solid var(--line)}
+.set>label,.set>b{display:block;font-weight:500;font-size:14.5px}
+.set p{font-size:12.5px;color:var(--ink2);line-height:1.7;margin-top:2px}
+.set input[type=date],.set input[type=time]{margin-top:8px;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;max-width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px}
+.seg label{display:inline-flex;align-items:center;min-height:42px;font-size:14px;color:var(--ink2);border-bottom:2px solid transparent;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked+span{color:var(--ink);font-weight:600}
+.seg label:has(input:checked){border-bottom-color:var(--honey)}
+.seg label:has(input:focus-visible){outline:2px solid var(--honey);outline-offset:2px}
+.prose{font-size:13.5px;line-height:1.9;margin-top:10px}
+.prose li{padding:7px 0;border-bottom:1px solid var(--line)}
+.prose a{color:var(--ink);text-underline-offset:3px}
+claude-share{display:block;margin-top:12px}
+.wipe{margin-top:10px;color:var(--grief);border-color:var(--grief)}
+.wipe:not(.ghost){background:var(--grief);color:var(--paper)}
+.wipe:disabled{opacity:.6}
+
+/* tabs */
+.tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-top:1px solid var(--line)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:11.5px;color:var(--ink2);text-decoration:none}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current="page"]{color:var(--ink);font-weight:600}
+.tabs a[aria-current="page"] svg{stroke:var(--honey)}
+
+/* the reading and counting sheet */
+/* a plain overlay inside the page (not <dialog>): it opens the same way in every browser and in-app web view */
+.sheet{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(7,9,27,.62)}
+.sheet[hidden]{display:none}
+.sh-panel{flex:none;width:100%;max-width:560px;max-height:92%;margin:0 auto;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:18px 18px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.3)}
+.sh-head{flex:none;display:flex;align-items:center;gap:8px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.sh-head h3{flex:1;font:700 23px/1.35 var(--display);text-wrap:balance}
+.sh-head button{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:26px;line-height:1;color:var(--ink2);margin-inline-end:-10px}
+.sh-body{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 18px 20px}
+.sh-m{font-size:13px;color:var(--ink2);margin-bottom:8px}
+.how{font-size:14.5px;line-height:1.95}
+.note{font-size:13.5px;line-height:1.8;color:var(--ink2);margin:18px 0 4px;padding-inline-start:10px;border-inline-start:2px solid var(--honey)}
+.dua p{font:400 24px/2.1 var(--naskh)}
+.src,.ref{font-size:12.5px;line-height:1.8;color:var(--ink2);margin-top:16px}
+.ext{display:inline-block;margin-top:14px;font-size:14px;font-weight:500;text-underline-offset:3px}
+.sh-foot{flex:none;padding:10px 16px 16px;border-top:1px solid var(--line)}
+.cta{width:100%;min-height:54px;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:600;font-size:16px;text-align:center}
+.cta.on{background:var(--honey);color:var(--on-honey)}
+.tap{width:100%;min-height:118px;border-radius:18px;background:var(--honey2);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tap b{font:700 50px/1.15 var(--display);font-variant-numeric:tabular-nums}
+.tap small{font-size:13px;color:var(--ink2)}
+.tap:active{transform:scale(.985)}
+.tap.full{background:var(--honey);color:var(--on-honey)}
+.tap.full small{color:var(--on-honey)}
+.padrow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:8px}
+.padrow button{min-height:46px;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;touch-action:manipulation;direction:ltr}   /* so +10 and −1 keep their sign in front */
+/* a prayer as a card: how many rak'ahs, what to recite, what follows, the reward */
+.sh-body h4,.sh-body h5,.sh-body ol{margin:0;padding:0;list-style:none}
+.p-hero{display:flex;align-items:flex-end;gap:14px;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.p-big{display:flex;align-items:baseline;gap:8px}
+.p-big b{font:700 64px/.9 var(--display);font-variant-numeric:tabular-nums}
+.p-big span{font:700 22px var(--display)}
+.p-hero ul{margin-inline-start:auto;text-align:end;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.sh-body .p-h{display:flex;align-items:center;gap:6px;font:600 13px/1.5 var(--ui);color:var(--ink2);margin:18px 0 6px}
+.p-h svg,.p-fold summary svg,.p-pos svg,.p-link svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.p-sets{display:grid;gap:10px}
+.p-sets.two{grid-template-columns:1fr 1fr}
+.p-set{border:1px solid var(--line);border-radius:14px;padding:10px 12px 6px;min-width:0}
+.p-set h5{font:700 17px/1.3 var(--display);margin-bottom:2px}
+.p-rec li{display:flex;align-items:center;gap:8px;min-height:44px;border-top:1px solid var(--line)}
+.p-rec li:first-child{border-top:0}
+.p-nms{flex:1;min-width:0;font:500 15px/2.4 var(--ui)}
+.p-su{display:inline;font:inherit;padding:9px 0;text-decoration:underline;text-decoration-color:var(--honey);text-decoration-thickness:1.5px;text-underline-offset:6px}
+.p-x{flex:none;display:inline-block;font:600 14px var(--ui);font-variant-numeric:tabular-nums;direction:ltr;min-width:40px;text-align:center;padding:2px 8px;border-radius:99px;background:var(--honey2);color:var(--ink)}
+.p-rep{font-size:12.5px;line-height:1.8;color:var(--ink2);margin-top:8px}
+/* a wird: two figures side by side (what is read, what is said), and the recitations as tiles */
+.p-hero.w{align-items:stretch;gap:12px}
+.p-hero.w>div{flex:1;min-width:0}
+.p-hero.w>div+div{padding-inline-start:12px;border-inline-start:1px solid var(--line)}
+.p-hero.w small{display:block;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.p-hero.w .p-big b{font-size:52px}
+.p-hero.w .p-big span{font-size:19px}
+.sh-body .p-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
+.p-tiles .p-su{display:flex;align-items:center;gap:6px;width:100%;min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--milk);font:500 15px/1.5 var(--ui);text-decoration:none}
+.p-tiles .p-su::after{content:"‹";margin-inline-start:auto;color:var(--ink2);font-size:17px}
+.p-h .p-x{margin-inline-end:auto}
+.p-pos .p-x{margin-inline-start:4px}
+.p-pos+.p-tiles{margin-top:10px}
+.p-after li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.p-after li:first-child{border-top:0}
+.p-dz{flex:1;min-width:0}
+.p-dz p{font:400 19px/1.9 var(--naskh)}
+.p-dz .p-nms{font:500 15px/2.4 var(--ui)}
+.p-dz small{display:block;font:400 12px/1.6 var(--ui);color:var(--ink2)}
+.p-rw{display:flex;gap:10px;margin-top:18px;padding:12px;border-radius:14px;background:var(--honey2)}
+.p-rw svg{width:22px;height:22px;flex:none;margin-top:6px;fill:var(--honey)}
+.p-rw p{font:400 18px/1.95 var(--naskh)}
+.p-rw small{display:block;font:500 12px var(--ui);color:var(--ink2);margin-bottom:2px}
+.p-fold{border-top:1px solid var(--line);margin-top:14px}
+.p-fold+.p-fold{margin-top:0}
+.p-fold summary{min-height:46px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;cursor:pointer;list-style:none}
+.p-fold summary::-webkit-details-marker{display:none}
+.p-fold summary::after{content:"‹";margin-inline-start:auto;color:var(--ink2);font-size:18px;transform:rotate(-90deg)}
+.p-fold[open] summary::after{transform:rotate(90deg)}
+.p-fold .ref{margin-top:0;padding-bottom:12px}
+.cta.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink);min-height:46px;font-size:15px}
+.sh-foot .cta+.cta{margin-top:8px}
+/* the same prayer, one step at a time */
+.p-top{display:flex;justify-content:space-between;margin:-10px 0 4px}
+.p-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:13px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.sh-foot .p-link{display:flex;margin:4px auto 0}
+.p-steps{display:flex;gap:6px;margin-bottom:14px}
+.p-steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.p-steps i.on{background:var(--honey)}
+.p-now{display:flex;align-items:center;gap:14px}
+.p-ring{width:92px;height:92px;flex:none}
+.p-tr{fill:none;stroke:var(--line);stroke-width:7}
+.p-pg{fill:none;stroke:var(--honey);stroke-width:7;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.p-ring text{font:700 24px var(--display);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.p-now small{display:block;font-size:12.5px;color:var(--ink2)}
+.p-now p{font:700 24px/1.3 var(--display)}
+.p-pos{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--ink2)}
+.p-say{text-align:center;padding:8px 0 4px}
+/* a surah or verse, as a popup over the sheet */
+.qp{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px;background:rgba(7,9,27,.6)}
+.qp[hidden]{display:none}
+.qp-card{flex:none;width:100%;max-width:520px;max-height:100%;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 10px 50px rgba(0,0,0,.4)}
+.qp-h{flex:none;display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.qp-h div{flex:1;min-width:0}
+.qp-h h3{font:700 23px/1.3 var(--display)}
+.qp-h small{font-size:12px;color:var(--ink2)}
+.qp-h button{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:26px;line-height:1;color:var(--ink2);margin-inline-end:-10px}
+.qp-b{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:6px 18px 14px}
+.q-bas{font:400 21px/2.1 var(--naskh);text-align:center;color:var(--ink2)}
+.q-v{font:400 25px/2.25 var(--naskh);border-bottom:1px solid var(--line)}
+.q-vn{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:50%;border:1px solid var(--honey);font:500 11px/1 var(--ui);vertical-align:middle;direction:ltr;margin-inline:2px}
+.q-tz{font-size:11.5px;color:var(--ink2);margin-top:10px}
+.q-tz a{color:inherit}
+.qp-f{flex:none;display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line)}
+.qp-f .cta{flex:1;min-height:50px;font-size:15px}
+.q-pv{flex:none;min-width:74px;border:1.5px solid var(--ink);border-radius:14px;font-size:14px;text-align:center}
+.q-rp{flex:none;min-width:86px;border-radius:14px;background:var(--honey2);direction:ltr;text-align:center;font-variant-numeric:tabular-nums;touch-action:manipulation}
+.q-rp b{font:700 22px var(--display)}
+@media (prefers-reduced-motion:reduce){.pop .mc,.dot.pop{animation:none}.meter .bar i{transition:none}.tap:active{transform:none}}
+</style>
+<script>try{var m=localStorage.getItem('rajab1448-theme');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+</head>
+<body>
+<main id="app" tabindex="-1"></main>
+<nav class="tabs" aria-label="أقسام الصفحة">
+  <a href="#today" data-v="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3.5a9 9 0 1 0 4.2 11.6A7 7 0 0 1 16.5 3.5z"/></svg>اليوم</a>
+  <a href="#month" data-v="month"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>الشهر</a>
+  <a href="#awrad" data-v="awrad"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10.5" r="7" stroke-width="3" stroke-dasharray="0.1 4.3"/><path d="M12 17.5V22"/></svg>الأوراد</a>
+  <a href="#about" data-v="about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>المزيد</a>
+</nav>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden>
+  <div class="sh-panel">
+    <div class="sh-head"><h3 id="sh-t"></h3><button type="button" data-act="close" aria-label="إغلاق">×</button></div>
+    <div class="sh-body" id="sh-b"></div>
+    <div class="sh-foot" id="sh-f"></div>
+  </div>
+  <div id="qp" class="qp" hidden>
+    <div class="qp-card" role="dialog" aria-modal="true" aria-labelledby="qp-t">
+      <div class="qp-h"><div><h3 id="qp-t"></h3><small id="qp-s"></small></div><span id="qp-n"></span><button type="button" data-act="qx" aria-label="إغلاق">×</button></div>
+      <div class="qp-b" id="qp-b"></div>
+      <div class="qp-f" id="qp-f"></div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="texts">{"tasbih":["سُبْحَانَ الإِلٰهِ ٱلْجَلِيلِ","سُبْحَانَ مَنْ لا يَنْبَغِي ٱلتَّسْبِيحُ إِلاَّ لَهُ","سُبْحَانَ ٱلأَعَزِّ ٱلأَكْرَمِ","سُبْحَانَ مَنْ لَبِسَ ٱلْعِزَّ وَهُوَ لَهُ أَهْلٌ"],"ist100":["أَسْتَغْفِرُ ٱللَّهَ ٱلَّذِي لاَ إِلٰهَ إِلاَّ هُوَ","وَحْدَهُ لا شَرِيكَ لَهُ","وَأَتُوبُ إِلَيْهِ"],"ist70":["أَسْتَغْفِرُ ٱللَّهَ وَأَتُوبُ إِلَيْهِ","اَللَّهُمَّ ٱغْفِرْ لِي وَتُبْ عَلَيَّ"],"arjuhu":["يَا مَنْ أَرْجُوهُ لِكُلِّ خَيْرٍ","وآمَنُ سَخَطَهُ عِنْدَ كُلِّ شَرٍّ","يَا مَنْ يُعْطِي ٱلْكَثِيرَ بِٱلْقَلِيلِ","يَا مَنْ يُعْطِي مَنْ سَأَلَهُ","يَا مَنْ يُعْطي مَنْ لَمْ يَسْأَلْهُ وَمَنْ لَمْ يَعْرِفْهُ","تَحَنُّناً مِنْهُ وَرَحْمَةً","أَعْطِنِي بِمَسْأَلتِي إِيَّاكَ جَمِيعَ خَيْرِ ٱلدُّنْيَا","وَجَمِيعَ خَيْرِ ٱلآخِرَةِ","وَٱصْرِفْ عَنّي بِمَسْأَلَتي إِيَّاكَ","جَميعَ شَرِّ ٱلدُّنْيا وَشَرِّ ٱلآخِرَة","فَإِنَّهُ غَيْرُ مَنْقُوصٍ مَا أَعْطَيْتَ","وَزِدْنِي مِنْ فَضْلِكَ يَا كَرِيمُ"],"arjuhu2":["يَا ذَاَ ٱلْجَلالِ وَٱلإِكْرَامِ","يَا ذَاَ ٱلنَّعْمَاءِ وَٱلْجُودِ","يَا ذَاَ ٱلْمَنِّ وَٱلطَّوْلِ","حَرِّمْ شَيْبَتِي عَلَىٰ ٱلنَّارِ"],"malik":["اللَّهُمَّ إنِّي أَسْأَلُكَ بِأَنَّكَ مَلِكٌ","وَأَنَّكَ عَلَىٰ كُلِّ شَيْءٍ مُقْتَدِرٌ","وَأَنَّكَ مَا تَشَاءُ مِنْ أَمْرٍ يَكُونُ","اللَّهُمَّ إِنِّي أَتَوَجَّهُ إِلَيْكَ بِنَبِيِّكَ مُحَمَّدٍ","نَبِيِّ ٱلرَّحْمَةِ صَلَّىٰ ٱللَّهُ عَلَيْهِ وَآلِهِ","يَا مُحَمَّدُ","يَا رَسُولَ ٱللَّهِ","إِنِّي أَتَوَجَّهُ بِكَ إِلَىٰ ٱللَّهِ رَبِّكَ وَرَبِّي","لِيُنْجِحَ لِي بِكَ طَلِبَتِي","اللَّهُمَّ بِنَبِيِّكَ مُحَمَّدٍ","وَٱلأَئِمَّةِ مِنْ أَهْلِ بَيْتِهِ","صَلَّىٰ ٱللَّهُ عَلَيْهِ وَعَلَيْهِمْ","أَنْجِحْ طَلِبَتِي"],"d1":["يَا مَنْ يَمْلِكُ حَوَائِجَ ٱلسَّائِلِينَ","وَيَعْلَمُ ضَمِيرَ ٱلصَّامِتِينَ","لِكُلِّ مَسْأَلَةٍ مِنْكَ سَمْعٌ حَاضِرٌ","وَجَوَابٌ عَتِيدٌ","اَللَّهُمَّ وَمَوَاعِيدُكَ ٱلصَّادِقَةُ","وَأَيَادِيكَ ٱلْفَاضِلَةُ","وَرَحْمَتُكَ ٱلْوَاسِعَةُ","فَأَسْأَلُكَ أَنْ تُصَلِّيَ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ","وَأَنْ تَقْضِيَ حَوَائِجِي لِلدُّنْيَا وَٱلآخِرَةِ","إنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ"],"d2":["خَابَ ٱلْوَافِدُونَ عَلَىٰ غَيْرِكَ","وَخَسِرَ ٱلْمُتَعَرِّضُونَ إِلاَّ لَكَ","وَضَٱعَ الْمُلِمُّونَ إِلاَّ بِكَ","وَأَجْدَبَ ٱلْمُنْتَجِعُونَ إِلاَّ مَنِ ٱنْتَجَعَ فَضْلَكَ","بَابُكَ مَفْتُوحٌ لِلرَّاغِبِينَ","وَخَيْرُكَ مَبْذُولٌ لِلطَّالِبِينَ","وَفَضْلُكَ مُبَاحٌ لِلسَّائِلِينَ","وَنَيْلُكَ مُتَاحٌ لِلآمِلِينَ","وَرِزْقُكَ مَبْسُوطٌ لِمَنْ عَصَاكَ","وَحِلْمُكَ مُعْتَرِضٌ لِمَنْ نَاوَاكَ","عَادَتُكَ ٱلإِحْسَانُ إلَىٰ ٱلْمُسِيئِينَ","وَسَبِيلُكَ ٱلإِبْقَاءُ عَلَىٰ ٱلْمُعْتَدِينَ","اَللَّهُمَّ فَٱهْدِنِي هُدَىٰ ٱلْمُهْتَدِينَ","وَٱرْزُقْنِي ٱجْتِهَادَ ٱلْمُجْتَهِدِينَ","وَلاَ تَجْعَلْنِي مِنَ ٱلْغَافِلِينَ ٱلْمُبْعَدِينَ","وَٱغْفِرْ لِي يَوْمَ ٱلدِّينِ"],"d3":["اَللَّهُمَّ إنّي أَسْأَلُكَ صَبْرَ ٱلشَّاكِرِينَ لَكَ","وَعَمَلَ ٱلْخَائِفِينَ مِنْكَ","وَيَقِينَ ٱلْعَابِدِينَ لَكَ","اَللَّهُمَّ أَنْتَ ٱلْعَلِيُّ ٱلْعَظِيمُ","وَأَنَا عَبْدُكَ ٱلْبَائِسُ ٱلْفَقِيرُ","أَنْتَ ٱلْغَنِيُّ ٱلْحَمِيدُ","وَأَنَا ٱلْعَبْدُ ٱلذَّلِيلُ","اَللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِهِ","وَٱمْنُنْ بِغِنَاكَ عَلَىٰ فَقْرِي","وَبِحِلْمِكَ عَلَىٰ جَهْلِي","وَبِقُوَّتِكَ عَلَىٰ ضَعْفِي","يَا قَوِيُّ يَا عَزِيزُ","اَللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِهِ","ٱلأَوْصِيَاءِ ٱلْمَرْضِيِّينَ","وَٱكْفِنِي مَا أَهَمَّنِي مِنْ أَمْرِ ٱلدُّنْيَا وَٱلآخِرَةِ","يَا أَرْحَمَ ٱلرَّاحِمِينَ"],"d4":["اَللَّهُمَّ يَا ذَاَ ٱلْمِنَنِ ٱلسَّابِغَةِ","وَٱلآلاَءِ ٱلْوَازِعَةِ","وَٱلرَّحْمَةِ ٱلْوَاسِعَةِ","وَٱلْقُدْرَةِ ٱلْجَامِعَةِ","وَٱلنِّعَمِ ٱلْجَسِيمَةِ","وَٱلْمَوَاهِبِ ٱلْعَظِيمَةِ","وَٱلأَيَادِي ٱلْجَمِيلَةِ","وَٱلْعَطَايَا ٱلْجَزِيلَةِ","يَا مَنْ لا يُنْعَتُ بِتَمْثِيلٍ","وَلاَ يُمَثَّلُ بِنَظِيرٍ","وَلاَ يُغْلَبُ بِظَهِيرٍ","يَا مَنْ خَلَقَ فَرَزَقَ","وَأَلْهَمَ فَأَنْطَقَ","وَٱبْتَدَعَ فَشَرَعَ","وَعَلاَ فَٱرْتَفَعَ","وَقَدَّرَ فَأَحْسَنَ","وَصَوَّرَ فَأَتْقَنَ","وَٱحْتَجَّ فَأَبْلَغَ","وَأَنْعَمَ فَأَسْبَغَ","وَأَعْطَىٰ فَأَجْزَلَ","وَمَنَحَ فَأَفْضَلَ","يَا مَنْ سَمَا فِي ٱلْعِزِّ","فَفَاتَ نَوَاظِرَ ٱلأَبْصَارِ","وَدَنَا فِي ٱللُّطْفِ","فَجَازَ هَوَاجِسَ ٱلأَفْكَارِ","يَا مَنْ تَوَحَّدَ بِٱلْمُلْكِ","فَلاَ نِدَّ لَهُ فِي مَلَكُوتِ سُلْطَانِهِ","وَتَفَرَّدَ بِٱلآلاَءِ وَٱلْكِبْرِيَاءِ","فَلاَ ضِدَّ لَهُ فِي جَبَرُوتِ شَأْنِهِ","يَا مَنْ حَارَتْ فِي كِبْرِيَاءِ هَيْبَتِهِ دَقَائِقُ لَطَائِفِ ٱلأَوْهَامِ","وَٱنْحَسَرَتْ دُونَ إِدْرَاكِ عَظَمَتِهِ خَطَائِفُ أَبْصَارِ ٱلأَنَامِ","يَا مَنْ عَنَتِ ٱلْوُجُوهُ لِهَيْبَتِهِ","وَخَضَعَتِ ٱلرِّقَابُ لِعَظَمَتِهِ","وَوَجِلَتِ ٱلْقُلُوبُ مِنْ خِيفَتِهِ","أَسْأَلُكَ بِهٰذِهِ ٱلْمِدْحَةِ ٱلَّتِي لا تَنْبَغِي إِلاَّ لَكَ","وَبِمَا وَأَيْتَ بِهِ عَلَىٰ نَفْسِكَ لِدَاعِيكَ مِنَ ٱلْمُؤْمِنِينَ","وَبِمَا ضَمِنْتَ ٱلإِجَابَةَ فِيهِ عَلَىٰ نَفْسِكَ لِلدَّاعِينَ","يَا أَسْمَعَ ٱلسَّامِعِينَ","وَأَبْصَرَ ٱلنَّاظِرِينَ","وَأَسْرَعَ ٱلْحَاسِبِينَ","يَا ذَاَ ٱلْقُوَّةِ ٱلْمَتِينَ","صَلِّ عَلَىٰ مُحَمَّدٍ خَاتَمِ ٱلنَّبِيِّينَ وَعَلَىٰ أَهْلِ بَيْتِهِ","وَٱقْسِمْ لِي فِي شَهْرِنَا هٰذَا خَيْرَ مَا قَسَمْتَ","وَٱحْتِمْ لِي فِي قَضَائِكَ خَيْرَ مَا حَتَمْتَ","وَٱخْتِمْ لِي بَٱلسَّعَادَةِ فِيمَنْ خَتَمْتَ","وَأَحْيِنِي مَا أَحْيَيْتَنِي مَوْفُوراً","وَأَمِتْنِي مَسْرُوراً وَمَغْفُوراً","وَتَوَلَّ أَنْتَ نَجَاتِي مِنْ مُسَاءَلَةِ ٱلبَرْزَخِ","وَٱدْرأْ عَنِّي مُنكَراً وَنَكِيراً","وَأَرِ عَيْنِي مُبَشِّراً وَبَشِيراً","وَٱجْعَلْ لِي إِلَىٰ رِضْوَانِكَ وَجِنَانِكَ مَصِيراً","وَعَيْشاً قَرِيراً","وَمُلْكاً كَبِيراً","وَصَلِّ عَلَىٰ مُحَمَّدٍ وَآلِهِ كَثِيراً"],"d5":["اَللَّهُمَّ إنِّي أَسْأَلُكَ بِمَعَانِي جَمِيعِ مَا يَدْعُوكَ بِهِ وُلاةُ أَمْرِكَ","ٱلْمَأْمُونُونَ عَلَىٰ سِرِّكَ","ٱلْمُسْتَبْشِرُونَ بأَمْرِكَ","ٱلْوَاصِفُونَ لِقُدْرَتِكَ","ٱلْمُعْلِنُونَ لِعَظَمَتِكَ","أَسْأَلُكَ بِمَا نَطَقَ فِيهِمْ مِنْ مَشِيئَتِكَ","فَجَعَلْتَهُمْ مَعَادِنَ لِكَلِمَاتِكَ","وَأَرْكَاناً لِتَوْحِيدِكَ","وَآيَاتِكَ وَمَقَامَاتِكَ الَّتِي لا تَعْطِيلَ لَهَا فِي كُلِّ مَكَانٍ","يَعْرِفُكَ بِهَا مَنْ عَرَفَكَ","لا فَرْقَ بَيْنَكَ وَبَيْنَهَا إِلاَّ أَنَّهُمْ عِبَادُكَ وَخَلْقُكَ","فَتْقُهَا وَرَتْقُهَا بِيَدِكَ","بَدْؤُهَا مِنْكَ وَعَوْدُهَا إلَيْكَ","أَعْضَادٌ وَأَشْهَادٌ","وَمُنَاةٌ وَأَذْوَادٌ","وَحَفَظَةٌ وَرُوَّادٌ","فَبِهِمْ مَلَأْتَ سَمَاءَكَ وَأَرْضَكَ","حَتَّىٰ ظَهَرَ أَنْ لاَ إِلٰهَ إِلاَّ أَنْتَ","فَبِذٰلِكَ أَسْأَلُكَ","وَبِمَوَاقِعِ ٱلْعِزِّ مِنْ رَحْمَتِكَ","وَبِمَقَامَاتِكَ وَعَلامَاتِكَ","أَنْ تُصَلِّيَ عَلَىٰ مُحَمَّدٍ وَآلِهِ","وَأَنْ تَزِيدَنِي إِيـمَاناً وَتَثْبِيتاً","يَا بَاطِناً فِي ظُهُورِهِ","وَظَاهِراً فِي بُطُونِهِ وَمَكْنُونِهِ","يَا مُفَرِّقاً بَيْنَ ٱلنُّورِ وَٱلدَّيجُورِ","يَا مَوْصُوفاً بِغَيْرِ كُنْهٍ","وَمَعْرُوفاً بِغَيْرِ شِبْهٍ","حَادَّ كُلِّ مَحْدُودٍ","وَشَاهِدَ كُلِّ مَشْهُودٍ","وَمُوجِدَ كُلِّ مَوْجُودٍ","وَمُحْصِيَ كُلِّ مَعْدُودٍ","وَفَاقِدَ كُلِّ مَفْقُودٍ","لَيْسَ دُونَكَ مِنْ مَعْبُودٍ","أَهْلَ ٱلْكِبْرِيَاءِ وَٱلْجُودِ","يَا مَنْ لا يُكَيَّفُ بِكَيْفٍ","وَلاَ يُؤَيَّنُ بِأَيْنٍ","يَا مُحْتَجِباً عَنْ كُلِّ عَيْنٍ","يَا دَيْمُومُ يَا قَيُّومُ وَعَالِمَ كُلِّ مَعْلُومٍ","صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِهِ وَعَلَىٰ عِبَادِكَ ٱلْمُنْتَجَبِينَ","وَبَشَرِكَ ٱلْمُحْتَجِبِينَ","وَمَلائِكَتِكَ ٱلْمُقَرَّبِينَ","وَٱلْبُهْمِ ٱلصَّافِّينَ ٱلْحَافِّينَ","وَبَارِكْ لَنَا فِي شَهْرِنَا هٰذَا ٱلْمُرَجَّبِ ٱلْمُكَرَّمِ","وَمَا بَعْدَهُ مِنَ ٱلأَشْهُرِ ٱلْحُرُمِ","وَأَسْبِغْ عَلَيْنَا فِيهِ ٱلنِّعَمَ","وَأَجْزِلْ لَنَا فِيهِ ٱلْقِسَمَ","وَأَبْرِرْ لَنَا فِيهِ ٱلْقَسَمَ","بِٱسْمِكَ ٱلأَعْظَمِ ٱلأَعْظَمِ ٱلأَجَلِّ ٱلأَكْرَمِ","ٱلَّذِي وَضَعْتَهُ عَلَىٰ ٱلنَّهَارِ فَأَضَاءَ","وَعَلَىٰ ٱللَّيْلِ فَأَظْلَمَ","وَٱغْفِرْ لَنَا مَا تَعْلَمُ مِنَّا وَمَا لا نَعْلَمُ","وَٱعْصِمْنَا مِنَ ٱلذُّنُوبِ خَيْرَ ٱلْعِصَمِ","وَٱكْفِنَا كَوَافِيَ قَدَرِكَ","وَٱمْنُنْ عَلَيْنَا بِحُسْنِ نَظَرِكَ","وَلاَ تَكِلْنَا إلَىٰ غَيْرِكَ","وَلاَ تَمْنَعْنَا مِنْ خَيْرِكَ","وَبَارِكْ لَنَا فِيمَا كَتَبْتَهُ لَنَا مِنْ أَعْمَارِنَا","وَأَصْلِحْ لَنَا خَبِيئَةَ أَسْرَارِنَا","وَأَعْطِنَا مِنْكَ ٱلأَمَانَ","وَٱسْتَعْمِلْنَا بِحُسْنِ ٱلإِيـمَانِ","وَبَلِّغْنَا شَهْرَ ٱلصِّيَامِ","وَمَا بَعْدَهُ مِنَ ٱلأَيَّامِ وَٱلأَعْوَامِ","يَا ذَا َٱلْجَلالِ وَٱلإِكْرَامِ"],"d6":["اَللَّهُمَّ إنِّي أَسْأَلُكَ بِٱلْمَوْلُودَيْنِ فِي رَجَبٍ","مُحَمَّدِ بْنِ عَلِيٍّ ٱلثَّانِي","وَٱبْنِهِ عَلِيٍّ بْنِ مُحَمَّدٍ ٱلْمُنْتَجَبِ","وَأَتَقَرَّبُ بِهِمَا إِلَيْكَ خَيْرَ ٱلْقُرَبِ","يَا مَنْ إِلَيْهِ ٱلْمَعْرُوفُ طُلِبَ","وَفِيمَا لَدَيْهِ رُغِبَ","أَسْأَلُكَ سُؤَالَ مُقْتَرِفٍ مُذْنِبٍ","قَدْ أَوْبَقَتْهُ ذُنُوبُهُ","وَأَوْثَقَتْهُ عُيُوبُهُ","فَطَالَ عَلَىٰ ٱلْخَطَايَا دُؤُوبُهُ","وَمِنَ ٱلرَّزَايَا خُطُوبُهُ","يَسْأَلُكَ ٱلتَّوْبَةَ","وَحُسْنَ ٱلأَوْبَةِ","وَٱلنُّزُوعَ عَنِ ٱلْحَوْبَةِ","وَمِنَ ٱلنَّارِ فَكَاكَ رَقَبَتِهِ","وَٱلْعَفْوَ عَمَّا فِي رِبْقَتِهِ","فَأَنْتَ مَوْلاَيَ أَعْظَمُ أَمَلِهِ وَثِقَتِهِ","اَللَّهُمَّ وَأَسْأَلُكَ بِمَسَائِلِكَ ٱلشَّرِيفَةِ","وَوَسَائِلِكَ ٱلْمُنِيفَةِ","أَنْ تَتَغَمَّدَنِي فِي هٰذَا ٱلشَّهْرِ بِرَحْمَةٍ مِنْكَ وَاسِعَةٍ","وَنِعْمَةٍ وَازِعَةٍ","وَنَفْسٍ بِمَا رَزَقْتَهَا قَانِعَةٍ","إِلَىٰ نُزُولِ ٱلْحَافِرَةِ","وَمَحَلِّ ٱلآخِرَةِ","وَمَا هِيَ إِلَيْهِ صَائِرَةٌ"],"rak2":["لاَ إِلٰهَ إِلاَّ ٱللَّهُ","وَحْدَهُ لاَ شَرِيكَ لَهُ","لَهُ ٱلْمُلْكُ وَلَهُ ٱلْحَمْدُ","يُحْيِي وَيُمِيتُ","وَهُوَ حَيٌّ لاَ يَمُوتُ","بِيَدِهِ ٱلْخَيْرُ","وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ","وَإِلَيْهِ ٱلْمَصِيرُ","وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِٱللَّهِ ٱلْعَلِيِّ ٱلْعَظِيمِ","اَللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ ٱلنَّبِيِّ ٱلْأُمِّيِّ وَآلِهِ"],"hilal1":["اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبٍ وَشَعْبَانَ","وَبَلِّغْنَا شَهْرَ رَمَضَانَ","وَأَعِنَّا عَلَىٰ ٱلصِّيَامِ وَٱلْقِيَامِ","وَحِفْظِ ٱللِّسَانِ","وَغَضِّ ٱلْبَصَرِ","وَلاَ تَجْعَلْ حَظَّنَا مِنْهُ ٱلْجُوعَ وَٱلْعَطَشَ"],"hilal2":["اَللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِٱلْأَمْنِ وَٱلْإِيـمَانِ","وَٱلسَّلاَمَةِ وَٱلإِسْلاَمِ","رَبِّي وَرَبُّكَ ٱللَّهُ عَزَّ وَجَلَّ"],"d27ruh":["الحَمْدُ للهِ الَّذِي لَمْ يَتَّخِذْ وَلَداً وَلَمْ يَكُنْ لَهُ شَرِيكٌ فِي المُلْكِ وَلَمْ يَكُنْ لَهُ وَلِيُّ مِنَ الذُّلِّ وَكَبِّرْهُ تَكْبِيراً يا عُدَّتِي فِي مُدَّتِي يا صاحِبي فِي شِدَّتِي يا وَلِيِّي فِي نِعْمَتِي يا غِياثِي فِي رَغْبَتِي يا نَجاحِي فِي حاجَتِي يا حافِظِي فِي غَيْبَتِي يا كافِيَّ فِي وَحْدَتِي يا أنْسِي فِي وَحْشَتِي أَنْتَ الساتِرُ عَوْرَتِي فَلَكَ الحَمْدُ وَأَنْتَ المُقِيلُ عَثَرتِي فَلَكَ الحَمْدُ وَأَنْتَ المُنْعِشُ صَرْعَتِي فَلَكَ الحَمْدُ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَاسْتُرْ عَوْرَتِي وَآمِنْ رَوْعَتِي وَأَقِلْنِي عَثْرَتِي وَاصْفَحْ عَنْ جُرْمِي وَتَجاوَزْ عَنْ سَيِّئاتِي فِي أَصْحابِ الجَنَّةِ وَعْدَ الصِّدْقِ الَّذِي كانُوا يُوعَدُونَ"],"d15":["اللّهُمَّ يا مُذِلَّ كُلِّ جَبَّارٍ وَيا مُعِزَّ المُؤْمِنِينَ","أَنْتَ كَهْفِي حِينَ تُعْيِينِي المَذاهِبُ وَأَنْتَ بارِئُ خَلْقِي رَحْمَةً بِي وَقَدْ كُنْتَ عَنْ خَلْقِي غَنِيا وَلَوْلا رَحْمَتُكَ لَكُنْتُ مِنَ الهالِكِينَ","وَأَنْتَ مُؤَيِّدِي بِالنَّصْرِ عَلى أَعْدائِي وَلَوْلا نَصْرُكَ إِيَّايَ لَكُنْتُ مِنَ المَفْضُوحِينَ","يا مُرْسِلَ الرَّحْمَةِ مِنْ مَعادِنِها وَمُنْشِيَ البَرَكَةِ مِنْ مَوَاضِعها يا مَنْ خَصَّ نَفْسَهُ بِالشّمُوخِ وَالرِّفْعَةِ فَأَوْلِياؤُهُ بِعِزِّهِ يَتَعَزَّزُونَ","وَ يا مَنْ وَضَعَتْ لَهُ المُلُوكُ نِيرَ المَذَلَّةِ عَلى أَعْناقِهِمْ فَهُمْ مِنْ سَطَواتِهِ خائِفُونَ","أَسْأَلُكَ بِكَيْنُوِنَّيِتَك الَّتِي اشْتَقَقْتَها مِنْ كِبْرِيائِكَ","وَأَسْأَلُكَ بِكِبْرِيائِكَ الَّتِي اشْتَقَقْتَها مِنْ عِزَّتِكَ","وَأَسْأَلُكَ بِعِزَّتِكَ الَّتِي اسْتَوَيْتَ بِها عَلى عَرْشِكَ فَخَلَقْتَ بِها جَمِيعَ خَلْقِكَ فَهُمْ لَكَ مُذْعِنُونَ أَنْ تُصَلِّيَ عَلى مُحَمَّدٍ وَأَهْلِ بَيْتِهِ"],"umm":["صَدَقَ ٱللَّهُ ٱلْعَظِيمُ","ٱلَّذِي لاَ إِلٰهَ إِلاَّ هُوَ","ٱلْحَيُّ ٱلْقَيُّومُ","ذُو ٱلْجَلالِ وَٱلإِكْرَامِ","ٱلرَّحْمٰنُ ٱلرَّحِيمُ","ٱلْحَلِيمُ ٱلْكَرِيمُ","ٱلَّذِي لَيْسَ كَمِثْلِهِ شَيْءٌ","وَهُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ","ٱلْبَصِيرُ ٱلْخَبِيرُ","شَهِدَ ٱللَّهُ انَّهُ لاَ إِلٰهَ إِلاَّ هُوَ","وَٱلْمَلائِكَةُ وَاوْلُو ٱلْعِلْمِ","قَائِماً بِٱلْقِسْطِ","لاَ إِلٰهَ إِلاَّ هُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ","وَبَلَّغَتْ رُسُلُهُ ٱلْكِرَامُ","وَانَا عَلَىٰ ذٰلِكَ مِنَ ٱلشَّاهِدِينَ","اللَّهُمَّ لَكَ ٱلْحَمْدُ","وَلَكَ ٱلْمَجْدُ","وَلَكَ ٱلْعِزُّ","وَلَكَ ٱلْفَخْرُ","وَلَكَ ٱلْقَهْرُ","ولَكَ ٱلنِّعْمَةُ","وَلَكَ ٱلْعَظَمَةُ","وَلَكَ ٱلرَّحْمَةُ","وَلَكَ ٱلْمَهَابَةُ","وَلَكَ ٱلسُّلْطَانُ","وَلَكَ ٱلْبَهَاءُ","وَلَكَ ٱلاِمْتِنَانُ","وَلَكَ ٱلتَّسْبِيحُ","وَلَكَ ٱلتَّقْدِيسُ","وَلَكَ ٱلتَّهْلِيلُ","وَلَكَ ٱلتَّكْبِيرُ","وَلَكَ مَا يُرَىٰ","وَلَكَ مَا لاَ يُرَىٰ","وَلَكَ مَا فَوْقَ ٱلسَّمَاوَاتِ ٱلْعُلَىٰ","وَلَكَ مَا تَحْتَ ٱلثَّرَىٰ","وَلَكَ ٱلارَضُونَ ٱلسُّفْلَىٰ","وَلَكَ ٱلآخِرَةُ وَٱلاولَىٰ","وَلَكَ مَا تَرْضَىٰ بِهِ مِنَ ٱلثَّنَاءِ وَٱلْحَمْدِ","وَٱلشُّكْرِ وَٱلنَّعْمَاءِ","اَللَّهُمَّ صَلِّ عَلَىٰ جَبْرَئِيلَ","امِينِكَ عَلَىٰ وَحْيِكَ","وَٱلْقَوِيِّ عَلَىٰ امْرِكَ","وَٱلْمُطَاعِ فِي سَمَاوَاتِكَ وَمَحَالِّ كَرَامَاتِكَ","ٱلْمُتَحَمِّلِ لِكَلِمَاتِكَ","ٱلنَّاصِرِ لانْبِيَائِكَ","ٱلْمُدَمِّرِ لاعْدَائِكَ","اَللَّهُمَّ صَلِّ عَلَىٰ مِيكَائِيلَ","مَلَكِ رَحْمَتِكَ","وَٱلْمَخْلُوقِ لِرَافَتِكَ","وَٱلْمُسْتَغْفِرِ ٱلْمُعِينِ لاهْلِ طَاعَتِكَ","اَللَّهُمَّ صَلِّ عَلَىٰ إِسْرَافِيلَ","حَامِلِ عَرْشِكَ","وَصَاحِبِ ٱلصُّوْرِ","ٱلْمُنْتَظِرِ لامْرِكَ","ٱلْوَجِلِ ٱلْمُشْفِقِ مِنْ خِيفَتِكَ","اَللَّهُمَّ صَلِّ عَلَىٰ حَمَلَةِ ٱلْعَرْشِ ٱلطَّاهِرِينَ","وَعَلَىٰ ٱلسَّفَرَةِ ٱلْكِرَامِ","ٱلْبَرَرَةِ ٱلطَّيِّبِينَ","وَعَلَىٰ مَلائِكَتِكَ ٱلْكِرَامِ ٱلْكَاتِبِينَ","وَعَلَىٰ مَلائِكَةِ ٱلْجِنَانِ","وَخَزَنَةِ ٱلنِّيرَانِ","وَمَلَكِ ٱلْمَوْتِ وَٱلاعْوَانِ","يَا ذَا ٱلْجَلاَلِ وَٱلإِكْرَامِ","اَللَّهُمَّ صَلِّ عَلَىٰ ابِينَا آدَمَ","بَدِيعِ فِطْرَتِكَ","ٱلَّذِي كَرَّمْتَهُ بِسُجُودِ مَلائِكَتِكَ","وَابَحْتَهُ جَنَّتَكَ","اَللَّهُمَّ صَلِّ عَلَىٰ امِّنَا حَوَّاءَ","ٱلْمُطَهَّرَةِ مِنَ ٱلرِّجْسِ","ٱلْمُصَفَّاةِ مِنَ ٱلدَّنَسِ","ٱلْمُفَضَّلَةِ مِنَ ٱلإِنْسِ","ٱلْمُتَرَدِّدَةِ بَيْنَ مَحَالِّ ٱلْقُدْسِ","اَللَّهُمَّ صَلِّ عَلَىٰ هَابِيلَ وَشَيْثٍ","وَإِدْرِيسَ وَنُوحٍ","وَهُودٍ وَصَالِحٍ","وَإِبْرَاهِيمَ وَإِسْمَاعِيلَ","وَإِسْحَاقَ وَيَعْقُوبَ","وَيُوسُفَ وَٱلاسْبَاطِ","وَلُوطٍ وَشُعَيْبٍ","وَايُّوْبَ وَمُوسَىٰ","وَهَارُونَ وَيُوشَعَ","وَمِيشَا وَٱلْخِضْرِ","وَذِي ٱلْقَرْنَيْنِ وَيُونُسَ","وَإِلْيَاسَ وَٱلْيَسَعَ","وَذِي ٱلْكِفْلِ وَطَالُوتَ","وَدَاوُودَ وَسُلَيْمَانَ","وَزَكَرِيَّا وَشَعْيَا","وَيَحْيَىٰ وَتُورَخَ","وَمَتَّىٰ وَإِرْمِيَا","وَحَيْقُوقَ وَدَانِيَالَ","وَعُزَيْرٍ وَعِيسَىٰ","وَشَمْعُونَ وَجِرْجِيسَ","وَٱلْحَوَارِيِّينَ وَٱلاتْبَاعِ","وَخَالِدٍ وَحَنْظَلَةَ وَلُقْمَانَ","اَللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ","وَٱرْحَمْ مُحَمَّداً وَآلَ مُحَمَّدٍ","وَبَارِكْ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ","كَمَا صَلَّيْتَ وَرَحِمْتَ وَبَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَآلِ إِبْرَاهِيمَ","إِنَّكَ حَمِيدٌ مَجِيدٌ","اللَّهُمَّ صَلِّ عَلَىٰ ٱلاوْصِيَاءِ وَٱلسُّعَدَاءِ","وَٱلشُّهَدَاءِ وَائِمَّةِ ٱلْهُدَىٰ","اَللَّهُمَّ صَلِّ عَلَىٰ ٱلابْدَالِ وَٱلاوْتَادِ","وَٱلسُّيَّاحِ وَٱلْعُبَّادِ","وَٱلْمُخْلِصِينَ وَٱلزُّهَّادِ","وَاهْلِ ٱلْجِدِّ وَٱلاِجْتِهَادِ","وَٱخْصُصْ مُحَمَّداً وَاهْلَ بَيْتِهِ بِافْضَلِ صَلَوَاتِكَ","وَاجْزَلِ كَرَامَاتِكَ","وَبَلِّغْ رُوحَهُ وَجَسَدَهُ مِنِّي تَحِيَّةً وَسَلاماً","وَزِدْهُ فَضْلاً وَشَرَفاً وَكَرَماً","حَتَّىٰ تُبَلِّغَهُ اعْلَىٰ دَرَجَاتِ اهْلِ ٱلشَّرَفِ","مِنَ ٱلنَّبِيِّينَ وَٱلْمُرْسَلِينَ","وَٱلافَاضِلِ ٱلْمُقَرَّبِينَ","اَللَّهُمَّ وَصَلِّ عَلَىٰ مَنْ سَمَّيْتُ وَمَنْ لَمْ اسَمِّ","مِنْ مَلائِكَتِكَ وَانْبِيَائِكَ","وَرُسُلِكَ وَاهْلِ طَاعَتِكَ","وَاوْصِلْ صَلَوَاتِي إِلَيْهِمْ وَإِلَىٰ ارْوَاحِهِمْ","وَٱجْعَلْهُمْ إِخْوَانِي فِيكَ","وَاعْوَانِي عَلَىٰ دُعَائِكَ","اَللَّهُمَّ إِنِّي اسْتَشْفِعُ بِكَ إِلَيْكَ","وَبِكَرَمِكَ إِلَىٰ كَرَمِكَ","وَبِجُودِكَ إِلَىٰ جُودِكَ","وَبِرَحْمَتِكَ إِلَىٰ رَحْمَتِكَ","وَبِاهْلِ طَاعَتِكَ إِلَيْكَ","وَاسْالُكَ ٱللَّهُمَّ بِكُلِّ مَا سَالَكَ بِهِ احَدٌ مِنْهُمْ","مِنْ مَسْالَةٍ شَرِيفَةٍ غَيْرِ مَرْدُودَةٍ","وَبِمَا دَعَوْكَ بِهِ مِنْ دَعْوَةٍ مُجَابَةٍ غَيْرِ مُخَيِّبَةٍ","يَا اللَّهُ يَا رَحْمٰنُ يَا رَحِيمُ","يَا حَلِيمُ يَا كَرِيمُ يَا عَظِيمُ","يَا جَلِيلُ يَا مُنِيلُ يَا جَمِيلُ","يَا كَفِيلُ يَا وَكِيلُ يَا مُقِيلُ","يَا مُجِيرُ يَا خَبِيرُ","يَا مُنِيرُ يَا مُبِيرُ","يَا مَنِيعُ يَا مُدِيلُ يَا مُحِيلُ","يَا كَبِيرُ يَا قَدِيرُ يَا بَصِيرُ","يَا شَكُورُ يَا بَرُّ","يَا طُهْرُ يَا طَاهِرُ","يَا قَاهِرُ يَا ظَاهِرُ","يَا بَاطِنُ يَا سَاتِرُ","يَا مُحِيطُ يَا مُقْتَدِرُ","يَا حَفِيظُ يَا مُتَجَبِّرُ","يَا قَرِيبُ يَا وَدُودُ","يَا حَمِيدُ يَا مَجِيدُ","يَا مُبْدِئُ يَا مُعِيدُ يَا شَهِيدُ","يَا مُحْسِنُ يَا مُجْمِلُ","يَا مُنْعِمُ يَا مُفْضِلُ","يَا قَابِضُ يَا بَاسِطُ","يَا هَادِي يَا مُرْسِلُ","يَا مُرْشِدُ يَا مُسَدِّدُ","يَا مُعْطِي يَا مَانِعُ","يَا دَافِعُ يَا رَافِعُ","يَا بَاقِي يَا وَاقِي","يَا خَلاَّقُ يَا وَهَّابُ","يَا تَوَّابُ يَا فَتَّاحُ","يَا نَفَّاحُ يَا مُرْتَاحُ","يَا مَنْ بِيَدِهِ كُلُّ مِفْتَاحٍ","يَا نَفَّاعُ يَا رَؤُوفُ يَا عَطُوفُ","يَا كَافِي يَا شَافِي","يَا مُعَافِي يَا مُكَافِي","يَا وَفِيُّ يَا مُهَيْمِنُ","يَا عَزِيزُ يَا جَبَّارُ","يَا مُتَكَبِّرُ يَا سَلامُ يَا مُؤْمِنُ","يَا احَدُ يَا صَمَدُ","يَا نُورُ يَا مُدَبِّرُ","يَا فَرْدُ يَا وِتْرُ","يَا قُدُّوسُ يَا نَاصِرُ","يَا مُؤْنِسُ يَا بَاعِثُ يَا وَارِثُ","يَا عَالِمُ يَا حَاكِمُ","يَا بَادِي يَا مُتَعَالِي","يَا مُصَوِّرُ يَا مُسَلِّمُ يَا مُتَحَبِّبُ","يَا قَائِمُ يَا دَائِمُ","يَا عَلِيمُ يَا حَكِيمُ","يَا جَوَادُ يَا بَارِئُ","يَا بَارُّ يَاسَارُّ","يَا عَدْلُ يَا فَاصِلُ","يَا دَيَّانُ يَا حَنَّانُ يَا مَنَّانُ","يَا سَمِيعُ يَا بَدِيعُ","يَا خَفِيرُ يَا مُعِينُ","يَا نَاشِرُ يَا غَافِرُ","يَا قَدِيمُ يَا مُسَهِّلُ يَا مُيَسِّرُ","يَا مُمِيتُ يَا مُحْيِي","يَا نَافِعُ يَا رَازِقُ","يَا مُقْتَدِرُ يَا مُسَبِّبُ","يَا مُغِيثُ يَامُغْنِي يَا مُقْنِي","يَا خَالِقُ يَا رَاصِدُ يَا وَاحِدُ","يَا حَاضِرُ يَا جَابِرُ","يَاحَافِظُ يَا شَدِيدُ","يَا غِيَاثُ يَا عَائِدُ يَا قَابِضُ","يَا مَنْ عَلاَ فَٱسْتَعْلَىٰ","فَكَانَ بِٱلْمَنْظَرِ ٱلاعْلَىٰ","يَا مَنْ قَرُبَ فَدَنَا","وَبَعُدَ فَنَاىٰ","وَعَلِمَ ٱلسِّرَّ وَاخْفَىٰ","يَا مَنْ إِلَيْهِ ٱلتَّدْبِيرُ وَلَهُ ٱلْمَقَادِيرُ","وَيَا مَنِ ٱلْعَسِيرُ عَلَيْهِ سَهْلٌ يَسِيرٌ","يَا مَنْ هُوَ عَلَىٰ مَا يَشَاءُ قَدِيرٌ","يَا مُرْسِلَ ٱلرِّيَاحِ","يَا فَالِقَ ٱلإِصْبَاحِ","يَا بَاعِثَ ٱلارْوَاحِ","يَا ذَا ٱلْجُودِ وَٱلسَّمَاحِ","يَا رَادَّ مَا قَدْ فَاتَ","يَا نَاشِرَ ٱلامْوَاتِ","يَا جَامِعَ ٱلشَّتَاتِ","يَا رَازِقَ مَنْ يَشَاءُ بِغَيْرِ حِسَابٍ","وَيَا فَاعِلَ مَا يَشَاءُ كَيْفَ يَشَاءُ","وَيَا ذَا ٱلْجَلالِ وَٱلإِكْرَامِ","يَا حَيُّ يَا قَيُّومُ","يَا حَيّاً حِينَ لاَ حَيُّ","يَا حَيُّ يَا مُحْيِيَ ٱلْمَوْتَىٰ","يَاحَيُّ لاَ إِلٰهَ إِلاَّ انْتَ","بَدِيعُ ٱلسَّمَاوَاتِ وَٱلارْضِ","يَا إِلٰهِي وَسَيِّدِي","صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ","وَٱرْحَمْ مُحَمَّداً وَآلَ مُحَمَّدٍ","وَبَارِكْ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ","كَمَا صَلَّيْتَ وَبَارَكْتَ وَرَحِمْتَ عَلَىٰ إِبْرَاهِيمَ وَآلِ إِبْرَاهِيمَ","إِنَّكَ حَمِيدٌ مَجِيدٌ","وَٱرْحَمْ ذُلِّي وَفَاقَتِي","وَفَقْرِي وَٱنْفِرَادِي وَوَحْدَتِي","وَخُضُوعِي بَيْنَ يَدَيْكَ","وَٱعْتِمَادِي عَلَيْكَ","وَتَضَرُّعِي إِلَيْكَ","ادْعُوكَ دُعَاءَ ٱلْخَاضِعِ ٱلذَّلِيلِ","ٱلْخَاشِعِ ٱلْخَائِفِ","ٱلْمُشْفِقِ ٱلْبَائِسِ","ٱلْمَهِينِ ٱلْحَقِيرِ","ٱلْجَائِعِ ٱلْفَقِيرِ","ٱلْعَائِذِ ٱلْمُسْتَجِيرِ","ٱلْمُقِرِّ بِذَنْبِهِ","ٱلْمُسْتَغْفِرِ مِنْهُ","ٱلْمُسْتَكِينِ لِرَبِّهِ","دُعَاءَ مَنْ اسْلَمَتْهُ ثِقَتُهُ","وَرَفَضَتْهُ احِبَّتُهُ","وَعَظُمَتْ فَجِيعَتُهُ","دُعَاءَ حَرِقٍ حَزِينٍ","ضَعِيفٍ مَهِينٍ","بَائِسٍ مُسْتَكِينٍ","بِكَ مُسْتَجِيرٍ","اَللَّهُمَّ وَاسْالُكَ بِانَّكَ مَلِيكٌ","وَانَّكَ مَا تَشَاءُ مِنْ امْرٍ يَكُونُ","وَانَّكَ عَلَىٰ مَا تَشَاءُ قَدِيرٌ","وَاسْالُكَ بِحُرْمَةِ هٰذَا ٱلشَّهْرِ ٱلْحَرَامِ","وَٱلْبَيْتِ ٱلْحَرَامِ","وَٱلْبَلَدِ ٱلْحَرَامِ","وَٱلرُّكْنِ وَٱلْمَقَامِ","وَٱلْمَشَاعِرِ ٱلْعِظَامِ","وَبِحَقِّ نَبِيِّكَ مُحَمَّدٍ عَلَيْهِ وَآلِهِ ٱلسَّلاَمُ","يَا مَنْ وَهَبَ لآِدَمَ شَيْثاً","وَلإِبْرَاهِيمَ إِسْمَاعِيلَ وَإِسْحَاقَ","وَيَا مَنْ رَدَّ يُوسُفَ عَلَىٰ يَعْقُوبَ","وَيَا مَنْ كَشَفَ بَعْدَ ٱلْبَلاءِ ضُرَّ ايُّوْبَ","يَا رَادَّ مُوسَىٰ عَلَىٰ امِّهِ","وَزَائِدَ ٱلْخِضْرِ فِي عِلْمِهِ","وَيَا مَنْ وَهَبَ لِدَاوُودَ سُلَيْمَانَ","وَلِزَكَرِيَّا يَحْيَىٰ","وَلِمَرْيَمَ عِيسَىٰ","يَا حَافِظَ بِنْتِ شُعَيْبٍ","وَيَا كَافِلَ وَلَدِ امِّ مُوسَىٰ","اسْالُكَ انْ تُصَلِّيَ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ","وَانْ تَغْفِرَ لِي ذُنُوبِي كُلَّهَا","وَتُجِيرَنِي مِنْ عَذَابِكَ","وَتُوجِبَ لِي رِضْوَانَكَ وَ امَانَكَ","وَإِحْسَانَكَ وَغُفْرَانَكَ وَجِنَانَكَ","وَاسْالُكَ انْ تَفُكَّ عَنِّي كُلَّ حَلْقَةٍ","بَيْنِي وَبَيْنَ مَنْ يُؤْذِينِي","وَتَفْتَحَ لِي كُلَّ بَابٍ","وَتُلَيِّنَ لِي كُلَّ صَعْبٍ","وَتُسَهِّلَ لِي كُلَّ عَسِيرٍ","وَتُخْرِسَ عَنِّي كُلَّ نَاطِقٍ بِشَرٍّ","وَتَكُفَّ عَنِّي كُلَّ بَاغٍ","وَتَكْبِتَ عَنِّي كُلَّ عَدُوٍّ لِي وَحَاسِدٍ","وَتَمْنَعَ مِنِّي كُلَّ ظَالِمٍ","وَتَكْفِيَنِي كُلَّ عَائِقٍ يَحُولُ بَيْنِي وَبَيْنَ حَاجَتِي","وَيُحَاوِلُ انْ يُفَرِّقَ بَيْنِي وَبَيْنَ طَاعَتِكَ","وَيُثَبِّطَنِي عَنْ عِبَادَتِكَ","يَا مَنْ الْجَمَ ٱلْجِنَّ ٱلْمُتَمَرِّدِينَ","وَقَهَرَ عُتَاةَ ٱلشَّيَاطِينِ","وَاذَلَّ رِقَابَ ٱلْمُتَجَبِّرِينَ","وَرَدَّ كَيْدَ ٱلْمُتَسَلِّطِينَ عَنِ ٱلْمُسْتَضْعَفِينَ","اسْالُكَ بِقُدْرَتِكَ عَلَىٰ مَا تَشَاءُ","وَتَسْهِيلِكَ لِمَا تَشَاءُ كَيْفَ تَشَاءُ","انْ تَجْعَلَ قَضَاءَ حَاجَتِي فِيمَا تَشَاءُ"],"ummsj":["اَللَّهُمَّ لَكَ سَجَدْتُ","وَبِكَ آمَنْتُ","فَٱرْحَمْ ذُلِّي وَفَاقَتِي","وَٱجْتِهَادِي وَتَضَرُّعِي","وَمَسْكَنَتِي وَفَقْرِي إِلَيْكَ يَا رَبِّ"],"layl1":["لَكَ ٱلْمَحْمَدَةُ إِنْ أَطَعْتُكَ","وَلَكَ ٱلْحُجَّةُ إِنْ عَصَيْتُكَ","لاَ صُنْعَ لِي وَلاَ لِغَيْرِي فِي إِحْسَانٍ إِلاَّ بِكَ","يَا كَائِناً قَبْلَ كُلِّ شَيْءٍ","وَيَا مُكَوِّنَ كُلِّ شَيْءٍ","إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ ٱلْعَدِيلَةِ عِنْدَ ٱلْمَوْتِ","وَمِنْ شَرِّ ٱلْمَرْجِعِ فِي ٱلْقُبُورِ","وَمِنَ ٱلنَّدَامَةِ يَوْمَ ٱلآزِفَةِ","فَأَسْأَلُكَ أَنْ تُصَلِّيَ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ","وَأَنْ تَجْعَلَ عَيْشِي عِيشَةً نَقِيَّةً","وَمِيْتَتِي مِيتَةً سَوِيَّةً","وَمُنْقَلَبِي مُنْقَلَباً كَرِيماً","غَيْرَ مُخْزٍ وَلاَ فَاضِحٍ","اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِهِ","ٱلأَئِمَّةِ يَنَابِيعِ ٱلْحِكْمَةِ","وَأُوْلِي ٱلنِّعْمَةِ","وَمَعَادِنِ ٱلْعِصْمَةِ","وَٱعْصِمْنِي بِهِمْ مِنْ كُلِّ سُوءٍ","وَلاَ تَأْخُذْنِي عَلَىٰ غِرَّةٍ وَلاَ عَلَىٰ غَفْلَةٍ","وَلاَ تَجْعَلْ عَوَاقِبَ أَعْمَالِي حَسْرَةً","وَٱرْضَ عَنِّي","فَإِنَّ مَغْفِرَتَكَ لِلظَّالِمِينَ وَأَنَا مِنَ ٱلظَّالِمِينَ","اللَّهُمَّ ٱغْفِرْ لِي مَا لاَ يَضُرُّكَ","وَأَعْطِنِي مَا لاَ يَنْقُصُكَ","فَإِنَّكَ ٱلْوَسِيعُ رَحْمَتُهُ","ٱلْبَدِيعُ حِكْمَتُهُ","وَأَعْطِنِي ٱلسَّعَةَ وَٱلدَّعَةَ","وَٱلأَمْنَ وَٱلصِّحَّةَ","وَٱلْبُخُوعَ وَٱلْقُنُوعَ","وَٱلشُّكْرَ وَٱلْمُعَافَاةَ وَٱلتَّقْوَىٰ","وَٱلصَّبْرَ وَٱلصِّدْقَ عَلَيْكَ وَعَلَىٰ أَوْلِيَائِكَ","وَٱلْيُسْرَ وَٱلشَّكْرَ","وَأَعْمِمْ بِذٰلِكَ يَا رَبِّ أَهْلِي وَوَلَدِي","وَإِخْوَانِي فِيكَ","وَمَنْ أَحْبَبْتُ وَأَحَبَّنِي","وَوَلَدْتُ وَوَلَدَنِي","مِنَ ٱلْمُسْلِمِينَ وَٱلْمُؤْمِنِينَ","يَارَبَّ ٱلْعَالَمِينَ"],"layl2":["اَلْحَمْدُ لِلَّهِ ٱلَّذِي لاَ تَنْفَدُ خَزَائِنُهُ","وَلاَ يَخَافُ آمِنُهُ","رَبِّ إِنِ ٱرْتَكَبْتُ ٱلْمَعَاصِيَ","فَذٰلِكَ ثِقَةٌ مِنِّي بِكَرَمِكَ","إِنَّكَ تَقْبَلُ ٱلتَّوْبَةَ عَنْ عِبَادِكَ","وَتَعْفُو عَنْ سَيِّئَاتِهِمْ","وَتَغْفِرُ ٱلزَّلَلَ","وَإِنَّكَ مُجِيبٌ لِدَاعِيكَ","وَمِنْهُ قَرِيبٌ","وَأَنَا تَائِبٌ إِلَيْكَ مِنَ ٱلْخَطَايَا","وَرَاغِبٌ إِلَيْكَ فِي تَوْفِيرِ حَظِّي مِنَ ٱلْعَطَايَا","يَا خَالِقَ ٱلْبَرَايَا","يَا مُنْقِذِي مِنْ كُلِّ شَدِيدَةٍ","يَا مُجِيرِي مِنْ كُلِّ مَحْذُورٍ","وَفِّرْ عَلَيَّ ٱلسُّرُورَ","وَٱكْفِنِي شَرَّ عَوَاقِبِ ٱلأُمُورِ","فَأَنْتَ ٱللَّهُ عَلَىٰ نَعْمَائِكَ وَجَزِيلِ عَطَائِكَ مَشكورٌ","وَلِكُلِّ خَيرٍ مَذخُورٌ"],"d27afw":["يا مَنْ أَمَرَ بِالعَفْوِ وَالتَّجاوُزِ وَضَمَّنَ نَفْسَهُ العَفْوَ وَالتَّجاوُزَ يا مَنْ عَفا وَتَجاوَزَ اعْفُ عَنِّي وَتَجاوَزْ يا كَرِيمُ","اللّهُمَّ وَقَدْ أَكْدى الطَّلَبُ وَأَعْيَتِ الحِيلَةُ وَالمَذْهَبُ وَدَرَسَتِ الامالُ وَانْقَطَعَ الرَّجاءُ إِلاّ مِنْكَ وَحْدَكَ لاشَرِيكَ لَكَ","اللّهُمَّ إِنِّي أَجِدُ سُبُلَ المَطالِبِ إِلَيْكَ مُشْرَعَةً وَمَناهِلَ الرَّجاءِ لَدّيْكَ مُتْرَعَةً وَأبْوابَ الدُّعاءِ لِمَنْ دَعاكَ مُفَتَّحَةً وَالاِسْتِعانَةَ لِمَنْ اسْتَعانَ بِكَ مُباحَةٌ","وَأعْلَمُ أَنَّكَ لِداعِيكَ بِمَوْضِعِ إِجابَةٍ وَلِلْصَّارِخِ إِلَيْكَ بِمِرْصَدِ إِغاثَةٍ وَأَنَّ فِي اللَّهَفِ إِلى جُودِكَ وَالضَّمانِ بِعِدَتِكَ عِوَضا مِنْ مَنْعِ الباخِلِينَ وَمَنْدُوحَةً عَمَّا فِي أَيْدِي المُسْتَأْثِرِينَ","وَأَنَّكَ لاتَحْتَجِبُ عَنْ خَلْقِكَ إِلاّ أَنْ تَحْجُبَهُمُ الاَعْمالُ دُونَكَ","وَقَدْ عَلِمْتُ أَنَّ أَفْضَلَ زادِ الرَّاحِلِ إِلَيْكَ عَزْمُ إِرادَةٍ يَخْتارُكَ بِها وَقَدْ ناجاكَ بِعَزْمِ الاِرادَةِ قَلْبِي","وَأَسْأَلُكَ بِكُلِّ دَعْوَةٍ دَعاكَ بِها راجٍ بَلَّغْتَهُ أَمَلَهُ أَوْ صارِخٍ إِلَيْكَ أَغَثْتَ صَرْخَتَهُ أَوْ مَلْهُوفٍ مَكْرُوبٍ فَرَّجْتَ كَرْبَهُ أَوْ مُذْنِبٍ خاطِيٍ غَفَرْتَ لَهُ أَوْ مُعافىً أَتْمَمْتَ نِعْمَتَكَ عَلَيْهِ أَوْ فَقِيرٍ أَهْدَيتَ غِناكَ إِلَيْهِ وَلِتِلْكَ الدَّعْوَةِ عَلَيْكَ حَقُّ وَعِنْدَكَ مَنْزِلَةٌ","إِلاّ صَلَّيْتَ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَقَضَيْتَ حَوائِجِي حَوائِجَ الدُّنْيا وَالآخرةِ وَهذا رَجَبٌ المُرَجَّبِ المُكَرَّمِ الذي أكرمتنا به أول أشهر الحرم أكرمتنا به من بين الأمم","يا ذا الجود والكرم","فَنَسْأَلُكَ بِهِ وَبِاسْمِكَ الأَعْظَمِ الأَعْظَمِ الأَعْظَمِ الاَجَلِّ الاَكْرَمِ الَّذِي خَلَقْتَهُ فَاسْتَقَرَّ فِي ظِلِّكَ فَلا يَخْرُجُ مِنْكَ إِلى غَيْرِكَ أَنْ تُصَلِّيَ عَلى مُحَمَّدٍ وَأَهْلِ بَيْتِهِ الطَّاهِرِينَ وَتَجْعَلَنا مِنَ العامِلِينَ فِيهِ بِطاعَتِكَ وَالامِلِينَ فِيهِ بِشَفاعَتِكَ","اللّهُمَّ وَاهْدِنا إِلى سَواءِ السَّبِيلِ وَاجْعَلْ مَقِيلَنا عِنْدَكَ خَيْرَ مَقِيلٍ فِي ظِلٍّ ظَلِيلٍ فَإِنَّكَ حَسْبُنا وَنِعْمَ الوَكِيلُ","وَالسَّلامُ عَلى عِبادِهِ المُصْطَفِينَ وَصَلَواتُهُ عَلَيْهِمْ أَجْمَعِينَ","اللّهُمَّ وَبارِكْ لَنا فِي يَوْمِنا هذا الَّذِي فَضَّلْتَهُ وَبِكَرامَتِكَ جَلَّلْتَهُ وَبِالمَنْزِلِ العَظِيمِ الاَعْلى أَنْزَلْتَهُ صَلِّ عَلى مَنْ فِيهِ إِلى عِبادِكَ أَرْسَلْتَهُ وَبِالمَحَلِّ الكَريم أَحْلَلْتَهُ","اللّهُمَّ صَلِّ عَلَيْهِ صَلاةً دائِمَةً تَكُونُ لَكَ شُكْراً وَلَنا ذُخْراً وَاجْعَلْ لنا مِنْ أَمْرِنا يُسْراً وَاخْتِمْ لَنا بِالسَّعادَةِ إِلى مُنْتَهى آجالِنا وَقَدْ قَبِلْتَ اليَسِيرَ مِنْ أَعْمالِنا وَبَلَّغْتَنا بِرّحْمّتِكَ أَفْضَلَ آمالِنا","إِنَّكَ عَلى كُلِّ شَيْءٍ قَدِيرٌ وَصَلَّى الله عَلى مُحَمَّدٍ وَآلِهِ وَسَلَّمَ"],"n27k":["اللّهُمَّ إِنِّي أَسْأَلُكَ بِالتَجَلِّي الأَعْظَمِ فِي هذِهِ اللَيْلَةِ مِنَ الشَّهْرِ المُعَظَّمِ وَالمُرْسَلِ المُكَرَّمِ أَنْ تُصَلِّيَ عَلى مُحَمَّدٍ وَآلِهِ وَأَنْ تَغْفِرْ لَنا ما أَنْتَ بِهِ مِنَّا أَعْلَمُ يا مَنْ يَعْلَمُ وَلا نَعْلَمُ","اللّهُمَّ بارِكْ لَنا فِي لَيْلَتِنا هذِهِ الَّتِي بِشَرَفِ الرِّسالَةِ فَضَّلْتَها وَبِكَرامَتِكَ أَجْلَلْتَها","وَبِالمَحَلِّ الشَّرِيفِ أَحْلَلْتَها اللّهُمَّ فَإَنَّا نَسأَلُكَ بِالمَبْعَثِ الشَّرِيفِ وَالسَيِّدِ اللَّطِيفِ وَالعُنْصُرِ العَفِيفِ أَنْ تُصَلِّيَ عَلى مُحَمَّدٍ وَآلِهِ وَأَنْ تَجْعَلْ أَعْمالَنا فِي هذِهِ اللَيْلّةَ وَفِي سائِرِ اللَيالِي مَقْبُولَةً وَذُنُوبَنا مَغْفُورَةً وَحَسَناتِنا مَشْكُورَةً وَسيِّئاتِنا مَسْتُورَةً وَقُلُوبَنا بِحُسْنِ القَوْلِ مَسْرُورَةً وَأَرْزاقَنا مِنْ لَدُنْكَ باليُسْرِ مَدْرُورَةً","اللّهُمَّ إِنَّكَ تَرى وَلا تُرى وَأَنْتَ بِالمَنْظَرِ الاَعْلى وَإِنَّ إِلَيْكَ الرُّجْعى وَالمُنْتَهى وَإِنَّ لَكَ المَماتَ وَالمَحْيا وَإِنَّ لَكَ الآخرةَ وَالأوّلى","اللّهُمَّ إِنَّا نَعُوذُ بِكَ أَنْ نَذِلَّ وَنَخْزى وَأَنْ نَأْتِيَ ماعَنْهُ تَنْهى","اللّهُمَّ إِنَّا نَسأَلُكَ الجَنَّةَ بِرَحْمَتِكَ وَنَسْتّعِيذُ بِكَ مِنَ النَّارِ فَأَعِذْنا مِنْها بِقُدْرَتِكَ","وَنَسْأَلُكَ مِنَ الحُورِ العِينِ فَارْزُقْنا بِعِزَّتِكَ وَاجْعَلْ أَوْسَعَ أَرْزاقِنا عِنْدَ كِبَرِ سِنِّنا وَأَحْسَنَ أَعْمالِنا عِنْدَ اقْتِرابِ آجالِنا","وَأَطِلْ فِي طاعَتِكَ وَما يُقَرِّبُ إِلَيْكَ وَيُحْظى عِنْدَكَ وَيُزْلِفُ لَدَيْكَ أَعْمارَنا وَأَحْسِنْ فِي جَميعِ أَحْوالِنا وَاُمُورِنا مَعْرِفَتَنا وَلا تَكِلَنا إِلى أَحَدٍ مِنْ خَلْقِكَ فَيَمُنَّ عَلّيْنا وَتَفَضَّلْ عَلَيْنا بِجَمِيعِ حَوائِجِنا لِلْدُنْيا وَالآخرةِ وَابْدأ بآبائِنا وَأَبْنائِنا وَجَمِيعِ إِخْوانِنا المُؤْمِنِينَ فِي جَمِيعِ ماسَأَلْناكَ لاِنْفُسِنا يا أرْحَمَ الرَّاحِمِينَ","اللّهُمَّ إِنَّا نَسْأَلُكَ بِاسْمِكَ العَظِيمِ وَمُلْكِكَ القَدِيمِ أَنْ تُصَلِّيَ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَأَنْ تَغْفِرَ لَنا الذَّنْبَ العَظِيمَ إِنَّهُ لايَغْفِرُ العَظِيمَ إِلاّ العَظِيمُ","اللّهُمَّ وَهذا رَجَبٌ المُكَرَّمُ الَّذِي كَرَّمْتَنا بِهِ أَوَّلَ أَشْهُرِ الحَرامِ أَكْرَمْتَنا بِهِ مِنْ بَيْنِ الاُمَمِ","فَلَكَ الحَمْدُ يا ذا الجُودِ وَالكَرَمِ","فَأَسأَلُكَ بِهِ وَبِاسْمِكَ الأَعْظَمِ الأَعْظَمِ الأَعْظَمِ الاَجَلِّ الاَكْرَمِ الَّذِي خَلَقْتَهُ فَاسْتَقَرَّ فِي ظِلِّكَ فَلا يَخْرُجُ مِنْكَ إِلى غَيْرِكَ أَنْ تُصَلِّيَ عَلى مُحَمَّدٍ وَأَهْلِ بَيْتِهِ الطَّاهِرِينَ","وَأَنْ تَجْعَلَنا مِنَ العامِلِينَ فِيهِ بِطاعَتِكَ وَالامِلِينَ فِيهِ لِشَفاعَتِكَ","اللّهُمَّ اهْدِنا إِلى سَواءِ السَّبِيلِ وَاجْعَلْ مَقِيلَنا عِنْدَكَ خَيْرَ مَقِيلٍ فِي ظِلٍّ ظَلِيلٍ وَمُلْكٍ جَزِيلٍ فَإنَّكَ حَسْبُنا وَنِعْمَ الوَكِيلُ","اللّهُمَّ اقْلِبْنا مُفْلِحِينَ مُنْجِحِينَ غَيْرَ مَغْضُوبٍ عَلَيْنا وَلا ضالِّينَ بِرَحْمَتِكَ يا أرْحَمَ الرَّاحِمِينَ","اللّهُمَّ إِنِّي أَسْأَلُكَ بِعَزائِمِ مَغْفِرَتِكَ وَبِواجِبِ رَحْمَتِكَ السَّلامَةَ مِنْ كُلِّ إِثْمٍ وَالغَنِيمَةَ مِنْ كُلِّ بِرٍّ وَالفَوْزَ بِالجَنَّةِ وَالنَّجاةَ مِنَ النَّارِ","اللّهُمَّ دَعاكَ الدَّاعُونَ وَدَعَوْتُكَ وَسَأَلَكَ السَّائِلُونَ وَسَأَلْتُكَ وَطَلَبَ إِلَيْكَ الطالِبُونَ وَطَلَبْتُ إِلَيْكَ","اللّهُمَّ أَنْتَ الثِّقَةُ وَالرَّجاءُ وَإِلَيْكَ مُنْتَهى الرَّغْبَةِ وَالدُّعاءِ","اللّهُمَّ فَصَلِّ عَلى مُحَمَّدٍ وَآلِهِ وَاجْعَلْ اليَقِينَ فِي قَلْبِي وَالنُّورَ فِي بَصَرِي وَالنَّصِيحَةَ فِي صَدْرِي وَذِكْرَكَ بِالليْلِ وَالنَّهارِ عَلى لِسانِي وَرِزْقاً وَاسِعاً غَيْرَ مَمْنُونٍ وَلا مَحْظُورٍ فَارْزُقْنِي وَبارِكْ لِي فِيما رَزَقْتَنِي وَاجْعَلْ غِنايَ فِي نَفْسِي وَرَغْبَتِي فِيما عِنْدَكَ بِرَحْمَتِكَ يا أرْحَمَ الرَّاحِمِينَ"],"n27ks":["الحَمْدُ للهِ الَّذِي هَدانا لِمَعْرِفَتِهِ وَخَصَّنا بِولايَتِهِ وَوَفَّقَنا لِطاعَتِهِ شُكْراً شُكْراً"],"n27kc":["اللّهُمَّ إِنِّي قَصَدْتُكَ بِحاجَتِي وَاعْتَمَدْتُ عَلَيْكَ بِمَسْأَلَتِي وَتَوَجَّهْتُ إِلَيْكَ بِأَئِمَّتِي وَسادَتِي","اللّهُمَّ انْفّعْنا بِحُبِّهِمْ وَأَوْرِدْنا مَوْرِدَهُمْ وَارْزُقْنا مُرافَقَتَهُمْ وَأَدْخِلْنا الجَنَّةَ فِي زُمْرَتِهمْ بِرَحْمَتِكَ يا أرْحَمَ الرَّاحِمِينَ"],"iq2":["من صلّى في اللّيلة الثانية من رجب عشر ركعات بفاتحة الكتاب مرة و«قُلْ يا أَيُّهَا الْكافِرُونَ» مرة، غفر اللّه له كلّ ذنب صغير وكبير، وكتبه من المصلّين إلى السنة المقبلة وبرئ من النفاق كما قدّمناه في اللّيلة الأولة"],"iq3":["من صلّى في الليلة الثالثة من رجب عشر ركعات، يقرء في كلّ ركعة فاتحة الكتاب مرة و«إِذا جاءَ نَصْرُ اللَّهِ وَالْفَتْحُ» خمس مرات، بنى اللّه له قصراً في الجنّة، عرضه وطوله أوسع من الدنيا سبع مرّات، ونادى مناد من السماء: بشروا وليّ اللّه بالكرامة العظمى ومرافقة النبيين والصدّيقين والشهداء والصالحين"],"iq4":["من صلّى في اللّيلة الرابعة من رجب مائة ركعة بالحمد مرة و«قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ» مرّة، وفي الثانية الحمد مرة و«قُلْ أَعُوذُ بِرَبِّ النَّاسِ» مرة، وهكذا كل الركعات ينزل من كل سماء ملك يكتبون ثوابها له إلى يوم القيامة وجاء ووجهه مثل القمر ليلة البدر، ويعطيه كتابه بيمينه ويحاسبه حساباً يسيراً"],"iq5":["من صلّى في الليلة الخامسة من رجب ستّ ركعات بالحمد مرّة وخمساً وعشرين مرة «قُلْ هُوَ اللَّهُ أَحَدٌ» أعطاه اللّه ثواب أربعين نبيّاً وأربعين صدّيقاً وأربعين شهيداً، ويمرّ على الصّراط كالبرق اللّامع على فرس من النور"],"iq6":["من صلّى في اللّيلة السادسة من رجب ركعتين بالحمد مرة وآية الكرسي سبع مرّات، ينادي مناد من السماء: يا عبد اللّه أنت وليّ اللّه حقّاً حقّاً، ولك بكلّ حرف قرأت في هذه الصلاة شفاعة من المسلمين، ولك سبعون ألف حسنة، لكلّ حسنة عند اللّه أفضل من الجبال التي في الدنيا"],"iq7":["من صلّى في الليلة السابعة من رجب اربع ركعات، بالحمد مرة و«قُلْ هُوَ اللَّهُ أَحَدٌ» ثلاث مرات و«قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ» و«قُلْ أَعُوذُ بِرَبِّ النَّاسِ» ويصلّى على النبي صلّى اللّه عليه وآله عند الفراغ عشر مرات، ويقول الباقيات الصالحات: سُبْحانَ اللَّهِ وَالْحَمْدُ لِلَّهِ ولا إلهَ إِلَّا اللَّهُ واللَّهُ اكْبَرُ، عشر مرات، اظلّه اللّه في ظل عرشه ويعطيه ثواب من صام شهر رمضان، واستغفرت له الملائكة حتّى يفرغ من هذه الصلاة، ويستهل عليه النزع وضغطة القبر، ولا يخرج من الدنيا حتى يرى مكانه من الجنّة وآمنه اللّه من الفزع الأكبر"],"iq8":["من صلّى في الليلة الثامنة من رجب عشرين ركعة بالحمد مرة و«قُلْ هُوَ اللَّهُ أَحَدٌ» و«قُلْ يا أَيُّهَا الْكافِرُونَ» والفلق والناس ثلاث مرات، أعطاه اللّه ثواب الشاكرين والصابرين ورفع اسمه في الصديقين، وله بكلّ حرف أجر كلّ صديق وشهيد وكأنّما ختم القرآن في شهر رمضان، فإذا خرج من قبره تلقّاه سبعون ملكاً يبشّرونه بالجنّة ويشيّعونه إليها"],"iq9":["من صلّى في الليلة التاسعة ركعتين بالحمد مرة و«أَلْهاكُمُ التَّكاثُرُ» خمس مرات، لا يقوم من مقامه حتى يغفر اللّه له ويعطيه ثواب مائة حجة ومائة عمرة وينزّل عليه ألف ألف رحمة ويؤمنه من النار، وان مات إلى ثمانين يوماً مات شهيداً"],"iq10":["من صلّى في الليلة العاشرة من رجب بعد المغرب اثنتي عشرة ركعة، بالحمد مرة وثلاث مرات «قُلْ هُوَ اللَّهُ أَحَدٌ» ، يرفع اللّه له قصراً على عامود من ياقوتة حمراء، قالوا: يا رسول اللّه وما ذلك العمود؟ قال: مثل ما بين المشرق والمغرب، وفي ذلك العمود سبعمائة غرفة أوسع من الدنيا، والغرف كلّها من ذهب وفضة وياقوت وزبرجد، وفي ذلك القصر بيوت بعدد نجوم السماء، وفيه ما لا يقدر بشراً ان يصفه"],"iq11":["من صلّى في الليلة الحادية عشر من رجب اثنتي عشرة ركعة بالحمد مرة واثنتي عشرة مرة آية الكرسي، أعطاه اللّه ثواب من قرء التوراة والإنجيل والزبور والفرقان، وكل كتاب أنزله اللّه تعالى على أنبيائه، ونادى مناد من العرش: استأنف العمل فقد غفر اللّه لك"],"iq12":["من صلّى في الليلة الثانية عشر من رجب ركعتين، بالحمد مرة و«آمَنَ الرَّسُولُ بِما أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ كُلٌّ آمَنَ بِاللَّهِ وَمَلائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ، لا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ وَقالُوا سَمِعْنا وَأَطَعْنا غُفْرانَكَ رَبَّنا وَإِلَيْكَ الْمَصِيرُ لا يُكَلِّفُ اللَّهُ نَفْساً إِلَّا وُسْعَها لَها ما كَسَبَتْ وَعَلَيْها مَا اكْتَسَبَتْ، رَبَّنا لا تُؤاخِذْنا إِنْ نَسِينا أَوْ أَخْطَأْنا، رَبَّنا وَلا تَحْمِلْ عَلَيْنا إِصْراً كَما حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنا، رَبَّنا وَلا تُحَمِّلْنا ما لا طاقَةَ لَنا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنا وَارْحَمْنا أَنْتَ مَوْلانا فَانْصُرْنا عَلَى الْقَوْمِ الْكافِرِينَ» ، عشر مرات، أعطاه اللّه ثواب الآمرين بالمعروف والناهين عن المنكر وثواب عتق سبعين رقبة من بني إسماعيل ويعطيه اللّه سبعين رحمة"],"iq13":["من صلى في الليلة الثالثة عشر من رجب عشر ركعات في الأولى بالحمد مرة والعاديات مرة، وفي الثانية بالحمد مرّة و«أَلْهاكُمُ التَّكاثُرُ» مرة والباقي كذلك، غفر اللّه له ذنوبه وان كان عاقّاً لوالديه رضي اللّه سبحانه عنه، وان منكراً ونكيراً لا يقربانه ولا يروعانه، ويمرّ على الصراط كالبرق الخاطف، ويعطي كتابه بيمينه ويثقّل ميزانه وأعطى في جنّة الفردوس ألف مدينة"],"iq14":["من صلّى في الليلة الرابعة عشر من رجب ثلاثين ركعة بالحمد مرة و«قُلْ هُوَ اللَّهُ أَحَدٌ» مرة، وآخر الكهف «قُلْ إِنَّما أَنَا بَشَرٌ مِثْلُكُمْ يُوحى إِلَيَّ أَنَّما إِلهُكُمْ إِلهٌ واحِدٌ فَمَنْ كانَ يَرْجُوا لِقاءَ رَبِّهِ فَلْيَعْمَلْ عَمَلًا صالِحاً وَلا يُشْرِكْ بِعِبادَةِ رَبِّهِ أَحَداً» ، والذي نفسي بيده لو كانت ذنوبه أكثر من نجوم السماء لم يخرج من صلاته الّا وهو طاهر مطهّر، وكأنّما قرء كل كتاب أنزله اللّه تعالى"],"iq16":["من صلّى في اللّيلة السادسة عشر من شهر رجب ثلاثين ركعة بالحمد و«قُلْ هُوَ اللَّهُ أَحَدٌ» عشر مرات، لم يخرج من صلاته حتى يعطى ثواب سبعين شهيداً ويجيء يوم القيامة ونوره يضيء لأهل الجمع كما بين مكة والمدينة، وأعطاه اللّه براءة من النار وبراءة عن النفاق ويرفع عنه عذاب القبر"],"iq17":["من صلّى في اللّيلة السابعة عشر من رجب ثلاثين ركعة بالحمد مرة و«قُلْ هُوَ اللَّهُ أَحَدٌ» عشر مرات، لم يخرج من صلاته حتى يعطى ثواب سبعين شهيداً ويجيء يوم القيامة ونوره يضيء لأهل الجمع كما بين مكّة والمدينة، وأعطاه اللّه براءة من النار وبراءة من النفاق ويرفع عنه عذاب القبر"],"iq18":["من صلّى في اللّيلة الثامنة عشر من رجب ركعتين بالحمد مرة و«قُلْ هُوَ اللَّهُ أَحَدٌ» والفلق والناس عشراً عشراً، فإذا فرغ من صلاته قال اللّه لملائكته: لو كانت ذنوب هذا أكثر من ذنوب العشّارين لغفرتها له بهذه الصلاة، وجعل اللّه بينه وبين النار ستّة خنادق، بين كلّ خندق مثل ما بين السماء والأرض"],"iq19":["من صلّى في الليلة التاسعة عشر من رجب اربع ركعات بالحمد مرة وآية الكرسي خمس عشرة مرة و«قُلْ هُوَ اللَّهُ أَحَدٌ» خمس عشرة مرة، أعطاه اللّه من الثواب مثل ما أعطى موسى عليه السلام وكان له بكل حرف ثواب شهيد، ويبعث اللّه سبحانه إليه مع الملائكة ثلاث بشارات: الأولى لا يفضحه في الموقف، الثّانية لا يحاسبه، والثّالثة ادخل الجنّة بغير حساب، وإذا وقف بين يدي اللّه تعالى يسلّم اللّه تعالى عليه ويقول له: يا عبدي لا تخف ولا تحزن فانّي عنك راض والجنّة لك مباحة"],"iq20":["من صلّى ليلة العشرين من رجب ركعتين بالحمد مرة وخمس مرات «إِنَّا أَنْزَلْناهُ فِي لَيْلَةِ الْقَدْرِ» ، يعطيه اللّه ثواب إبراهيم وموسى ويحيى وعيسى عليهم السلام، ومن صلّى هذه الصلاة لا يصيبه شيء من الجنّ والإنس وينظر اللّه إليه بعين رحمته"],"iq21":["من صلّى في الليلة الحادية والعشرين من رجب ستّ ركعات بالحمد مرة وسورة الكوثر عشر مرات و«قُلْ هُوَ اللَّهُ أَحَدٌ» عشر مرات، يأمر اللّه الملائكة الكرام الكاتبين الّا يكتبوا عليه سيئة إلى سنة، ويكتبون له الحسنات إلى ان يحول عليه الحول، والذي نفسي بيده والذي بعثني بالحقّ نبيّا انّ من يحبّني ويحبّ اللّه فصلّى بهذه الصلاة، وان كان يعجز عن القيام فيصلّي قاعدا فانّ اللّه يباهي به ملائكته ويقول: انّي قد غفرت له"],"iq22":["من صلّى الليلة الثانية والعشرين من رجب ثماني ركعات بالحمد مرة و«قُلْ يا أَيُّهَا الْكافِرُونَ» سبع مرات، فإذا فرغ من الصلاة صلّى على النبي صلّى اللّه عليه وآله عشر مرات واستغفر اللّه عزّ وجلّ عشر مرات، فإذا فعل ذلك لم يخرج من الدنيا حتّى يرى مكانه من الجنّة، ويكون موته على الإسلام ويكون له أجر سبعين نبيّا"],"iq23":["من صلّى في الليلة الثالثة والعشرين من رجب ركعتين بالحمد مرة وسورة والضّحى خمس مرّات، أعطاه اللّه بكل حرف وبكل كافر وكافرة درجة في الجنّة وأعطاه اللّه ثواب سبعين حجّة وثواب من شيّع ألف جنازة وثواب من عاد ألف مريض وثواب من قضى ألف حاجة لمسلم"],"iq24":["من صلّى في اللّيلة الرابعة والعشرين من رجب أربعين ركعة بالحمد مرة و«آمَنَ الرَّسُولُ» مرة وسورة الإخلاص مرة كتب اللّه تعالى له ألف حسنة ومحي عنه ألف سيّئة ورفع ألف درجة وينزل من السماء ألف ملك رافعي أيديهم يصلّون عليه ويرزقه اللّه تعالى السلامة في الدنيا والآخرة وكأنّما أدرك ليلة القدر"],"iq25":["من صلّى في اللّيلة الخامسة والعشرين من رجب عشرين ركعة بين المغرب والعشاء الآخرة بالحمد مرة و«آمَنَ الرَّسُولُ» مرة و«قُلْ هُوَ اللَّهُ أَحَدٌ» مرة، حفظه اللّه في نفسه وأهله ودينه وماله ودنياه وآخرته ولا يقوم من مقامه حتّى يغفر له"],"iq26":["من صلّى في اللّيلة السادسة والعشرين من رجب اثنتي عشرة ركعة بالحمد وأربعين مرة- وفي رواية أربع مرات- «قُلْ هُوَ اللَّهُ أَحَدٌ» ، صافحته الملائكة، ومن صافحته الملائكة أمن من الوقوف على الصراط والحساب والميزان، ويبعث اللّه إليه سبعين ملكا يستغفرون له ويكتبون ثوابه ويهلّلون لصاحبه، وكلّما تحرك عن مكانه يقولون: اللهم اغفر لهذا العبد، حتى يصبح"],"iq27":["من صلّى في الليلة السابعة والعشرين من رجب اثنتي عشرة ركعة، يقرء في كلّ ركعة فاتحة الكتاب مرة و«سَبِّحِ اسْمَ» عشر مرات، و«إِنَّا أَنْزَلْناهُ فِي لَيْلَةِ الْقَدْرِ» عشر مرات، فإذا فرغ من صلاته صلّى على النّبيّ صلّى اللّه عليه وآله مائة مرة، واستغفر اللّه تعالى مائة مرة، كتب اللّه سبحانه وتعالى له ثواب عبادة الملائكة . أقول: وقد تقدّمت روايتنا في ليلة النصف من رجب عن حريز بن عبد اللّه عن الصادق عليه السلام باثنتي عشرة ركعة على الوصف الّذي ذكرناه. ذكر محمد بن علي الطرازي انّها تصلّى ليلة سبع وعشرين من رجب أيضا، وقال: فإذا فرغت قرأت وأنت جالس الحمد اربع مرات، وسورة الفلق أربعا والإخلاص أربعا، ثم قل: اللَّهُ اللَّهُ رَبِّي لا اشْرِكُ بِهِ شَيْئاً اربع مرات، ثم ادع بما تريده"],"iq28":["من صلّى في اللّيلة الثامنة والعشرين من رجب اثنتي عشر ركعة، يقرء في كلّ ركعة فاتحة الكتاب مرة و«سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى» عشر مرات، و«إِنَّا أَنْزَلْناهُ» عشر مرات، فإذا فرغ من صلاته صلّى على النبي صلّى اللّه عليه وآله مائة مرة واستغفر اللّه تعالى مائة مرة كتب اللّه سبحانه له ثواب عبادة الملائكة"],"iq29":["من صلّى في اللّيلة التاسعة والعشرين من رجب اثنتي عشرة ركعة، يقرء في كلّ ركعة فاتحة الكتاب مرة و«سَبِّحِ اسْمَ» عشر مرات، و«إِنَّا أَنْزَلْناهُ فِي لَيْلَةِ الْقَدْرِ» عشر مرات، فإذا فرغ من صلاته صلّى على النبي صلّى اللّه عليه وآله وسلّم مائة مرة واستغفر اللّه تعالى مائة مرة، كتب اللّه سبحانه له ثواب عبادة الملائكة، وقد تقدم هذا الثواب"],"iq30":["من صلّى ليلة الثلاثين من رجب عشر ركعات بالحمد مرة و«قُلْ هُوَ اللَّهُ أَحَدٌ» عشر مرات، أعطاه اللَّه في جنة الفردوس سبع مدن ويخرج من قبره ووجهه كالبدر، ويمرّ على الصراط كالبرق الخاطف وينجو من النار، والحمد للَّه"],"iq1":["تصلّي أوّل ليلة من رجب عشر ركعات مثنى مثنى، تقرء في كلِّ ركعة فاتحة الكتاب مرَّة واحدة، و«قُلْ هُوَ اللَّهُ أَحَدٌ» مائة مرَّة، وتقول سبعين مرَّة"],"iq1a":["اللَّهُمَّ إِنِّي أَسْتَغْفِرُكَ لِما تُبْتُ إِلَيْكَ مِنْهُ","ثُمَّ عُدْتُ فِيهِ","وَ أَسْتَغْفِرُكَ لِما أَعْطَيْتُكَ مِنْ نَفْسِي ثُمَّ لَمْ أَفِ لَكَ بِهِ","وَ أَسْتَغْفِرُكَ لِما أَرَدْتُ بِهِ وَجْهَكَ الْكَرِيمَ وَ خالَطَهُ ما لَيْسَ لَكَ","وَ أَسْتَغْفِرُكَ لِلذُّنُوبِ الَّتِي قَوَّيْتُ عَلَيْهَا بِنِعْمَتِكَ وَ سِتْرِكَ","وَ أَسْتَغْفِرُكَ لِلذُّنُوبِ الَّتِي بارَزْتُكَ بِها دُونَ خَلْقِكَ","وَ أَسْتَغْفِرُكَ لِكُلِّ ذَنْبٍ أَذْنَبْتُ وَ لِكُلِّ سُوءٍ عَمِلْتُ","وَ أَسْتَغْفِرُ اللَّهَ الَّذِي لا إِلهَ إِلّا هُوَ الْحَيُّ الْقَيُّومُ ذُو الْجَلالِ وَ الإِكْرامِ","غافِرُ الذَّنْبِ وَ قابِلُ التَّوْبِ","اسْتِغْفارَ مَنْ لا يَمْلِكُ لِنَفْسِهِ نَفْعاً وَ لا ضَرّاً","وَ لا مَوْتاً وَ لا حَياةً وَ لا نُشُوراً إِلّا ما شاءَ اللَّهُ"],"iq27b":["صلّ ليلة سبع وعشرين من رجب أيّ وقت شئت من الليل اثنتي عشر ركعة، وتقرء في كلّ ركعة الحمد والمعوذتين و«قُلْ هُوَ اللَّهُ أَحَدٌ» أربع مرات، فإذا فرغت قلت وأنت في مكانك اربع مرات: لا إِلهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ الْحَمْدُ لِلَّهِ وَسُبْحانَ اللَّهِ وَلا حَوْلَ وَلا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، ثم ادع بما شئت"],"iqd1":["تصلّي أول يوم من رجب اربع ركعات بتسليمة، الأوّلة بالحمد مرة و«قُلْ هُوَ اللَّهُ أَحَدٌ» عشر مرات، وفي الثانية بالحمد مرة و«قُلْ هُوَ اللَّهُ أَحَدٌ» عشر مرات و«قُلْ يا أَيُّهَا الْكافِرُونَ» ثلاث مرات، وفي الثالثة الحمد مرة و«قُلْ هُوَ اللَّهُ أَحَدٌ» عشر مرات و«أَلْهاكُمُ التَّكاثُرُ» مرة، وفي الرابعة الحمد مرة و«قُلْ هُوَ اللَّهُ أَحَدٌ» خمسة وعشرين مرة وآية الكرسي ثلاث مرات"],"iqsub":["فمن عجز عن صيام رجب لضعف أو علّة كانت به أو امرأة غير طاهرة تصنع ما ذا لتنال ما وصفت؟ قال: تتصدّق عن كلّ يوم برغيف على المساكين، والذي نفسي بيده انّه إذا صدّق بهذه الصدقة كل يوم ينال ما وصفت وأكثر، لأنّه لو اجتمع جميع الخلائق كلّهم من أهل السماوات والأرض على ان يقدّروا قدر ثوابه، ما بلغوا عشر ما يصيب في الجنان من الفضائل والدرجات. قيل: يا رسول اللّه فمن لم يقدر على هذه الصدقة يصنع ما ذا لينال ما وصفت؟ قال: يسبح اللّه في كلّ يوم من شهر رجب إلى تمام ثلاثين يوما هذا التسبيح مائة مرة: سُبْحانَ الْإِلهِ الْجَلِيلِ، سُبْحانَ مَنْ لا يَنْبَغِي التَّسْبِيحُ الّا لَهُ، سُبْحانَ الأَعَزِّ الاكْرَمِ، سُبْحانَ مَنْ لَبِسَ الْعِزَّ وَهُوَ لَهُ اهْلٌ"],"iqd3":["من صلّى في اليوم الثالث من رجب اربع ركعات، يقرء بعد الفاتحة: وَإِلهُكُمْ إِلهٌ واحِدٌ لا إِلهَ إِلَّا هُوَ الرَّحْمنُ الرَّحِيمُ إِنَّ فِي خَلْقِ السَّماواتِ وَالْأَرْضِ وَاخْتِلافِ اللَّيْلِ وَالنَّهارِ وَالْفُلْكِ الَّتِي تَجْرِي فِي الْبَحْرِ بِما يَنْفَعُ النَّاسَ، وَما أَنْزَلَ اللَّهُ مِنَ السَّماءِ مِنْ ماءٍ فَأَحْيا بِهِ الْأَرْضَ بَعْدَ مَوْتِها وَبَثَّ فِيها مِنْ كُلِّ دَابَّةٍ، وَتَصْرِيفِ الرِّياحِ وَالسَّحابِ الْمُسَخَّرِ بَيْنَ السَّماءِ وَالْأَرْضِ، لَآياتٍ لِقَوْمٍ يَعْقِلُونَ وَمِنَ النَّاسِ مَنْ يَتَّخِذُ مِنْ دُونِ اللَّهِ أَنْداداً يُحِبُّونَهُمْ كَحُبِّ اللَّهِ وَالَّذِينَ آمَنُوا أَشَدُّ حُبًّا لِلَّهِ، وَلَوْ يَرَى الَّذِينَ ظَلَمُوا إِذْ يَرَوْنَ الْعَذابَ. أَنَّ الْقُوَّةَ لِلَّهِ جَمِيعاً وَأَنَّ اللَّهَ شَدِيدُ الْعَذابِ . أعطاه اللّه من الأجر ما لا يصفه الواصفون"],"iqd15":["من صلّى في النصف من رجب يوم خمسة عشر عند ارتفاع النهار خمسين ركعة، يقرء في كلّ ركعة فاتحة الكتاب مرة و«قُلْ هُوَ اللَّهُ أَحَدٌ» مرة و«قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ» مرة و«قُلْ أَعُوذُ بِرَبِّ النَّاسِ» مرة، خرج من ذنوبه كيوم ولدته أمّه، وحشر من قبره مع الشهداء ويدخل الجنّة مع النبيين ولا يعذب في القبر ويرفع عنه ضيق القبر وظلمته وقام من قبره ووجهه يتلألأ"],"nur":["يا نُورَ النُّورِ","يا مُدَبِّرَ الأُمُورِ","يا مُجْرِيَ الْبُحُورِ","يا باعِثَ مَنْ فِي الْقُبُورِ","يا كَهْفِي حِينَ تُعْيِينِي الْمَذاهِبُ","وَ كَنْزِي حِينَ تُعْجِزُنِي الْمَكاسِبُ","وَ مُونِسِي حِينَ تَجْفُونِي الْأَباعِدُ","وَ تَمَلُّنِي الأَقارِبُ","وَ مُنَزِّهِي بِمُجالَسَةِ أَوْلِيائِهِ وَ مُرافَقَةِ أَحِبّائِهِ فِي رِياضِهِ","وَ ساقِي بِمُؤانَسَتِهِ مِنْ نَمِيرِ حِياضِهِ","وَ رافِعِي بِمُحاوَرَتِهِ مِنْ وَرْطَةِ الذُّنُوبِ إِلى رَبْوَةِ التَّقْرِيبِ","وَ مُبَدِّلِي بِوِلايَتِهِ عِزَّةَ الْعَطايا مِنْ ذِلَّةِ الْخَطايا","أَسْأَلُكَ يا مَوْلايَ بِالْفَجْرِ وَ اللَّيالِي الْعَشْرِ وَ الشَّفْعِ وَ الْوَتْرِ","وَ اللَّيْلِ إِذا يَسْرِ","وَ بِما جَرى بِهِ قَلَمُ الْأَقْلامِ بِغَيْرِ كَفٍّ وَ لا إِبْهامٍ","وَ بِأَسْمائِكَ الْعِظامِ","وَ بِحُجُجِكَ عَلى جَمِيعِ الْأَنامِ عَلَيْهِمْ مِنْكَ أَفْضَلُ السَّلامِ","وَ بِما اسْتَحْفَظْتَهُمْ مِنْ أَسْمائِكَ الْكِرامِ أَنْ تُصَلِّيَ عَلَيْهِمْ وَ تَرْحَمَنا فِي شَهْرِنا هذا وَ ما بَعْدَهُ مِنَ الشُّهُورِ وَ الأَيَّامِ","وَ انْ تُبَلِّغَنا شَهْرَ الصِّيامِ فِي عامِنا هذا وَ فِي كُلِّ عامٍ","يا ذَا الْجَلالِ وَ الإِكْرامِ وَ الْمِنَنِ الْجِسامِ","وَ عَلى مُحَمَّدٍ وَ آلِهِ مِنّا افْضَلُ السَّلامِ"],"ft1":["من صام من رجب يوماً ايماناً واحتسابا استوجب رضوان اللّه الأكبر، وأطفأ صومه في ذلك اليوم غضب اللّه، وأغلق عنه باباً من أبواب النّار، ولو أعطى ملأ الأرض ذهباً ما كان بأفضل من صومه، ولا يستكمل أجره بشيء من الدنيا دون الحسنات إذا أخلصه للّه، وله إذا أمسى عشر دعوات مستجابات ان دعا بشيء من عاجل الدنيا أعطاه اللّه، والّا ادّخر له من الخير أفضل ما دعا به داع من أوليائه وأحبائه وأصفيائه . ومن ذلك ما رواه الشيخ جعفر بن محمد الدوريستي في كتاب الحسني بإسناده إلى الباقر عليه السلام، عن أبيه، عن جده عليهم السلام قال: قال رسول اللّه صلّى اللّه عليه وآله: من صام أوّل يوم من رجب وجبت له الجنّة"],"ft2":["من صام من رجب يومين لم يصف الواصفون من أهل السماء والأرض ماله عند اللّه من الكرامة، وكتب له من الأجر مثل أجور عشرة من الصّادقين في عمرهم، بالغة أعمارهم ما بلغت، ويشفّع يوم القيامة في مثل ما يشفّعون فيه ويحشر معهم في زمرتهم حتى يدخل الجنّة ويكون من رفقائهم"],"ft3":["من صام من رجب ثلاثة أيام جعل اللّه بينه وبين النار خندقاً وحجاباً، طوله مسيرة سبعين عاماً، ويقول اللّه عزّ وجلّ له عند إفطاره: لقد وجب حقك عليّ ووجبت لك محبّتي وولايتي، أشهدكم ملائكتي أنّي قد غفرت له ما تقدم من ذنبه وما تأخّر"],"ft4":["من صام من رجب أربعة أيام عوفي من البلايا كلّها، من الجنون والجذام والبرص وفتنة الدجال، وأجير من عذاب القبر، ويكتب له مثل أجور أولى الألباب التوابين الأوّابين وأعطى كتابه بيمينه في أَوائل العابدين"],"ft5":["من صام من رجب خمسة أيام كان حقاً على اللّه تعالى ان يرضيه يوم القيامة ويبعثه يوم القيامة ووجهه كالقمر في ليلة البدر وكتب له عدد رمل عالج حسنات وادخل الجنّة بغير حساب ويقال: تمنّ على ربّك ما شئت"],"ft6":["من صام من رجب ستّة أيام خرج من قبره ولوجهه نور يتلألأ أشدّ بياضا من نور الشمس وأعطى سوى ذلك نوراً يستضيء به أهل الجمع يوم القيامة، وبعثه اللّه من الآمنين يوم القيامة حتّى يمرّ على الصراط بغير حساب، ويعافى من عقوق الوالدين وقطيعة الرحم"],"ft7":["من صام من رجب سبعة أيّام، فإنّ لجهنّم سبعة أبواب، يغلق اللّه عنه لصوم كل يوم باباً من أبوابها وحرّم اللّه جسده على النار"],"ft8":["من صام من رجب ثمانية أيام فإن في الجنّة ثمانية أبواب، يفتح اللّه له بصوم كل يوم باباً من أبوابها، فيقال له: ادخل من أيّ الأبواب شئت"],"ft9":["من صام من رجب تسعة أيام خرج من قبره وهو ينادي: لا إله إلا اللّه، ولا يعرف وجهه دون الجنّة، وخرج من قبره ولوجهه نور يتلألأ لأهل الجمع، حتّى يقول: هذا نبي مصطفى، وانّ أدنى ما يعطى أن يدخل الجنّة بغير حساب"],"ft10":["من صام من رجب عشرة أيام جعل اللّه له جناحين أخضرين منظومين بالدر والياقوت، يطير بهما على الصراط كالبرق الخاطف إلى الجنان، ويبدّل اللّه سيئاته حسنات وكتب من المقرّبين القوّامين للّه بالقسط، وكأنه عبد اللّه الف عام قائماً صابراً محتسباً . أقول: ووجدت في رواية بإسناد مذكور ان أشهر الحرم للّه عزّ وجلّ في كلّ عام، عاشر من كلّ شهر منها أمر، فاليوم العاشر من ذي الحجّة يوم النحر، واليوم العاشر من المحرم عاشوراء، واليوم العاشر من رجب يمحو اللّه ما يشاء ويثبت، ما قال في ذي القعدة. قلت انا رأيت في كتاب جامع الدعوات لنصر بن يعقوب الدينوري عن النبي صلّى اللّه عليه وآله: انّ ليلة عاشر ذي القعدة ينظر اللّه تعالى إلى عبده بالرحمة"],"ft11":["من صام من رجب أحد عشر يوماً لم يواف اللّه يوم القيامة عبداً أفضل منه الّا من صام مثله أو زاد عليه"],"ft12":["من صام من رجب اثني عشر يوماً كسي يوم القيامة حلّتين خضراوتين من سندس وإستبرق ويحبر بهما، لو دلّيت حلّة منهما إلى الدنيا لأضاء ما بين مشرقها ومغربها ولصارت الدنيا أطيب من ريح المسك"],"ft13":["من صام من رجب ثلاثة عشر يوماً وضعت له يوم القيامة مائدة من ياقوتة خضراء في ظل العرش، قوائمهما من الدر أوسع من الدنيا سبعمائة مرّة، عليها صحائف الدّرّ أوسع من الدنيا سبعمائة مرة، عليها صحائف الدر والياقوت، في كلّ صحفة سبعون ألف لون من الطعام لا يشبه اللّون اللّون ولا الريح الريح، فيأكل منها والنّاس في شدّة شديدة وكرب عظيم"],"ft14":["من صام من رجب أربعة عشر يوما أعطاه اللّه من الثواب ما لا عين رأت ولا إذن سمعت ولا خطر على قلب بشر، من قصور الجنان التي بنيت بالدر والياقوت"],"ft15":["من صام من رجب خمسة عشر يوماً وقف يوم القيامة موقف الآمنين ولا يمرّ به ملك ولا نبي ولا رسول الّا قالوا: طوبى لك أنت آمن مقرّب مشرف مغبوط محبور ساكن الجنّة"],"ft16":["من صام من رجب ستّة عشر يوما كان في أَوائل من يركب على دوابّ من نور تطير بهم في عرضة الجنان إلى دار الرحمن"],"ft17":["من صام من رجب سبعة عشر يوما وضع له يوم القيامة على الصراط سبعون ألف مصباح من نور حتى يمرّ على الصراط بنور تلك المصابيح إلى الجنان تشيّعه الملائكة بالترحيب والتسليم"],"ft18":["من صام من رجب ثمانية عشر يوماً، زاحم إبراهيم الخليل عليه السلام في قبّته في قبّة الخلد على سرر الدرّ والياقوت"],"ft19":["من صام من رجب تسعة عشر يوماً بني اللّه عزّ وجلّ له قصراً من لؤلؤ رطب بحذاء قصر آدم وإبراهيم عليهما السلام في جنّة عدن يسلّم عليهما ويسلّمان عليه، تكرمة لها وإيجاباً لحقّه، وكتب له بكلّ يوم يصوم منه كصيام ألف عام"],"ft20":["من صام من رجب عشرين يوما فكأنّما عبد اللّه عشرين ألف عام"],"ft21":["من صام من رجب أحد وعشرين يوما شفّعه اللّه يوم القيامة في مثل ربيعة ومضر، كلّهم من أهل الخطايا والذنوب"],"ft22":["من صام من رجب اثنين وعشرين يوما نادى مناد من السماء: أبشر يا وليّ اللّه من اللّه بالكرامة العظيمة ومرافقة الّذين أنعم اللّه عليهم من النبيّين والصدّيقين والشهداء والصالحين وحسن أولئك رفيقا"],"ft23":["من صام من رجب ثلاثة وعشرين يوما نودي من السماء: طوبى لك يا عبد اللّه نصبت قليلا ونعّمت طويلا، طوبى لك إذا كشف الغطاء عنك وأفضيت إلى جسيم ثواب ربّك الكريم وجاورت الجليل في دار السلام"],"ft24":["من صام من رجب أربعة وعشرين يوما، فإذا نزل به ملك الموت عليه السلام يرى له في صورة شابّ أمرد، عليه حلّة من ديباج أخضر على فرس من خيل الجنان وبيده حرير أخضر ممسّك بالمسك الأذفر، وبيده قدح من ذهب مملوّ من شراب الجنان فسقاه إياه عند خروج نفسه يهون عليه سكرات الموت، ثم يأخذ روحه في تلك الحريرة، فيفوح منها رائحة يستنشقها أهل السماوات السبع فيظلّ في قبره ريّان، ويبعث ريّان حتّى يرد حوض النبي صلّى اللّه عليه وآله"],"ft25":["من صام من رجب خمسة وعشرين يوما فإنّه إذا خرج من قبره تلقّاه سبعون ألف ملك، بيد كلّ ملك منهم لواء من درّ وياقوت ومعهم طرائف الحلي والحلل، فيقولون: يا ولي اللّه النجاة إلى ربّك، فهو من أول الناس دخولا في جنّات عدن مع المقرّبين الذين رضي اللّه عنهم ورضوا عنه ذلك هو الفوز العظيم"],"ft26":["من صام من رجب ستّة وعشرين يوما بني اللّه عزّ وجلّ له في ظلّ عرشه مائة قصر من درّ وياقوت، على رأس كلّ قصر خيمة حمراء من حرير الجنان، يسكنها ناعماً والناس في الحساب"],"ft27":["من صام من رجب سبعة وعشرين يوماً أوسع اللّه عليه القبر مسيرة أربعمائة عام، وملأ جميع ذلك مسكاً وعنبراً"],"ft28":["من صام من رجب ثمانية وعشرين يوما جعل اللّه عزّ وجلّ بينه وبين النار سبع خنادق، كلّ خندق ما بين السماء والأرض مسيرة خمسمائة عام . وروى جعفر بن محمد الدوريستي في كتاب الحسني بإسناده إلى الرضا عليه السلام قال: ومن صام يوم الثامن والعشرين من رجب كان صومه لذلك اليوم كفّارة تسعين سنة"],"ft29":["من صام من رجب تسعة وعشرين يوماً غفر اللّه له ولو كان عشّاراً ولو كانت امرأة فجرت سبعين مرّة، بعد ما أرادت به وجه اللّه والخلاص من جهنم، يغفر لها . وروى جعفر بن محمد الدوريستي في كتابه بإسناده إلى الرضا عليه السلام قال: ومن صام يوم التّاسع والعشرين عن رجب كان صومه ذلك اليوم كفارة مائة سنة"],"ft30":["من صام من رجب ثلاثين يوما نادى مناد من السماء: يا عبد اللّه امّا ما مضى فقد غفر لك فاستأنف العمل فيما بقي، فأعطاه اللّه في الجنان كلها، في كلّ جنّة أربعين ألف مدينة من ذهب، في كلّ مدينة أربعون ألف ألف قصر، في كلّ قصر أربعون ألف ألف بيت، في كل بيت أربعون ألف ألف مائة من ذهب، على كل مائدة أربعون ألف ألف قصعة، في كلّ قصعة أربعون ألف ألف لون من الطعام والشراب، لكل طعام وشراب من ذلك لون على حدّة، وفي كل بيت أربعون ألف ألف سرير من ذهب، طول كل سرير الف ذراع في عرض الف ذراع، على كل سرير جارية من الحور العين، عليها ثلاثمائة ألف ذؤابة من نور، تحمل كلّ ذؤابة منها ألف ألف وصيفة تغلفها بالمسك والعنبر، الى ان يوافيها صائم رجب، هذا لمن صام رجب كلّه"],"rg1":["اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ النَّبِيِّ الأُمِّيِّ وَعَلَى آلِهِ"],"rg2":["سُبُّوحٌ قُدُّوسٌ رَبُّ المَلائِكَةِ وَالرُّوحِ"],"rg3":["رَبِّ اغْفِرْ وَارْحَمْ وَتَجَاوَزْ عَمَّا تَعْلَمُ","إِنَّكَ أَنْتَ العَلِيُّ الأَعْظَمُ"],"salman0":["لا إِلهَ إِلَّا اللهُ وَحْدَهُ لا شَرِيكَ لَهُ","لَهُ المُلْكُ وَلَهُ الحَمْدُ","يُحْيِي وَيُمِيتُ","وَهُوَ حَيٌّ لا يَمُوتُ","بِيَدِهِ الخَيْرُ","وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"],"salman1":["اللَّهُمَّ لا مَانِعَ لِمَا أَعْطَيْتَ","وَلا مُعْطِيَ لِمَا مَنَعْتَ","وَلا يَنْفَعُ ذَا الجَدِّ مِنْكَ الجَدُّ"],"salman2":["إِلهاً وَاحِداً أَحَداً فَرْداً صَمَداً","لَمْ يَتَّخِذْ صَاحِبَةً وَلا وَلَداً"],"salman3":["وَصَلَّى اللهُ عَلَى مُحَمَّدٍ وَآلِهِ الطَّاهِرِينَ","وَلا حَوْلَ وَلا قُوَّةَ إِلَّا بِاللهِ العَلِيِّ العَظِيمِ"],"frist":["أَسْتَغْفِرُ اللهَ الَّذِي لا إِلهَ إِلَّا هُوَ وَأَسْأَلُهُ التَّوْبَةَ"],"istz":["أَسْتَغْفِرُ اللهَ ذَا الجَلالِ وَالإِكْرَامِ مِنْ جَمِيعِ الذُّنُوبِ وَالآثَامِ"],"tawba":["أَسْتَغْفِرُ اللهَ وَأَسْأَلُهُ التَّوْبَةَ"],"tahlil":["لا إِلهَ إِلَّا اللهُ"],"zad1":["سُبْحَانَ اللهِ وَالحَمْدُ للهِ وَلا إِلهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ","وَلا حَوْلَ وَلا قُوَّةَ إِلَّا بِاللهِ العَلِيِّ العَظِيمِ"],"zad2":["اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ"],"zad3":["اللَّهُمَّ اغْفِرْ لِلْمُؤْمِنِينَ وَالمُؤْمِنَاتِ"],"zad4":["أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ"],"n15":["اللهُ اللهُ رَبِّي لا أُشْرِكُ بِهِ شَيْئاً","وَلا أَتَّخِذُ مِنْ دُونِهِ وَلِيّاً"],"n27":["الحَمْدُ للهِ الَّذِي لَمْ يَتَّخِذْ وَلَداً","وَلَمْ يَكُنْ لَهُ شَرِيكٌ فِي المُلْكِ","وَلَمْ يَكُنْ لَهُ وَلِيٌّ مِنَ الذُّلِّ","وَكَبِّرْهُ تَكْبِيراً","اللَّهُمَّ إِنِّي أَسْأَلُكَ بِمَعَاقِدِ عِزِّكَ عَلَى أَرْكَانِ عَرْشِكَ","وَمُنْتَهَى الرَّحْمَةِ مِنْ كِتَابِكَ","وَبِاسْمِكَ الأَعْظَمِ الأَعْظَمِ الأَعْظَمِ","وَذِكْرِكَ الأَعْلَى الأَعْلَى الأَعْلَى","وَبِكَلِمَاتِكَ التَّامَّاتِ","أَنْ تُصَلِّيَ عَلَى مُحَمَّدٍ وَآلِهِ","وَأَنْ تَفْعَلَ بِي مَا أَنْتَ أَهْلُهُ"],"d27a":["لا إِلهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ","وَسُبْحَانَ اللهِ وَالحَمْدُ للهِ","وَلا حَوْلَ وَلا قُوَّةَ إِلَّا بِاللهِ العَلِيِّ العَظِيمِ"],"d27b":["اللهُ اللهُ رَبِّي لا أُشْرِكُ بِهِ شَيْئاً"],"d27c":["لا أُشْرِكُ بِرَبِّي أَحَداً"],"d27e":["لا إِلهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ","وَسُبْحَانَ اللهِ","وَلا حَوْلَ وَلا قُوَّةَ إِلَّا بِاللهِ"]}</script>
+<!-- Quran text: Tanzil Quran Text (Uthmani, Version 1.1). Copyright (C) 2007-2026 Tanzil Project. License: Creative Commons Attribution 3.0. https://tanzil.net - the text is unchanged. -->
+<script type="application/json" id="quran">{"fatiha":{"t":"سورة الفاتحة","s":"7 آيات","b":null,"v":[[1,"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ"],[2,"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ"],[3,"ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ"],[4,"مَـٰلِكِ يَوْمِ ٱلدِّينِ"],[5,"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"],[6,"ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ"],[7,"صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"]]},"ikhlas":{"t":"سورة الإخلاص","s":"4 آيات","b":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"قُلْ هُوَ ٱللَّهُ أَحَدٌ"],[2,"ٱللَّهُ ٱلصَّمَدُ"],[3,"لَمْ يَلِدْ وَلَمْ يُولَدْ"],[4,"وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"]]},"falaq":{"t":"سورة الفلق","s":"5 آيات","b":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ"],[2,"مِن شَرِّ مَا خَلَقَ"],[3,"وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ"],[4,"وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ"],[5,"وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"]]},"nas":{"t":"سورة الناس","s":"6 آيات","b":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ"],[2,"مَلِكِ ٱلنَّاسِ"],[3,"إِلَـٰهِ ٱلنَّاسِ"],[4,"مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ"],[5,"ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ"],[6,"مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ"]]},"kafirun":{"t":"سورة الكافرون","s":"6 آيات","b":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ"],[2,"لَآ أَعْبُدُ مَا تَعْبُدُونَ"],[3,"وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ"],[4,"وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ"],[5,"وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ"],[6,"لَكُمْ دِينُكُمْ وَلِىَ دِينِ"]]},"qadr":{"t":"سورة القدر","s":"5 آيات","b":"بِّسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"إِنَّآ أَنزَلْنَـٰهُ فِى لَيْلَةِ ٱلْقَدْرِ"],[2,"وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ"],[3,"لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ"],[4,"تَنَزَّلُ ٱلْمَلَـٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ"],[5,"سَلَـٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ"]]},"takathur":{"t":"سورة التكاثر","s":"8 آيات","b":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"أَلْهَىٰكُمُ ٱلتَّكَاثُرُ"],[2,"حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ"],[3,"كَلَّا سَوْفَ تَعْلَمُونَ"],[4,"ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ"],[5,"كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ"],[6,"لَتَرَوُنَّ ٱلْجَحِيمَ"],[7,"ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ"],[8,"ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ"]]},"nasr":{"t":"سورة النصر","s":"3 آيات","b":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ"],[2,"وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا"],[3,"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا"]]},"adiyat":{"t":"سورة العاديات","s":"11 آية","b":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"وَٱلْعَـٰدِيَـٰتِ ضَبْحًا"],[2,"فَٱلْمُورِيَـٰتِ قَدْحًا"],[3,"فَٱلْمُغِيرَٰتِ صُبْحًا"],[4,"فَأَثَرْنَ بِهِۦ نَقْعًا"],[5,"فَوَسَطْنَ بِهِۦ جَمْعًا"],[6,"إِنَّ ٱلْإِنسَـٰنَ لِرَبِّهِۦ لَكَنُودٌ"],[7,"وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ"],[8,"وَإِنَّهُۥ لِحُبِّ ٱلْخَيْرِ لَشَدِيدٌ"],[9,"أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِى ٱلْقُبُورِ"],[10,"وَحُصِّلَ مَا فِى ٱلصُّدُورِ"],[11,"إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ لَّخَبِيرٌۢ"]]},"kawthar":{"t":"سورة الكوثر","s":"3 آيات","b":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ"],[2,"فَصَلِّ لِرَبِّكَ وَٱنْحَرْ"],[3,"إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ"]]},"duha":{"t":"سورة الضحى","s":"11 آية","b":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"وَٱلضُّحَىٰ"],[2,"وَٱلَّيْلِ إِذَا سَجَىٰ"],[3,"مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ"],[4,"وَلَلْـَٔاخِرَةُ خَيْرٌ لَّكَ مِنَ ٱلْأُولَىٰ"],[5,"وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ"],[6,"أَلَمْ يَجِدْكَ يَتِيمًا فَـَٔاوَىٰ"],[7,"وَوَجَدَكَ ضَآلًّا فَهَدَىٰ"],[8,"وَوَجَدَكَ عَآئِلًا فَأَغْنَىٰ"],[9,"فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ"],[10,"وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ"],[11,"وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ"]]},"sharh":{"t":"سورة الشرح","s":"8 آيات","b":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ"],[2,"وَوَضَعْنَا عَنكَ وِزْرَكَ"],[3,"ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ"],[4,"وَرَفَعْنَا لَكَ ذِكْرَكَ"],[5,"فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا"],[6,"إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا"],[7,"فَإِذَا فَرَغْتَ فَٱنصَبْ"],[8,"وَإِلَىٰ رَبِّكَ فَٱرْغَب"]]},"ala":{"t":"سورة الأعلى","s":"19 آية","b":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى"],[2,"ٱلَّذِى خَلَقَ فَسَوَّىٰ"],[3,"وَٱلَّذِى قَدَّرَ فَهَدَىٰ"],[4,"وَٱلَّذِىٓ أَخْرَجَ ٱلْمَرْعَىٰ"],[5,"فَجَعَلَهُۥ غُثَآءً أَحْوَىٰ"],[6,"سَنُقْرِئُكَ فَلَا تَنسَىٰٓ"],[7,"إِلَّا مَا شَآءَ ٱللَّهُ ۚ إِنَّهُۥ يَعْلَمُ ٱلْجَهْرَ وَمَا يَخْفَىٰ"],[8,"وَنُيَسِّرُكَ لِلْيُسْرَىٰ"],[9,"فَذَكِّرْ إِن نَّفَعَتِ ٱلذِّكْرَىٰ"],[10,"سَيَذَّكَّرُ مَن يَخْشَىٰ"],[11,"وَيَتَجَنَّبُهَا ٱلْأَشْقَى"],[12,"ٱلَّذِى يَصْلَى ٱلنَّارَ ٱلْكُبْرَىٰ"],[13,"ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ"],[14,"قَدْ أَفْلَحَ مَن تَزَكَّىٰ"],[15,"وَذَكَرَ ٱسْمَ رَبِّهِۦ فَصَلَّىٰ"],[16,"بَلْ تُؤْثِرُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا"],[17,"وَٱلْـَٔاخِرَةُ خَيْرٌ وَأَبْقَىٰٓ"],[18,"إِنَّ هَـٰذَا لَفِى ٱلصُّحُفِ ٱلْأُولَىٰ"],[19,"صُحُفِ إِبْرَٰهِيمَ وَمُوسَىٰ"]]},"yasin":{"t":"سورة يس","s":"83 آية","b":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"يسٓ"],[2,"وَٱلْقُرْءَانِ ٱلْحَكِيمِ"],[3,"إِنَّكَ لَمِنَ ٱلْمُرْسَلِينَ"],[4,"عَلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ"],[5,"تَنزِيلَ ٱلْعَزِيزِ ٱلرَّحِيمِ"],[6,"لِتُنذِرَ قَوْمًا مَّآ أُنذِرَ ءَابَآؤُهُمْ فَهُمْ غَـٰفِلُونَ"],[7,"لَقَدْ حَقَّ ٱلْقَوْلُ عَلَىٰٓ أَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُونَ"],[8,"إِنَّا جَعَلْنَا فِىٓ أَعْنَـٰقِهِمْ أَغْلَـٰلًا فَهِىَ إِلَى ٱلْأَذْقَانِ فَهُم مُّقْمَحُونَ"],[9,"وَجَعَلْنَا مِنۢ بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَـٰهُمْ فَهُمْ لَا يُبْصِرُونَ"],[10,"وَسَوَآءٌ عَلَيْهِمْ ءَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ"],[11,"إِنَّمَا تُنذِرُ مَنِ ٱتَّبَعَ ٱلذِّكْرَ وَخَشِىَ ٱلرَّحْمَـٰنَ بِٱلْغَيْبِ ۖ فَبَشِّرْهُ بِمَغْفِرَةٍ وَأَجْرٍ كَرِيمٍ"],[12,"إِنَّا نَحْنُ نُحْىِ ٱلْمَوْتَىٰ وَنَكْتُبُ مَا قَدَّمُوا۟ وَءَاثَـٰرَهُمْ ۚ وَكُلَّ شَىْءٍ أَحْصَيْنَـٰهُ فِىٓ إِمَامٍ مُّبِينٍ"],[13,"وَٱضْرِبْ لَهُم مَّثَلًا أَصْحَـٰبَ ٱلْقَرْيَةِ إِذْ جَآءَهَا ٱلْمُرْسَلُونَ"],[14,"إِذْ أَرْسَلْنَآ إِلَيْهِمُ ٱثْنَيْنِ فَكَذَّبُوهُمَا فَعَزَّزْنَا بِثَالِثٍ فَقَالُوٓا۟ إِنَّآ إِلَيْكُم مُّرْسَلُونَ"],[15,"قَالُوا۟ مَآ أَنتُمْ إِلَّا بَشَرٌ مِّثْلُنَا وَمَآ أَنزَلَ ٱلرَّحْمَـٰنُ مِن شَىْءٍ إِنْ أَنتُمْ إِلَّا تَكْذِبُونَ"],[16,"قَالُوا۟ رَبُّنَا يَعْلَمُ إِنَّآ إِلَيْكُمْ لَمُرْسَلُونَ"],[17,"وَمَا عَلَيْنَآ إِلَّا ٱلْبَلَـٰغُ ٱلْمُبِينُ"],[18,"قَالُوٓا۟ إِنَّا تَطَيَّرْنَا بِكُمْ ۖ لَئِن لَّمْ تَنتَهُوا۟ لَنَرْجُمَنَّكُمْ وَلَيَمَسَّنَّكُم مِّنَّا عَذَابٌ أَلِيمٌ"],[19,"قَالُوا۟ طَـٰٓئِرُكُم مَّعَكُمْ ۚ أَئِن ذُكِّرْتُم ۚ بَلْ أَنتُمْ قَوْمٌ مُّسْرِفُونَ"],[20,"وَجَآءَ مِنْ أَقْصَا ٱلْمَدِينَةِ رَجُلٌ يَسْعَىٰ قَالَ يَـٰقَوْمِ ٱتَّبِعُوا۟ ٱلْمُرْسَلِينَ"],[21,"ٱتَّبِعُوا۟ مَن لَّا يَسْـَٔلُكُمْ أَجْرًا وَهُم مُّهْتَدُونَ"],[22,"وَمَا لِىَ لَآ أَعْبُدُ ٱلَّذِى فَطَرَنِى وَإِلَيْهِ تُرْجَعُونَ"],[23,"ءَأَتَّخِذُ مِن دُونِهِۦٓ ءَالِهَةً إِن يُرِدْنِ ٱلرَّحْمَـٰنُ بِضُرٍّ لَّا تُغْنِ عَنِّى شَفَـٰعَتُهُمْ شَيْـًٔا وَلَا يُنقِذُونِ"],[24,"إِنِّىٓ إِذًا لَّفِى ضَلَـٰلٍ مُّبِينٍ"],[25,"إِنِّىٓ ءَامَنتُ بِرَبِّكُمْ فَٱسْمَعُونِ"],[26,"قِيلَ ٱدْخُلِ ٱلْجَنَّةَ ۖ قَالَ يَـٰلَيْتَ قَوْمِى يَعْلَمُونَ"],[27,"بِمَا غَفَرَ لِى رَبِّى وَجَعَلَنِى مِنَ ٱلْمُكْرَمِينَ"],[28,"وَمَآ أَنزَلْنَا عَلَىٰ قَوْمِهِۦ مِنۢ بَعْدِهِۦ مِن جُندٍ مِّنَ ٱلسَّمَآءِ وَمَا كُنَّا مُنزِلِينَ"],[29,"إِن كَانَتْ إِلَّا صَيْحَةً وَٰحِدَةً فَإِذَا هُمْ خَـٰمِدُونَ"],[30,"يَـٰحَسْرَةً عَلَى ٱلْعِبَادِ ۚ مَا يَأْتِيهِم مِّن رَّسُولٍ إِلَّا كَانُوا۟ بِهِۦ يَسْتَهْزِءُونَ"],[31,"أَلَمْ يَرَوْا۟ كَمْ أَهْلَكْنَا قَبْلَهُم مِّنَ ٱلْقُرُونِ أَنَّهُمْ إِلَيْهِمْ لَا يَرْجِعُونَ"],[32,"وَإِن كُلٌّ لَّمَّا جَمِيعٌ لَّدَيْنَا مُحْضَرُونَ"],[33,"وَءَايَةٌ لَّهُمُ ٱلْأَرْضُ ٱلْمَيْتَةُ أَحْيَيْنَـٰهَا وَأَخْرَجْنَا مِنْهَا حَبًّا فَمِنْهُ يَأْكُلُونَ"],[34,"وَجَعَلْنَا فِيهَا جَنَّـٰتٍ مِّن نَّخِيلٍ وَأَعْنَـٰبٍ وَفَجَّرْنَا فِيهَا مِنَ ٱلْعُيُونِ"],[35,"لِيَأْكُلُوا۟ مِن ثَمَرِهِۦ وَمَا عَمِلَتْهُ أَيْدِيهِمْ ۖ أَفَلَا يَشْكُرُونَ"],[36,"سُبْحَـٰنَ ٱلَّذِى خَلَقَ ٱلْأَزْوَٰجَ كُلَّهَا مِمَّا تُنۢبِتُ ٱلْأَرْضُ وَمِنْ أَنفُسِهِمْ وَمِمَّا لَا يَعْلَمُونَ"],[37,"وَءَايَةٌ لَّهُمُ ٱلَّيْلُ نَسْلَخُ مِنْهُ ٱلنَّهَارَ فَإِذَا هُم مُّظْلِمُونَ"],[38,"وَٱلشَّمْسُ تَجْرِى لِمُسْتَقَرٍّ لَّهَا ۚ ذَٰلِكَ تَقْدِيرُ ٱلْعَزِيزِ ٱلْعَلِيمِ"],[39,"وَٱلْقَمَرَ قَدَّرْنَـٰهُ مَنَازِلَ حَتَّىٰ عَادَ كَٱلْعُرْجُونِ ٱلْقَدِيمِ"],[40,"لَا ٱلشَّمْسُ يَنۢبَغِى لَهَآ أَن تُدْرِكَ ٱلْقَمَرَ وَلَا ٱلَّيْلُ سَابِقُ ٱلنَّهَارِ ۚ وَكُلٌّ فِى فَلَكٍ يَسْبَحُونَ"],[41,"وَءَايَةٌ لَّهُمْ أَنَّا حَمَلْنَا ذُرِّيَّتَهُمْ فِى ٱلْفُلْكِ ٱلْمَشْحُونِ"],[42,"وَخَلَقْنَا لَهُم مِّن مِّثْلِهِۦ مَا يَرْكَبُونَ"],[43,"وَإِن نَّشَأْ نُغْرِقْهُمْ فَلَا صَرِيخَ لَهُمْ وَلَا هُمْ يُنقَذُونَ"],[44,"إِلَّا رَحْمَةً مِّنَّا وَمَتَـٰعًا إِلَىٰ حِينٍ"],[45,"وَإِذَا قِيلَ لَهُمُ ٱتَّقُوا۟ مَا بَيْنَ أَيْدِيكُمْ وَمَا خَلْفَكُمْ لَعَلَّكُمْ تُرْحَمُونَ"],[46,"وَمَا تَأْتِيهِم مِّنْ ءَايَةٍ مِّنْ ءَايَـٰتِ رَبِّهِمْ إِلَّا كَانُوا۟ عَنْهَا مُعْرِضِينَ"],[47,"وَإِذَا قِيلَ لَهُمْ أَنفِقُوا۟ مِمَّا رَزَقَكُمُ ٱللَّهُ قَالَ ٱلَّذِينَ كَفَرُوا۟ لِلَّذِينَ ءَامَنُوٓا۟ أَنُطْعِمُ مَن لَّوْ يَشَآءُ ٱللَّهُ أَطْعَمَهُۥٓ إِنْ أَنتُمْ إِلَّا فِى ضَلَـٰلٍ مُّبِينٍ"],[48,"وَيَقُولُونَ مَتَىٰ هَـٰذَا ٱلْوَعْدُ إِن كُنتُمْ صَـٰدِقِينَ"],[49,"مَا يَنظُرُونَ إِلَّا صَيْحَةً وَٰحِدَةً تَأْخُذُهُمْ وَهُمْ يَخِصِّمُونَ"],[50,"فَلَا يَسْتَطِيعُونَ تَوْصِيَةً وَلَآ إِلَىٰٓ أَهْلِهِمْ يَرْجِعُونَ"],[51,"وَنُفِخَ فِى ٱلصُّورِ فَإِذَا هُم مِّنَ ٱلْأَجْدَاثِ إِلَىٰ رَبِّهِمْ يَنسِلُونَ"],[52,"قَالُوا۟ يَـٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا ۜ ۗ هَـٰذَا مَا وَعَدَ ٱلرَّحْمَـٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ"],[53,"إِن كَانَتْ إِلَّا صَيْحَةً وَٰحِدَةً فَإِذَا هُمْ جَمِيعٌ لَّدَيْنَا مُحْضَرُونَ"],[54,"فَٱلْيَوْمَ لَا تُظْلَمُ نَفْسٌ شَيْـًٔا وَلَا تُجْزَوْنَ إِلَّا مَا كُنتُمْ تَعْمَلُونَ"],[55,"إِنَّ أَصْحَـٰبَ ٱلْجَنَّةِ ٱلْيَوْمَ فِى شُغُلٍ فَـٰكِهُونَ"],[56,"هُمْ وَأَزْوَٰجُهُمْ فِى ظِلَـٰلٍ عَلَى ٱلْأَرَآئِكِ مُتَّكِـُٔونَ"],[57,"لَهُمْ فِيهَا فَـٰكِهَةٌ وَلَهُم مَّا يَدَّعُونَ"],[58,"سَلَـٰمٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ"],[59,"وَٱمْتَـٰزُوا۟ ٱلْيَوْمَ أَيُّهَا ٱلْمُجْرِمُونَ"],[60,"أَلَمْ أَعْهَدْ إِلَيْكُمْ يَـٰبَنِىٓ ءَادَمَ أَن لَّا تَعْبُدُوا۟ ٱلشَّيْطَـٰنَ ۖ إِنَّهُۥ لَكُمْ عَدُوٌّ مُّبِينٌ"],[61,"وَأَنِ ٱعْبُدُونِى ۚ هَـٰذَا صِرَٰطٌ مُّسْتَقِيمٌ"],[62,"وَلَقَدْ أَضَلَّ مِنكُمْ جِبِلًّا كَثِيرًا ۖ أَفَلَمْ تَكُونُوا۟ تَعْقِلُونَ"],[63,"هَـٰذِهِۦ جَهَنَّمُ ٱلَّتِى كُنتُمْ تُوعَدُونَ"],[64,"ٱصْلَوْهَا ٱلْيَوْمَ بِمَا كُنتُمْ تَكْفُرُونَ"],[65,"ٱلْيَوْمَ نَخْتِمُ عَلَىٰٓ أَفْوَٰهِهِمْ وَتُكَلِّمُنَآ أَيْدِيهِمْ وَتَشْهَدُ أَرْجُلُهُم بِمَا كَانُوا۟ يَكْسِبُونَ"],[66,"وَلَوْ نَشَآءُ لَطَمَسْنَا عَلَىٰٓ أَعْيُنِهِمْ فَٱسْتَبَقُوا۟ ٱلصِّرَٰطَ فَأَنَّىٰ يُبْصِرُونَ"],[67,"وَلَوْ نَشَآءُ لَمَسَخْنَـٰهُمْ عَلَىٰ مَكَانَتِهِمْ فَمَا ٱسْتَطَـٰعُوا۟ مُضِيًّا وَلَا يَرْجِعُونَ"],[68,"وَمَن نُّعَمِّرْهُ نُنَكِّسْهُ فِى ٱلْخَلْقِ ۖ أَفَلَا يَعْقِلُونَ"],[69,"وَمَا عَلَّمْنَـٰهُ ٱلشِّعْرَ وَمَا يَنۢبَغِى لَهُۥٓ ۚ إِنْ هُوَ إِلَّا ذِكْرٌ وَقُرْءَانٌ مُّبِينٌ"],[70,"لِّيُنذِرَ مَن كَانَ حَيًّا وَيَحِقَّ ٱلْقَوْلُ عَلَى ٱلْكَـٰفِرِينَ"],[71,"أَوَلَمْ يَرَوْا۟ أَنَّا خَلَقْنَا لَهُم مِّمَّا عَمِلَتْ أَيْدِينَآ أَنْعَـٰمًا فَهُمْ لَهَا مَـٰلِكُونَ"],[72,"وَذَلَّلْنَـٰهَا لَهُمْ فَمِنْهَا رَكُوبُهُمْ وَمِنْهَا يَأْكُلُونَ"],[73,"وَلَهُمْ فِيهَا مَنَـٰفِعُ وَمَشَارِبُ ۖ أَفَلَا يَشْكُرُونَ"],[74,"وَٱتَّخَذُوا۟ مِن دُونِ ٱللَّهِ ءَالِهَةً لَّعَلَّهُمْ يُنصَرُونَ"],[75,"لَا يَسْتَطِيعُونَ نَصْرَهُمْ وَهُمْ لَهُمْ جُندٌ مُّحْضَرُونَ"],[76,"فَلَا يَحْزُنكَ قَوْلُهُمْ ۘ إِنَّا نَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ"],[77,"أَوَلَمْ يَرَ ٱلْإِنسَـٰنُ أَنَّا خَلَقْنَـٰهُ مِن نُّطْفَةٍ فَإِذَا هُوَ خَصِيمٌ مُّبِينٌ"],[78,"وَضَرَبَ لَنَا مَثَلًا وَنَسِىَ خَلْقَهُۥ ۖ قَالَ مَن يُحْىِ ٱلْعِظَـٰمَ وَهِىَ رَمِيمٌ"],[79,"قُلْ يُحْيِيهَا ٱلَّذِىٓ أَنشَأَهَآ أَوَّلَ مَرَّةٍ ۖ وَهُوَ بِكُلِّ خَلْقٍ عَلِيمٌ"],[80,"ٱلَّذِى جَعَلَ لَكُم مِّنَ ٱلشَّجَرِ ٱلْأَخْضَرِ نَارًا فَإِذَآ أَنتُم مِّنْهُ تُوقِدُونَ"],[81,"أَوَلَيْسَ ٱلَّذِى خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ بِقَـٰدِرٍ عَلَىٰٓ أَن يَخْلُقَ مِثْلَهُم ۚ بَلَىٰ وَهُوَ ٱلْخَلَّـٰقُ ٱلْعَلِيمُ"],[82,"إِنَّمَآ أَمْرُهُۥٓ إِذَآ أَرَادَ شَيْـًٔا أَن يَقُولَ لَهُۥ كُن فَيَكُونُ"],[83,"فَسُبْحَـٰنَ ٱلَّذِى بِيَدِهِۦ مَلَكُوتُ كُلِّ شَىْءٍ وَإِلَيْهِ تُرْجَعُونَ"]]},"mulk":{"t":"سورة الملك","s":"30 آية","b":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","v":[[1,"تَبَـٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ"],[2,"ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۚ وَهُوَ ٱلْعَزِيزُ ٱلْغَفُورُ"],[3,"ٱلَّذِى خَلَقَ سَبْعَ سَمَـٰوَٰتٍ طِبَاقًا ۖ مَّا تَرَىٰ فِى خَلْقِ ٱلرَّحْمَـٰنِ مِن تَفَـٰوُتٍ ۖ فَٱرْجِعِ ٱلْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ"],[4,"ثُمَّ ٱرْجِعِ ٱلْبَصَرَ كَرَّتَيْنِ يَنقَلِبْ إِلَيْكَ ٱلْبَصَرُ خَاسِئًا وَهُوَ حَسِيرٌ"],[5,"وَلَقَدْ زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنْيَا بِمَصَـٰبِيحَ وَجَعَلْنَـٰهَا رُجُومًا لِّلشَّيَـٰطِينِ ۖ وَأَعْتَدْنَا لَهُمْ عَذَابَ ٱلسَّعِيرِ"],[6,"وَلِلَّذِينَ كَفَرُوا۟ بِرَبِّهِمْ عَذَابُ جَهَنَّمَ ۖ وَبِئْسَ ٱلْمَصِيرُ"],[7,"إِذَآ أُلْقُوا۟ فِيهَا سَمِعُوا۟ لَهَا شَهِيقًا وَهِىَ تَفُورُ"],[8,"تَكَادُ تَمَيَّزُ مِنَ ٱلْغَيْظِ ۖ كُلَّمَآ أُلْقِىَ فِيهَا فَوْجٌ سَأَلَهُمْ خَزَنَتُهَآ أَلَمْ يَأْتِكُمْ نَذِيرٌ"],[9,"قَالُوا۟ بَلَىٰ قَدْ جَآءَنَا نَذِيرٌ فَكَذَّبْنَا وَقُلْنَا مَا نَزَّلَ ٱللَّهُ مِن شَىْءٍ إِنْ أَنتُمْ إِلَّا فِى ضَلَـٰلٍ كَبِيرٍ"],[10,"وَقَالُوا۟ لَوْ كُنَّا نَسْمَعُ أَوْ نَعْقِلُ مَا كُنَّا فِىٓ أَصْحَـٰبِ ٱلسَّعِيرِ"],[11,"فَٱعْتَرَفُوا۟ بِذَنۢبِهِمْ فَسُحْقًا لِّأَصْحَـٰبِ ٱلسَّعِيرِ"],[12,"إِنَّ ٱلَّذِينَ يَخْشَوْنَ رَبَّهُم بِٱلْغَيْبِ لَهُم مَّغْفِرَةٌ وَأَجْرٌ كَبِيرٌ"],[13,"وَأَسِرُّوا۟ قَوْلَكُمْ أَوِ ٱجْهَرُوا۟ بِهِۦٓ ۖ إِنَّهُۥ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ"],[14,"أَلَا يَعْلَمُ مَنْ خَلَقَ وَهُوَ ٱللَّطِيفُ ٱلْخَبِيرُ"],[15,"هُوَ ٱلَّذِى جَعَلَ لَكُمُ ٱلْأَرْضَ ذَلُولًا فَٱمْشُوا۟ فِى مَنَاكِبِهَا وَكُلُوا۟ مِن رِّزْقِهِۦ ۖ وَإِلَيْهِ ٱلنُّشُورُ"],[16,"ءَأَمِنتُم مَّن فِى ٱلسَّمَآءِ أَن يَخْسِفَ بِكُمُ ٱلْأَرْضَ فَإِذَا هِىَ تَمُورُ"],[17,"أَمْ أَمِنتُم مَّن فِى ٱلسَّمَآءِ أَن يُرْسِلَ عَلَيْكُمْ حَاصِبًا ۖ فَسَتَعْلَمُونَ كَيْفَ نَذِيرِ"],[18,"وَلَقَدْ كَذَّبَ ٱلَّذِينَ مِن قَبْلِهِمْ فَكَيْفَ كَانَ نَكِيرِ"],[19,"أَوَلَمْ يَرَوْا۟ إِلَى ٱلطَّيْرِ فَوْقَهُمْ صَـٰٓفَّـٰتٍ وَيَقْبِضْنَ ۚ مَا يُمْسِكُهُنَّ إِلَّا ٱلرَّحْمَـٰنُ ۚ إِنَّهُۥ بِكُلِّ شَىْءٍۭ بَصِيرٌ"],[20,"أَمَّنْ هَـٰذَا ٱلَّذِى هُوَ جُندٌ لَّكُمْ يَنصُرُكُم مِّن دُونِ ٱلرَّحْمَـٰنِ ۚ إِنِ ٱلْكَـٰفِرُونَ إِلَّا فِى غُرُورٍ"],[21,"أَمَّنْ هَـٰذَا ٱلَّذِى يَرْزُقُكُمْ إِنْ أَمْسَكَ رِزْقَهُۥ ۚ بَل لَّجُّوا۟ فِى عُتُوٍّ وَنُفُورٍ"],[22,"أَفَمَن يَمْشِى مُكِبًّا عَلَىٰ وَجْهِهِۦٓ أَهْدَىٰٓ أَمَّن يَمْشِى سَوِيًّا عَلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ"],[23,"قُلْ هُوَ ٱلَّذِىٓ أَنشَأَكُمْ وَجَعَلَ لَكُمُ ٱلسَّمْعَ وَٱلْأَبْصَـٰرَ وَٱلْأَفْـِٔدَةَ ۖ قَلِيلًا مَّا تَشْكُرُونَ"],[24,"قُلْ هُوَ ٱلَّذِى ذَرَأَكُمْ فِى ٱلْأَرْضِ وَإِلَيْهِ تُحْشَرُونَ"],[25,"وَيَقُولُونَ مَتَىٰ هَـٰذَا ٱلْوَعْدُ إِن كُنتُمْ صَـٰدِقِينَ"],[26,"قُلْ إِنَّمَا ٱلْعِلْمُ عِندَ ٱللَّهِ وَإِنَّمَآ أَنَا۠ نَذِيرٌ مُّبِينٌ"],[27,"فَلَمَّا رَأَوْهُ زُلْفَةً سِيٓـَٔتْ وُجُوهُ ٱلَّذِينَ كَفَرُوا۟ وَقِيلَ هَـٰذَا ٱلَّذِى كُنتُم بِهِۦ تَدَّعُونَ"],[28,"قُلْ أَرَءَيْتُمْ إِنْ أَهْلَكَنِىَ ٱللَّهُ وَمَن مَّعِىَ أَوْ رَحِمَنَا فَمَن يُجِيرُ ٱلْكَـٰفِرِينَ مِنْ عَذَابٍ أَلِيمٍ"],[29,"قُلْ هُوَ ٱلرَّحْمَـٰنُ ءَامَنَّا بِهِۦ وَعَلَيْهِ تَوَكَّلْنَا ۖ فَسَتَعْلَمُونَ مَنْ هُوَ فِى ضَلَـٰلٍ مُّبِينٍ"],[30,"قُلْ أَرَءَيْتُمْ إِنْ أَصْبَحَ مَآؤُكُمْ غَوْرًا فَمَن يَأْتِيكُم بِمَآءٍ مَّعِينٍۭ"]]},"kursi":{"t":"آية الكرسي","s":"سورة البقرة، الآية 255","b":null,"v":[[255,"ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ"]],"x":{"l":"وتُقرأ في بعض الأعمال إلى «هم فيها خالدون»، وهي الآيتان 256 و257:","v":[[256,"لَآ إِكْرَاهَ فِى ٱلدِّينِ ۖ قَد تَّبَيَّنَ ٱلرُّشْدُ مِنَ ٱلْغَىِّ ۚ فَمَن يَكْفُرْ بِٱلطَّـٰغُوتِ وَيُؤْمِنۢ بِٱللَّهِ فَقَدِ ٱسْتَمْسَكَ بِٱلْعُرْوَةِ ٱلْوُثْقَىٰ لَا ٱنفِصَامَ لَهَا ۗ وَٱللَّهُ سَمِيعٌ عَلِيمٌ"],[257,"ٱللَّهُ وَلِىُّ ٱلَّذِينَ ءَامَنُوا۟ يُخْرِجُهُم مِّنَ ٱلظُّلُمَـٰتِ إِلَى ٱلنُّورِ ۖ وَٱلَّذِينَ كَفَرُوٓا۟ أَوْلِيَآؤُهُمُ ٱلطَّـٰغُوتُ يُخْرِجُونَهُم مِّنَ ٱلنُّورِ إِلَى ٱلظُّلُمَـٰتِ ۗ أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلنَّارِ ۖ هُمْ فِيهَا خَـٰلِدُونَ"]]}},"amana":{"t":"«آمن الرسول» إلى آخر البقرة","s":"سورة البقرة، الآيتان 285 و286","b":null,"v":[[285,"ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِۦ وَٱلْمُؤْمِنُونَ ۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِۦ ۚ وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ"],[286,"لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ"]]},"kahf":{"t":"آخر سورة الكهف","s":"سورة الكهف، الآية 110","b":null,"v":[[110,"قُلْ إِنَّمَآ أَنَا۠ بَشَرٌ مِّثْلُكُمْ يُوحَىٰٓ إِلَىَّ أَنَّمَآ إِلَـٰهُكُمْ إِلَـٰهٌ وَٰحِدٌ ۖ فَمَن كَانَ يَرْجُوا۟ لِقَآءَ رَبِّهِۦ فَلْيَعْمَلْ عَمَلًا صَـٰلِحًا وَلَا يُشْرِكْ بِعِبَادَةِ رَبِّهِۦٓ أَحَدًۢا"]]},"ilah":{"t":"«وإلهكم إله واحد»","s":"سورة البقرة، الآيات 163 إلى 165","b":null,"v":[[163,"وَإِلَـٰهُكُمْ إِلَـٰهٌ وَٰحِدٌ ۖ لَّآ إِلَـٰهَ إِلَّا هُوَ ٱلرَّحْمَـٰنُ ٱلرَّحِيمُ"],[164,"إِنَّ فِى خَلْقِ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَٱخْتِلَـٰفِ ٱلَّيْلِ وَٱلنَّهَارِ وَٱلْفُلْكِ ٱلَّتِى تَجْرِى فِى ٱلْبَحْرِ بِمَا يَنفَعُ ٱلنَّاسَ وَمَآ أَنزَلَ ٱللَّهُ مِنَ ٱلسَّمَآءِ مِن مَّآءٍ فَأَحْيَا بِهِ ٱلْأَرْضَ بَعْدَ مَوْتِهَا وَبَثَّ فِيهَا مِن كُلِّ دَآبَّةٍ وَتَصْرِيفِ ٱلرِّيَـٰحِ وَٱلسَّحَابِ ٱلْمُسَخَّرِ بَيْنَ ٱلسَّمَآءِ وَٱلْأَرْضِ لَـَٔايَـٰتٍ لِّقَوْمٍ يَعْقِلُونَ"],[165,"وَمِنَ ٱلنَّاسِ مَن يَتَّخِذُ مِن دُونِ ٱللَّهِ أَندَادًا يُحِبُّونَهُمْ كَحُبِّ ٱللَّهِ ۖ وَٱلَّذِينَ ءَامَنُوٓا۟ أَشَدُّ حُبًّا لِّلَّهِ ۗ وَلَوْ يَرَى ٱلَّذِينَ ظَلَمُوٓا۟ إِذْ يَرَوْنَ ٱلْعَذَابَ أَنَّ ٱلْقُوَّةَ لِلَّهِ جَمِيعًا وَأَنَّ ٱللَّهَ شَدِيدُ ٱلْعَذَابِ"]]}}</script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const app = $('#app'), sheet = $('#sheet'), foot = $('#sh-f'), tabs = $('.tabs');
+const T = JSON.parse($('#texts').textContent), Q = JSON.parse($('#quran').textContent), qp = $('#qp');
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const DAY = 864e5;
+const WD = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const GM = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'];
+
+/* ---------- what is saved ---------- */
+const KEY = 'rajab1448', PFX = 'r1448-';
+const DEF = { start: '2026-12-11', len: 30, rag: 'both', tw: 1000, mg: '16:40', fj: '05:05' };
+const parseD = s => { const p = s.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); };
+function cleanCfg(c) {
+  c = c || {};
+  return {
+    start: /^\d{4}-\d{2}-\d{2}$/.test(c.start) && !isNaN(parseD(c.start)) ? c.start : DEF.start,
+    len: c.len === 29 ? 29 : 30,
+    rag: ['a', 'b', 'both'].includes(c.rag) ? c.rag : 'both',
+    tw: [100, 1000, 10000].includes(c.tw) ? c.tw : 1000,
+    mg: /^\d{2}:\d{2}$/.test(c.mg) ? c.mg : DEF.mg,
+    fj: /^\d{2}:\d{2}$/.test(c.fj) ? c.fj : DEF.fj
+  };
+}
+function cleanC(c) {
+  const o = {};
+  if (c && typeof c === 'object') for (const k in c) {
+    const v = c[k];
+    if (/^[A-Za-z0-9]{1,8}$/.test(k) && (typeof v === 'boolean' || (typeof v === 'number' && isFinite(v) && v >= 0 && v < 1e6))) o[k] = v;
+  }
+  return o;
+}
+const S = { days: {}, month: { c: {} }, cfg: { ...DEF }, dirty: {} };
+let canStore = true;
+const root = document.documentElement, THEME = KEY + '-theme';
+let mode = root.getAttribute('data-mode') || '';
+const dark = () => mode ? mode === 'dark' : root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+function setMode(m) {   // '' follows the system; kept on this device only
+  mode = m;
+  if (m) root.setAttribute('data-mode', m); else root.removeAttribute('data-mode');
+  try { if (m) localStorage.setItem(THEME, m); else localStorage.removeItem(THEME); } catch (e) { /* stays for this visit */ }
+}
+try {
+  const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (raw && typeof raw === 'object') {
+    for (const n in raw.days || {}) if (+n >= 1 && +n <= 30) S.days[+n] = { c: cleanC(raw.days[n] && raw.days[n].c) };
+    S.month = { c: cleanC(raw.month && raw.month.c) };
+    S.cfg = cleanCfg({ ...DEF, ...raw.cfg });
+    for (const id in raw.dirty || {}) if (validDoc(id)) S.dirty[id] = raw.dirty[id] === 2 ? 2 : 1;
+  }
+} catch (e) { canStore = false; }
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); canStore = true; } catch (e) { canStore = false; } }
+function validDoc(id) { return id === 'month' || id === 'cfg' || (/^d\d\d$/.test(id) && +id.slice(1) >= 1 && +id.slice(1) <= 30); }
+const docOf = scope => scope === 'm' ? 'month' : 'd' + String(scope).padStart(2, '0');
+const EMPTY = {};
+const get = (scope, id) => (scope === 'm' ? S.month.c : (S.days[scope] || { c: EMPTY }).c)[id];
+function set(scope, id, v) {
+  (scope === 'm' ? S.month : (S.days[scope] || (S.days[scope] = { c: {} }))).c[id] = v;
+  touch(docOf(scope));
+}
+
+/* ---------- saving to the account (private to each viewer), with this device as the fallback ---------- */
+let col = null, ready = false, net = 'off';
+const timers = {}, flying = {};
+function bodyOf(id) { return id === 'cfg' ? { ...S.cfg } : { c: { ...(id === 'month' ? S.month.c : (S.days[+id.slice(1)] || { c: {} }).c) } }; }
+function touch(id) {
+  S.dirty[id] = S.dirty[id] || 1; saveLocal(); paintSync();   // 1 = unsent changes, 2 = an unsent reset (see wipeTicks)
+  clearTimeout(timers[id]); timers[id] = setTimeout(() => push(id), 700);
+}
+async function push(id) {
+  if (!col || !ready || !S.dirty[id]) return;
+  if (flying[id]) { flying[id] = 2; return; }
+  flying[id] = 1;
+  try {
+    await col.doc(PFX + id).set(bodyOf(id));
+    if (flying[id] === 1) { delete S.dirty[id]; saveLocal(); }
+  } catch (e) {
+    if (e && e.code === 'invalid_argument') { col = null; net = 'off'; }   // this viewer may not write: stay on the device
+  }
+  const again = flying[id] === 2; flying[id] = 0;
+  if (again) push(id);
+  paintSync();
+}
+/* the reset in settings: every tick and counter goes, here and in the account; the settings stay.
+   Each stored document is marked 2, so the copy in the account is replaced whole and can never be merged back in. The writes go out a few at a time. */
+function wipeTicks() {
+  S.days = {}; S.month = { c: {} };
+  ['month'].concat(Array.from({ length: 30 }, (x, i) => docOf(i + 1))).forEach((id, i) => {
+    S.dirty[id] = 2; clearTimeout(timers[id]); timers[id] = setTimeout(() => push(id), 700 + i * 100);
+  });
+  saveLocal(); paintSync();
+}
+function adopt(id, data) {
+  if (id === 'cfg') { if (!S.dirty.cfg) S.cfg = cleanCfg({ ...DEF, ...data }); return; }
+  const tgt = id === 'month' ? S.month : (S.days[+id.slice(1)] || (S.days[+id.slice(1)] = { c: {} }));
+  const remote = cleanC(data.c);
+  tgt.c = S.dirty[id] === 2 ? tgt.c : S.dirty[id] ? { ...remote, ...tgt.c } : remote;   // an unsent change on this device wins, field by field; an unsent reset wins whole
+}
+async function cloud() {
+  if (!window.claude || !window.claude.use) return;
+  net = 'wait'; paintSync();
+  let db = null, uid = null;
+  try {
+    const got = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    db = got[0]; uid = got[1] ? await got[1].id() : null;
+    if (db && uid) col = db.collection('data/users/' + uid);
+  } catch (e) { col = null; }
+  if (!col) { net = 'off'; paintSync(); return; }
+  const slow = setTimeout(() => { if (net === 'wait') { net = 'slow'; paintSync(); } }, 10000);
+  col.onSnapshot(snap => {
+    let changed = false;
+    snap.docs.forEach(d => {
+      const id = d.id.slice(PFX.length);
+      if (!d.id.startsWith(PFX) || !validDoc(id) || !d.exists || (d.metadata && d.metadata.hasPendingWrites)) return;
+      adopt(id, d.data() || {}); changed = true;
+    });
+    if (!snap.metadata.fromCache) {
+      clearTimeout(slow); ready = true; net = 'on';
+      Object.keys(S.dirty).forEach(push);
+    }
+    if (changed) { saveLocal(); if (sheet.hidden) render(); }
+    paintSync();
+  }, () => { clearTimeout(slow); col = null; ready = false; net = 'off'; paintSync(); });
+}
+function syncLabel() {
+  const pending = Object.keys(S.dirty).length;
+  if (net === 'on') return pending ? 'جارٍ الحفظ…' : 'محفوظ في حسابك';
+  if (net === 'wait') return 'جارٍ الاتصال…';
+  if (net === 'slow') return 'محفوظ على هذا الجهاز · بانتظار الاتصال';
+  return canStore ? 'محفوظ على هذا الجهاز فقط' : 'تعذّر الحفظ في هذا المتصفح';
+}
+function paintSync() { document.querySelectorAll('.sync').forEach(e => { e.textContent = syncLabel(); }); }
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) Object.keys(S.dirty).forEach(id => { clearTimeout(timers[id]); push(id); });
+});
+
+/* ---------- dates ---------- */
+const gdate = n => new Date(parseD(S.cfg.start) + (n - 1) * DAY);          // the daytime of Hijri day n; its night is the evening before (shown on the tab of day n - 1)
+const fmtG = d => WD[d.getUTCDay()] + ' ' + String(d.getUTCDate()) + ' ' + GM[d.getUTCMonth()];
+const shortG = d => String(d.getUTCDate()) + ' ' + GM[d.getUTCMonth()];
+/* The night of a Hijri day comes BEFORE its daytime: it runs from Maghrib (on the evening before) to Fajr. So "ليلة الجمعة" is Thursday evening. */
+function nowDay(now = new Date()) {
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()), mins = now.getHours() * 60 + now.getMinutes();
+  const at = v => { const p = v.split(':').map(Number); return p[0] * 60 + p[1]; };
+  // ponytail: fixed Maghrib and Fajr times (Settings) stand for the real ones, which move a few minutes over the month
+  const afterMaghrib = mins >= at(S.cfg.mg);
+  return { n: Math.round((today - parseD(S.cfg.start)) / DAY) + 1 + (afterMaghrib ? 1 : 0), night: afterMaghrib || mins < at(S.cfg.fj) };
+}
+/* Raghaib: a = the first Friday eve of Rajab; b = the eve that follows the first Thursday of Rajab. They differ only when day 1 is a Friday. */
+function raghaib() {
+  let fri = 0, thu = 0;
+  for (let n = 1; n <= 7; n++) { const w = gdate(n).getUTCDay(); if (w === 5 && !fri) fri = n; if (w === 4 && !thu) thu = n; }
+  const a = fri, b = thu + 1;
+  return { a, b, nights: a === b ? [a] : S.cfg.rag === 'a' ? [a] : S.cfg.rag === 'b' ? [b] : [a, b] };
+}
+
+/* ---------- the deeds ---------- */
+const AFTER = ['المغرب', 'العشاء', 'الصبح', 'الظهر', 'العصر'];
+const AP = { id: 'ap', t: 'يا مَن أرجوه لكلّ خير', m: 'عقب كل صلاة، وصباحاً ومساءً',
+  h: 'علّمه الإمام الصادق (ع) لمحمد بن ذكوان وقال: «قل في كل يوم من رجب صباحاً ومساءً وفي أعقاب صلواتك في يومك وليلتك».',
+  x: ['arjuhu', '>ثم مدّ (ع) يده اليسرى فقبض على لحيته ودعا بهذا الدعاء وهو يلوذ بسبّابته اليمنى، ثم قال:', 'arjuhu2'],
+  s: 'مفاتيح الجنان، الأعمال العامة لرجب (8)، عن إقبال السيد ابن طاووس' };
+const DUAS = [
+  { id: 'd1', t: 'يا مَن يملك حوائج السائلين', m: 'دعاء الإمام زين العابدين (ع) في الحِجر غرّة رجب', x: ['d1'], s: 'المفاتيح، الأعمال العامة (1)' },
+  { id: 'd2', t: 'خاب الوافدون على غيرك', m: 'كان يدعو به الإمام الصادق (ع) كل يوم من رجب', x: ['d2'], s: 'المفاتيح، الأعمال العامة (2)' },
+  { id: 'd3', t: 'اللهم إني أسألك صبر الشاكرين لك', m: 'عن الإمام الصادق (ع) · أجمع الدعوات', h: 'رواه الشيخ في المصباح عن المعلّى بن خنيس، ورواه السيد في الإقبال، ويظهر من روايته أنه أجمع الدعوات ويصلح لأن يُدعى به في كل الأوقات.', x: ['d3'], s: 'المفاتيح، الأعمال العامة (3)' },
+  { id: 'd4', t: 'اللهم يا ذا المِنَن السابغة', m: 'عن مصباح الشيخ الطوسي', h: 'يُدعى به أيضاً في مسجد صعصعة.', x: ['d4'], s: 'المفاتيح، الأعمال العامة (4)' },
+  { id: 'd5', t: 'اللهم إني أسألك بمعاني جميع ما يدعوك به ولاة أمرك', m: 'توقيع الناحية المقدسة على يد محمد بن عثمان', h: 'خرج هذا التوقيع الشريف من الناحية المقدسة على يد الشيخ أبي جعفر محمد بن عثمان بن سعيد (رض): «ادعُ في كل يوم من أيام رجب».', x: ['d5'], s: 'المفاتيح، الأعمال العامة (5)' },
+  { id: 'd6', t: 'اللهم إني أسألك بالمولودَين في رجب', m: 'من الناحية المقدسة على يد الحسين بن روح', x: ['d6'], s: 'المفاتيح، الأعمال العامة (6)' }
+];
+const IST = 'في الحديث: من استغفر الله في رجب سبعين مرة بالغداة وسبعين مرة بالعشيّ، فإن مات في رجب مات مرضيّاً عنه ولا تمسّه النار ببركة رجب.';
+const ISX = [['ist70', 0], '>فإذا بلغتَ تمام السبعين فارفع يديك وقل:', ['ist70', 1]];
+const ADHKAR = [
+  { id: 'isa', t: 'استغفار الصباح', n: 70, m: 'أستغفر الله وأتوب إليه', h: IST, x: ISX, s: 'المفاتيح، الأعمال العامة (11)' },
+  { id: 'isp', t: 'استغفار المساء', n: 70, m: 'أستغفر الله وأتوب إليه', h: IST, x: ISX, s: 'المفاتيح، الأعمال العامة (11)' },
+  { id: 'tsb', t: 'تسبيح مَن لم يصُم', n: 100, m: 'لمن عجز عن الصوم وعن الصدقة عنه', h: 'ورد لصوم شهر رجب فضل كثير، وروي أن من لم يقدر على ذلك يسبّح في كل يوم مئة مرة بهذا التسبيح لينال أجر الصيام فيه. وأصل الرواية عند الصدوق: من عجز عن الصوم تصدّق كل يوم برغيف، فمن لم يقدر على هذه الصدقة سبّح بهذا التسبيح إلى تمام ثلاثين يوماً.', x: ['tasbih'], s: 'المفاتيح، فضل شهر رجب؛ فضائل الأشهر الثلاثة 31؛ مصباح المتهجد 817' }
+];
+const RK2 = { id: 'rk2', t: 'ركعتا الليلة', ic: 'salat', m: 'من الستّين ركعة في الشهر',
+  h: 'يُصلّى في هذا الشهر ستون ركعة: في كل ليلة ركعتان. في كل ركعة الحمد مرة، و«قل يا أيها الكافرون» 3 مرات، و«قل هو الله أحد» مرة. فإذا سلّمت فارفع يديك إلى السماء وقل ما يأتي، ثم أمرِر يديك على وجهك. عن النبي (ص): من فعل ذلك استجاب الله دعاءه وأعطاه أجر ستين حجة وعمرة.',
+  x: ['rak2'], s: 'المفاتيح، الأعمال العامة (17)' };
+const zad = (id, when) => ({ id, t: 'وِرد الأشهر الثلاثة', m: when + ' · عن زاد المعاد',
+  h: 'عن النبي (ص): من قرأ في كل يوم من أيام رجب وشعبان ورمضان وفي كل ليلة منها ثلاث مرات كلاً من: الحمد، وآية الكرسي، و«قل يا أيها الكافرون»، و«قل هو الله أحد»، والفلق، والناس، ثم قال الأذكار الآتية، غفر الله له ذنوبه وإن كانت عدد قطر الأمطار وورق الأشجار وزبد البحار.',
+  x: ['>ثم يقول:', 'zad1', '>وثلاثاً:', 'zad2', '>وثلاثاً:', 'zad3', '>وأربعمئة مرة:', 'zad4'], s: 'المفاتيح، الأعمال العامة (20)',
+  note: 'البطاقة على نصّ المفاتيح عن زاد المعاد، وفيه ستّ قراءات. وفي زاد المعاد (الطبعة العربية، ص 18): سورة الفاتحة وآية الكرسي وسورة «قل يا أيها الكافرون»، في كل صباح ومساء.' });
+ADHKAR.push(zad('zad', 'مرة في النهار'));
+const NIGHTLY = [RK2, zad('zadn', 'مرة في الليل'),
+  { id: 'l1k', t: 'لا إله إلا الله', n: 1000, m: 'ألف مرة في هذه الليلة', h: 'قال العلامة المجلسي: من المأثور قول «لا إله إلا الله» في كل ليلة من هذا الشهر ألف مرة.', x: ['tahlil'], s: 'المفاتيح، الأعمال العامة (21)' }];
+const FRIDAY = [
+  { id: 'f100', t: 'قل هو الله أحد', n: 100, m: 'مئة مرة في يوم الجمعة', h: 'روى السيد: من قرأ «قل هو الله أحد» مئة مرة في يوم الجمعة من شهر رجب كان له يوم القيامة نور يجذبه إلى الجنة.', s: 'المفاتيح، الأعمال العامة (13)' },
+  { id: 'f4', t: 'أربع ركعات بين الظهر والعصر', ic: 'salat', m: 'صلاة يوم الجمعة من رجب', h: 'عن النبي (ص): من صلّى يوم الجمعة من رجب أربع ركعات ما بين صلاة الظهر وصلاة العصر، يقرأ في كل ركعة الحمد مرة، وآية الكرسي 7 مرات، و«قل هو الله أحد» 5 مرات، ثم يقول عشراً ما يأتي، كتب الله له من يوم صلّاها إلى يوم يموت بكل يوم ألف حسنة.', x: ['>عشر مرات:', 'frist'], s: 'المفاتيح، الأعمال العامة (15)، عن الإقبال' }
+];
+const MONTH = [
+  { id: 'mt', t: 'لا إله إلا الله', n: 1000, m: 'ألف مرة في الشهر', h: 'عن النبي (ص): من قال في رجب «لا إله إلا الله» ألف مرة كتب الله له مئة ألف حسنة وبنى الله له مئة مدينة في الجنة.', x: ['tahlil'], s: 'المفاتيح، الأعمال العامة (10)' },
+  { id: 'mz', t: 'استغفار الألف', n: 1000, m: 'أستغفر الله ذا الجلال والإكرام…', h: 'أن يستغفر في هذا الشهر ألف مرة بهذه الصيغة ليغفر له الله الرحيم.', x: ['istz'], s: 'المفاتيح، الأعمال العامة (12)' },
+  { id: 'mi', t: 'استغفار المئة', n: 100, max: 400, m: 'ثم تصدّق · وإلى 400 لأجر مئة شهيد', h: 'عن النبي (ص): من قال في رجب هذا الاستغفار مئة مرة وختمها بالصدقة ختم الله له بالرحمة والمغفرة، ومن قالها أربعمئة مرة كتب الله له أجر مئة شهيد.', x: ['ist100'], s: 'المفاتيح، الأعمال العامة (9)' },
+  { id: 'ms', t: 'الصدقة بعد المئة', m: 'ختام استغفار المئة' },
+  { id: 'mq', t: 'قل هو الله أحد', n: () => S.cfg.tw, m: 'مئة أو ألف أو عشرة آلاف في الشهر', h: 'روى السيد في الإقبال فضلاً كثيراً لقراءة «قل هو الله أحد» عشرة آلاف مرة أو ألف مرة أو مئة مرة في شهر رجب. يُغيَّر الهدف من «المزيد».', s: 'المفاتيح، الأعمال العامة (13)' }
+];
+const ONCE = [
+  { id: 'o3', t: 'صوم الخميس والجمعة والسبت', m: 'ثلاثة أيام متتالية', h: 'روي أن من صام الخميس والجمعة والسبت في شهر من الأشهر الحرم كتب الله له عبادة تسعمئة عام.', s: 'المفاتيح، الأعمال العامة (16)' },
+  { id: 'o4', t: 'صوم يوم مع أربع ركعات', ic: 'salat', m: 'مرة في الشهر', h: 'روى السيد: من صام يوماً من رجب وصلّى أربع ركعات، يقرأ في الأولى آية الكرسي مئة مرة، وفي الثانية «قل هو الله أحد» مئتي مرة، لم يمت إلا وقد شاهد مكانه في الجنة أو شوهد له.', s: 'المفاتيح، الأعمال العامة (14)' },
+  { id: 'o2', t: 'مئة «قل هو الله أحد» في ركعتين', ic: 'salat', m: 'في ليلة من ليالي الشهر', h: 'عن النبي (ص): من قرأ في ليلة من ليالي رجب مئة مرة «قل هو الله أحد» في ركعتين فكأنما صام مئة سنة في سبيل الله.', s: 'المفاتيح، الأعمال العامة (18)' },
+  { id: 'o10', t: 'عشر ركعات في ليلة', ic: 'salat', m: 'الحمد والكافرون مرة والتوحيد 3 مرات', h: 'عن النبي (ص): من صلّى في ليلة من ليالي رجب عشر ركعات، يقرأ في كل ركعة الحمد و«قل يا أيها الكافرون» مرة والتوحيد 3 مرات، غفر الله له ذنوبه.', s: 'المفاتيح، الأعمال العامة (19)' },
+  { id: 'o9', t: 'صوم ثلاثة أيام من أوله وأوسطه وآخره', m: 'تسعة أيام في الشهر', h: 'عن النبي (ص): من صام ثلاثة أيام من رجب في أوله، وثلاثة أيام في وسطه، وثلاثة أيام في آخره، غُفر له ما تقدّم من ذنبه وما تأخّر.', s: 'فضائل الأشهر الثلاثة للصدوق 38؛ وسائل الشيعة 10: 478' },
+  { id: 'oi', t: 'إحياء ليلة من ليالي رجب', m: 'أيّ ليلة من الشهر', h: 'عن النبي (ص): من أحيا ليلة من ليالي رجب أعتقه الله من النار وقبل شفاعته في سبعين ألف رجل من المذنبين.', s: 'فضائل الأشهر الثلاثة للصدوق 38؛ وسائل الشيعة 10: 478' },
+  { id: 'os', t: 'صدقة في رجب', m: 'ابتغاء وجه الله', h: 'عن النبي (ص): من تصدّق بصدقة في رجب ابتغاء وجه الله أكرمه الله يوم القيامة في الجنة.', s: 'فضائل الأشهر الثلاثة للصدوق 38؛ وسائل الشيعة 10: 478' },
+  { id: 'oz', t: 'الزيارة الرجبية', ic: 'ziyara', m: 'في أيّ مشهد حضرتَه', h: 'عن أبي القاسم الحسين بن روح (رض): «زُر أيّ المشاهد كنتَ بحضرتها في رجب»، بالزيارة التي أولها: «الحمد لله الذي أشهدنا مشهد أوليائه في رجب».', note: 'نصّها في مفاتيح الجنان، الأعمال العامة لرجب (7).', l: { t: 'نص الزيارة الرجبية', u: 'https://www.duas.org/mobile/ziyarat-imam-ali-rajabiyah.html' } },
+  { id: 'or', t: 'زيارة الإمام الرضا (ع)', ic: 'ziyara', m: 'لها في رجب مزيّة', h: 'من المندوب في شهر رجب زيارة الإمام الرضا (ع)، ولها في هذا الشهر مزيّة.' },
+  { id: 'ou', t: 'العمرة الرجبية', ic: 'ziyara', m: 'تالية الحج في الثواب', h: 'للعمرة في هذا الشهر فضل، وروي أنها تالية الحج في الثواب. وكان علي بن الحسين (ع) قد اعتمر في رجب، فكان يُسمع منه وهو في السجود: «عظُم الذنب من عبدك فليحسُن العفو من عندك».' }
+];
+
+const SALMAN = 'عن النبي (ص) لسلمان: ثلاثون ركعة في رجب، عشرٌ في أوله وعشرٌ في وسطه وعشرٌ في آخره. كل ركعتين بتسليمة، وفي كل ركعة: الحمد مرة، و«قل هو الله أحد» 3 مرات، و«قل يا أيها الكافرون» 3 مرات.';
+const BID = 'تُصلّى في الليالي البيض من رجب وشعبان ورمضان: ركعتان ليلة 13، وأربع بتسليمتين ليلة 14، وستّ بثلاث تسليمات ليلة 15. في كل ركعة: الحمد مرة، ثم «يس» و«تبارك المُلك» و«قل هو الله أحد». عن الإمام الصادق (ع): من فعل ذلك حاز فضل هذه الأشهر الثلاثة وغُفر له كل ذنب سوى الشرك.';
+const GHUSL = 'عن النبي (ص): من أدرك شهر رجب فاغتسل في أوله وأوسطه وآخره خرج من ذنوبه كيوم ولدته أمه.';
+/* the prayer of each night, from Iqbal al-A'mal vol. 3: [rak'ahs, how, page]. The narration itself is shown under it (texts iq1..iq30). */
+const R12 = 'في كل ركعة الحمد مرة، و«سبّح اسم ربك الأعلى» عشر مرات، و«إنا أنزلناه» عشر مرات. فإذا فرغت صلّيت على النبي وآله مئة مرة واستغفرت الله مئة مرة.';
+const NQ = {
+  1: ['عشر ركعات', 'مثنى مثنى: في كل ركعة الحمد مرة و«قل هو الله أحد» مئة مرة، ثم تقول سبعين مرة الاستغفار الآتي.', '175'],
+  2: ['عشر ركعات', 'في كل ركعة الحمد مرة و«قل يا أيها الكافرون» مرة.', '219'],
+  3: ['عشر ركعات', 'في كل ركعة الحمد مرة و«إذا جاء نصر الله والفتح» خمس مرات.', '220'],
+  4: ['مئة ركعة', 'في الأولى الحمد مرة و«قل أعوذ برب الفلق» مرة، وفي الثانية الحمد مرة و«قل أعوذ برب الناس» مرة، وهكذا كل الركعات.', '221'],
+  5: ['ستّ ركعات', 'في كل ركعة الحمد مرة و«قل هو الله أحد» خمساً وعشرين مرة.', '222'],
+  6: ['ركعتان', 'في كل ركعة الحمد مرة وآية الكرسي سبع مرات.', '223'],
+  7: ['أربع ركعات', 'في كل ركعة الحمد مرة، و«قل هو الله أحد» ثلاث مرات، والفلق والناس. وعند الفراغ: الصلاة على النبي وآله عشر مرات، ثم «سبحان الله والحمد لله ولا إله إلا الله والله أكبر» عشر مرات.', '224'],
+  8: ['عشرون ركعة', 'في كل ركعة الحمد مرة، و«قل هو الله أحد» و«قل يا أيها الكافرون» والفلق والناس ثلاث مرات.', '225'],
+  9: ['ركعتان', 'في كل ركعة الحمد مرة و«ألهاكم التكاثر» خمس مرات.', '225'],
+  10: ['اثنتا عشرة ركعة بعد المغرب', 'في كل ركعة الحمد مرة و«قل هو الله أحد» ثلاث مرات.', '226'],
+  11: ['اثنتا عشرة ركعة', 'في كل ركعة الحمد مرة وآية الكرسي اثنتي عشرة مرة.', '227'],
+  12: ['ركعتان', 'في كل ركعة الحمد مرة، و«آمن الرسول» إلى آخر سورة البقرة عشر مرات.', '228'],
+  13: ['عشر ركعات', 'في الأولى الحمد مرة والعاديات مرة، وفي الثانية الحمد مرة و«ألهاكم التكاثر» مرة، والباقي كذلك.', '229'],
+  14: ['ثلاثون ركعة', 'في كل ركعة الحمد مرة، و«قل هو الله أحد» مرة، وآخر سورة الكهف من «قل إنما أنا بشر مثلكم».', '231'],
+  16: ['ثلاثون ركعة', 'في كل ركعة الحمد و«قل هو الله أحد» عشر مرات.', '254'],
+  17: ['ثلاثون ركعة', 'في كل ركعة الحمد مرة و«قل هو الله أحد» عشر مرات.', '255'],
+  18: ['ركعتان', 'في كل ركعة الحمد مرة، و«قل هو الله أحد» والفلق والناس عشراً عشراً.', '256'],
+  19: ['أربع ركعات', 'في كل ركعة الحمد مرة، وآية الكرسي خمس عشرة مرة، و«قل هو الله أحد» خمس عشرة مرة.', '257'],
+  20: ['ركعتان', 'في كل ركعة الحمد مرة و«إنا أنزلناه في ليلة القدر» خمس مرات.', '258'],
+  21: ['ستّ ركعات', 'في كل ركعة الحمد مرة، وسورة الكوثر عشر مرات، و«قل هو الله أحد» عشر مرات. ومن عجز عن القيام صلّاها قاعداً.', '258'],
+  22: ['ثماني ركعات', 'في كل ركعة الحمد مرة و«قل يا أيها الكافرون» سبع مرات. فإذا فرغت صلّيت على النبي وآله عشر مرات واستغفرت الله عشر مرات.', '259'],
+  23: ['ركعتان', 'في كل ركعة الحمد مرة وسورة «والضحى» خمس مرات.', '260'],
+  24: ['أربعون ركعة', 'في كل ركعة الحمد مرة، و«آمن الرسول» مرة، وسورة الإخلاص مرة.', '261'],
+  25: ['عشرون ركعة بين المغرب والعشاء', 'في كل ركعة الحمد مرة، و«آمن الرسول» مرة، و«قل هو الله أحد» مرة.', '262'],
+  26: ['اثنتا عشرة ركعة', 'في كل ركعة الحمد و«قل هو الله أحد» أربعين مرة، وفي رواية أربع مرات.', '264'],
+  27: ['اثنتا عشرة ركعة', R12, '267'], 28: ['اثنتا عشرة ركعة', R12, '281'], 29: ['اثنتا عشرة ركعة', R12, '282'],
+  30: ['عشر ركعات', 'في كل ركعة الحمد مرة و«قل هو الله أحد» عشر مرات.', '283']
+};
+const SDQ = { id: 'sdq', t: 'صدقة عن صوم اليوم', m: 'رغيف أو مُدّ طعام لمسكين، لمن عجز عن الصوم',
+  h: 'في آخر حديث ثواب صوم رجب: من عجز عن صيامه لضعف أو علّة، أو امرأة غير طاهرة، يتصدّق عن كل يوم برغيف على المساكين فينال ما وُصف وأكثر، ومن لم يقدر على هذه الصدقة سبّح كل يوم مئة مرة بالتسبيح الوارد. وفي الإقبال أيضاً أن الصدقة على مسكين بمُدّ من الطعام تقوم مقام يوم من مندوبات الصيام، وروي: عوض عن يوم الصوم درهم.',
+  x: ['>نص الحديث:', 'iqsub'], s: 'فضائل الأشهر الثلاثة للصدوق 30–31؛ إقبال الأعمال 3: 197 و284؛ وسائل الشيعة 10: 483' };
+const dl = k => k === 1 ? 'يوماً واحداً' : k === 2 ? 'يومين' : k <= 10 ? String(k) + ' أيام' : String(k) + ' يوماً';
+const LADDER = { id: 'ft', ro: 1, t: 'ثواب صوم رجب بعدد الأيام', h: 'حديث النبي (ص) في ثواب من صام من رجب يوماً إلى ثلاثين. النص هنا من إقبال الأعمال، ينقله السيد عن ثواب الأعمال وأمالي الصدوق، والحديث بتمامه في فضائل الأشهر الثلاثة.',
+  x: Array.from({ length: 30 }, (_, i) => ['>من صام ' + dl(i + 1) + ':', 'ft' + (i + 1)]).flat(), s: 'إقبال الأعمال 3: 190–283؛ فضائل الأشهر الثلاثة للصدوق 24–31' };
+const OCC = {
+  1: [{ t: 'ولادة الإمام محمد الباقر (ع)', k: 'b', q: 'على رواية' }],
+  2: [{ t: 'ولادة الإمام علي الهادي (ع)', k: 'b', q: 'على رواية' }],
+  3: [{ t: 'شهادة الإمام علي الهادي (ع)', k: 'g' }],
+  10: [{ t: 'ولادة الإمام محمد الجواد (ع)', k: 'b' }],
+  13: [{ t: 'ولادة أمير المؤمنين (ع) في الكعبة', k: 'b' }],
+  15: [{ t: 'وفاة السيدة زينب (ع)', k: 'g' }],
+  18: [{ t: 'وفاة إبراهيم ابن النبي (ص)', k: 'g' }],
+  21: [{ t: 'وفاة السيدة الزهراء (ع)', k: 'g', q: 'في رواية' }],
+  24: [{ t: 'فتح خيبر', k: 'e' }],
+  25: [{ t: 'شهادة الإمام موسى الكاظم (ع)', k: 'g' }],
+  26: [{ t: 'وفاة أبي طالب (ع)', k: 'g', q: 'على قول' }],
+  27: [{ t: 'المبعث النبوي الشريف', k: 'b' }],
+  28: [{ t: 'خروج الإمام الحسين (ع) من المدينة', k: 'e' }]
+};
+const RG = { id: 'Rg', t: 'صلاة الرغائب', ic: 'salat', m: '12 ركعة بين المغرب والعشاء',
+  h: 'أول ليلة جمعة من رجب تسمّيها الملائكة ليلة الرغائب. صفة العمل: صوم الخميس، ثم بين صلاتي المغرب والعشاء 12 ركعة، كل ركعتين بتسليمة. في كل ركعة: الحمد مرة، و«إنا أنزلناه» 3 مرات، و«قل هو الله أحد» 12 مرة.',
+  x: ['>فإذا فرغتَ من الصلاة فقل 70 مرة:', 'rg1', '>ثم اسجد وقل في سجودك 70 مرة:', 'rg2', '>ثم ارفع رأسك وقل 70 مرة:', 'rg3', '>ثم اسجد سجدة أخرى وقل فيها 70 مرة:', 'rg2', '>ثم اسأل حاجتك فإنها تُقضى إن شاء الله.'],
+  note: 'تنبيه: لم يورد العلامة المجلسي هذه الصلاة في زاد المعاد وقال: «لم نورد في هذه الرسالة صلاة ليلة الرغائب المشهورة مع أنها منقولة عن طرق العامة».',
+  s: 'المفاتيح، آخر الأعمال العامة لرجب، عن الإقبال وإجازة بني زهرة للمجلسي؛ إقبال الأعمال 3: 185؛ زاد المعاد 42' };
+
+/* the dated deeds of Hijri day n: groups for its night and for its daytime */
+function specials(n) {
+  const L = S.cfg.len, rg = raghaib(), night = [], day = [];
+  if (rg.nights.includes(n)) night.push({ rag: 1, t: 'ليلة الرغائب', items: [RG] });
+  if (rg.nights.includes(n + 1) && n >= 1) day.push({ t: 'أول خميس من رجب', items: [{ fast: 1, t: 'صوم الخميس', m: 'مقدّمة صلاة الرغائب هذه الليلة' }] });
+  if (n === 1) {
+    night.push({ t: 'ليلة أول رجب', items: [
+      { id: 'Nh', t: 'دعاء رؤية الهلال', ic: 'dua', h: 'إذا رأيت الهلال فقل الدعاء الأول. وكان النبي (ص) إذا رأى هلال رجب قال الدعاء الثاني. وفي الإقبال: يستحب أن تُقرأ عند رؤية الهلال سورة الفاتحة سبع مرات، فمن قرأها عافاه الله من رمد العين في ذلك الشهر.', x: ['hilal2', '>دعاء النبي (ص) عند رؤية هلال رجب:', 'hilal1'], s: 'المفاتيح، الليلة الأولى (1)؛ إقبال الأعمال 3: 173' },
+      { id: 'Ng', t: 'الغُسل', ic: 'ghusl', h: GHUSL, s: 'المفاتيح، الليلة الأولى (2)' },
+      { id: 'Nz', t: 'زيارة الإمام الحسين (ع)', ic: 'ziyara', s: 'المفاتيح، الليلة الأولى (3)' },
+      { id: 'N20', t: 'عشرون ركعة بعد المغرب', ic: 'salat', h: 'في كل ركعة الحمد و«قل هو الله أحد» مرة، وتسلّم بين كل ركعتين؛ ليُحفظ في أهله وماله وولده، ويُجار من عذاب القبر، ويجوز على الصراط كالبرق الخاطف من غير حساب.', s: 'المفاتيح، الليلة الأولى (4)' },
+      { id: 'N2', t: 'ركعتان بعد العشاء', ic: 'salat', h: 'في الركعة الأولى: الحمد، و«ألم نشرح» مرة، و«قل هو الله أحد» 3 مرات. وفي الثانية: الحمد، و«ألم نشرح»، و«قل هو الله أحد»، والمعوّذتان. فإذا سلّمت قلت «لا إله إلا الله» 30 مرة، وصلّيت على النبي وآله 30 مرة؛ ليغفر الله ذنوبك وتخرج منها كيوم ولدتك أمك.', s: 'المفاتيح، الليلة الأولى (5)' },
+      { id: 'N30', t: 'ثلاثون ركعة', ic: 'salat', h: 'في كل ركعة الحمد، و«قل يا أيها الكافرون» مرة، وسورة التوحيد 3 مرات.', s: 'المفاتيح، الليلة الأولى (6)' },
+      { id: 'Ni', t: 'إحياء الليلة ودعاء بعد العشاء', ic: 'dua', h: 'عن أمير المؤمنين (ع) أنه كان يعجبه أن يفرّغ نفسه أربع ليالٍ في السنة: أول ليلة من رجب، وليلة النصف من شعبان، وليلة الفطر، وليلة النحر. وعن الإمام الجواد (ع): يستحب أن يُدعى بهذا الدعاء أول ليلة من رجب بعد العشاء الآخرة.', x: ['malik'], s: 'المفاتيح، الليلة الأولى (7)، عن مصباح الشيخ' },
+      { id: 'Nl1', t: 'دعاء السجود بعد صلاة الليل «لك المحمدة إن أطعتُك»', ic: 'dua', h: 'كان الإمام موسى بن جعفر (ع) يقوله وهو ساجد بعد فراغه من صلاة الليل. قال ابن أشيم: هذا الدعاء يعقب الثماني ركعات صلاة الليل قبل صلاة الوتر.', x: ['layl1'], s: 'المفاتيح، الليلة الأولى (7)؛ مصباح المتهجد 798–799' },
+      { id: 'Nl2', t: 'بعد الوتر «الحمد لله الذي لا تنفد خزائنه»', ic: 'dua', h: 'ثم تصلّي الثلاث ركعات صلاة الوتر، فإذا سلّمت قلت وأنت جالس:', x: ['layl2'], s: 'المفاتيح، الليلة الأولى (7)؛ مصباح المتهجد 799' },
+      { id: 'Nn', t: 'دعاء الإمام الهادي (ع) «يا نور النور»', ic: 'dua', h: 'رواه الشيخ في المصباح والسيد في الإقبال عن ابن عيّاش: أن الإمام علي بن محمد (ع) كان يدعو به في هذه الساعة.', x: ['nur'], s: 'مصباح المتهجد 800؛ إقبال الأعمال 3: 188' }
+    ] });
+    day.push({ t: 'أول يوم من رجب', items: [
+      { fast: 1, t: 'الصوم', h: 'روي أن نوحاً (ع) ركب سفينته في هذا اليوم فأمر من معه أن يصوموه، ومن صام هذا اليوم تباعدت عنه النار مسيرة سنة.' },
+      { id: 'Dg', t: 'الغُسل', ic: 'ghusl', h: GHUSL },
+      { id: 'Dz', t: 'زيارة الإمام الحسين (ع)', ic: 'ziyara', h: 'عن الإمام الصادق (ع): من زار الحسين بن علي (ع) في أول يوم من رجب غفر الله له البتّة.' },
+      { id: 'Di', t: 'الدعاء الطويل المروي في الإقبال', ic: 'dua', h: 'دعاء طويل لهذا اليوم رواه السيد ابن طاووس، أوله: «اللهم إني أسألك يا الله يا الله يا الله».', l: { t: 'نص الدعاء', u: 'https://www.duas.org/1-rajab-dua-amaal.html' } },
+      { id: 'Ds', t: 'صلاة سلمان: العشر الأولى', ic: 'salat', h: SALMAN, x: ['>فإذا سلّمتَ فارفع يديك وقل:', 'salman0', 'salman1', '>ثم امسح بهما وجهك.'], s: 'المفاتيح، اليوم الأول، عن مصباح الشيخ' },
+      { id: 'Ds2', t: 'صلاة سلمان الأخرى', ic: 'salat', h: 'ولسلمان (رض) صلاة أخرى في هذا اليوم: عشر ركعات، في كل ركعة الفاتحة مرة والتوحيد 3 مرات.' },
+      { id: 'Dq', t: 'أربع ركعات بتسليمة', ic: 'salat', m: 'صلاة أول يوم · عن الإقبال', h: 'الأولى: الحمد مرة والتوحيد 10 مرات. الثانية: الحمد مرة والتوحيد 10 والكافرون 3 مرات. الثالثة: الحمد مرة والتوحيد 10 والتكاثر مرة. الرابعة: الحمد مرة والتوحيد 25 مرة وآية الكرسي 3 مرات.', x: ['>نص الإقبال:', 'iqd1'], s: 'إقبال الأعمال 3: 199؛ وسائل الشيعة 8: 96' }
+    ] });
+  }
+  if (n === 2) day.push({ t: 'اليوم الثاني', items: [{ fast: 1, t: 'صوم اليوم الثاني', h: 'في المقنعة للشيخ المفيد: من صام اليوم الأول والثاني تباعدت عنه النار مسيرة سنتين.', s: 'وسائل الشيعة 10: 472' }] });
+  if (n === 3) day.push({ t: 'اليوم الثالث', items: [{ id: 'Dq', t: 'أربع ركعات', ic: 'salat', m: 'صلاة اليوم الثالث · عن الإقبال', h: 'يقرأ بعد الفاتحة الآيات 163 إلى 165 من سورة البقرة، من «وإلهكم إله واحد» إلى «وأن الله شديد العذاب». أعطاه الله من الأجر ما لا يصفه الواصفون.', x: ['>نص الإقبال:', 'iqd3'], s: 'إقبال الأعمال 3: 221؛ وسائل الشيعة 8: 97' }] });
+  if (n === 18) day.push({ t: 'اليوم الثامن عشر', items: [{ id: 'Dz', t: 'زيارة إبراهيم ابن رسول الله (ص)', ic: 'ziyara', m: 'احتياطاً · عن زاد المعاد', h: 'في زاد المعاد: في اليوم الثامن عشر من هذا الشهر توفي إبراهيم ابن رسول الله (ص)، فيحقّ الحزن، وخاصة زيارته احتياطاً.', s: 'زاد المعاد 33' }] });
+  if (n === 21) day.push({ t: 'اليوم الحادي والعشرون', items: [{ id: 'Dz', t: 'التعزية بالسيدة الزهراء (ع) وزيارتها', ic: 'ziyara', m: 'في رواية · عن زاد المعاد', h: 'ذكر العلامة المجلسي أن وفاة السيدة فاطمة الزهراء (ع) كانت في مثل هذا اليوم في رواية، وقال: «ويستحب البكاء والتعزية على تلك المظلومة»، وزيارتها على الأحوط.', s: 'زاد المعاد 34' }] });
+  if (n === 23) day.push({ t: 'اليوم الثالث والعشرون', items: [{ id: 'Dz', t: 'زيارة الإمام الحسن المجتبى (ع)', ic: 'ziyara', m: 'عن زاد المعاد', h: 'في زاد المعاد: في الثالث والعشرين من هذا الشهر طعن الخوارج الإمام المجتبى (ع)، ويناسب ذلك زيارته في هذا اليوم.', s: 'زاد المعاد 34' }] });
+  if (n === 24) day.push({ t: 'اليوم الرابع والعشرون', items: [{ fast: 1, t: 'صوم شكراً لفتح خيبر', h: 'في زاد المعاد: «وقيل إنه يسوغ صيام هذا اليوم شكراً لله على هذه النعمة»، أي فتح خيبر على يد أمير المؤمنين (ع).', s: 'زاد المعاد 34' }] });
+  if (n === 22) day.push({ t: 'اليوم الثاني والعشرون', items: [{ fast: 1, t: 'صوم اليوم الثاني والعشرين', h: 'نقل السيد عن الشيخ المفيد أن في مثل هذا اليوم سنة ستين كان هلاك معاوية، فيستحب صيامه شكراً لله.', s: 'إقبال الأعمال 3: 260' }] });
+  if (n === 25) day.push({ t: 'اليوم الخامس والعشرون', items: [{ fast: 1, t: 'صوم اليوم الخامس والعشرين', h: 'في مصباح الشيخ: وروي أن من صامه كان كفارة مئتي سنة. وفي الإقبال عن الإمام الرضا (ع): كفارة سبعين سنة.', s: 'مصباح المتهجد 812؛ إقبال الأعمال 3: 262–263؛ وسائل الشيعة 10: 482' }] });
+  if (n === 26) day.push({ t: 'اليوم السادس والعشرون', items: [{ fast: 1, t: 'صوم اليوم السادس والعشرين', h: 'عن الإمام الرضا (ع): من صام يوم السادس والعشرين من رجب جعل الله صومه ذلك اليوم كفارة ثمانين سنة.', s: 'إقبال الأعمال 3: 265؛ وسائل الشيعة 10: 482' }] });
+  if (n === 28) day.push({ t: 'اليوم الثامن والعشرون', items: [{ fast: 1, t: 'صوم اليوم الثامن والعشرين', h: 'عن الإمام الرضا (ع): من صام يوم الثامن والعشرين من رجب كان صومه لذلك اليوم كفارة تسعين سنة.', s: 'إقبال الأعمال 3: 282' }] });
+  if (n === 29 && n !== L) day.push({ t: 'اليوم التاسع والعشرون', items: [{ fast: 1, t: 'صوم اليوم التاسع والعشرين', h: 'عن الإمام الرضا (ع): كان صومه ذلك اليوم كفارة مئة سنة.', s: 'إقبال الأعمال 3: 283' },
+    { id: 'Ds', t: 'صلاة سلمان: العشر الأخيرة (احتياطاً)', ic: 'salat', m: 'إن احتُمل أن الشهر 29 يوماً', h: SALMAN + ' قال العلامة المجلسي: صلاة سلمان مسنونة في آخر يوم من هذا الشهر، وإذا احتُمل نقصان الشهر يُحتاط بأدائها في اليوم التاسع والعشرين أيضاً.', x: ['>فإذا سلّمتَ فارفع يديك إلى السماء وقل:', 'salman0', 'salman3', '>ثم امسح بهما وجهك وسَل حاجتك.'], s: 'زاد المعاد 40' }] });
+  const QIYAM = { id: 'Nv', t: 'قيام الليلة', ic: 'dua', m: 'مع صوم الأيام البيض', h: 'عن النبي (ص): من صام ثلاثة أيام من رجب وقام لياليها في أوسطه، ثلاث عشرة وأربع عشرة وخمس عشرة، لا يخرج من الدنيا إلا بالتوبة النصوح، ويُغفر له بكل يوم صامه سبعون كبيرة.', s: 'إقبال الأعمال 3: 233؛ وسائل الشيعة 10: 482' };
+  if (n === 13) {
+    night.push({ t: 'الليالي البيض', items: [{ id: 'Nb', t: 'صلاة الليالي البيض: ركعتان', ic: 'salat', h: BID, s: 'المفاتيح، الليلة الثالثة عشرة' }, QIYAM] });
+    day.push({ t: 'أول الأيام البيض', items: [{ fast: 1, t: 'صوم اليوم الثالث عشر', h: 'صيام الأيام البيض (13 و14 و15) فيه فضل كثير، ومن أراد «عمل أم داود» يوم النصف فليصم هذه الأيام الثلاثة.' }] });
+  }
+  if (n === 14) {
+    night.push({ t: 'الليالي البيض', items: [{ id: 'Nb', t: 'صلاة الليالي البيض: أربع ركعات', ic: 'salat', h: BID, s: 'المفاتيح، الليلة الثالثة عشرة' }, QIYAM] });
+    day.push({ t: 'ثاني الأيام البيض', items: [{ fast: 1, t: 'صوم اليوم الرابع عشر', h: 'ثاني أيام الصوم لمن أراد «عمل أم داود» غداً.' }] });
+  }
+  if (n === 15) {
+    night.push({ t: 'ليلة النصف من رجب', items: [
+      { id: 'Ng', t: 'الغُسل', ic: 'ghusl', h: GHUSL },
+      { id: 'Ni', t: 'إحياء الليلة بالعبادة', ic: 'dua' },
+      { id: 'Nz', t: 'زيارة الإمام الحسين (ع)', ic: 'ziyara' },
+      { id: 'Nb', t: 'صلاة الليالي البيض: ستّ ركعات', ic: 'salat', h: BID },
+      { id: 'N30', t: 'ثلاثون ركعة', ic: 'salat', h: 'في كل ركعة الفاتحة مرة والتوحيد 10 مرات. رواها السيد عن النبي (ص) وروى لها فضلاً كثيراً.' },
+      { id: 'N12', t: 'اثنتا عشرة ركعة', ic: 'salat', h: 'تسلّم بين كل ركعتين، وتقرأ في كل ركعة أربع مرات كلاً من: الفاتحة، والتوحيد، والفلق، والناس، وآية الكرسي، و«إنا أنزلناه». وبعد الفراغ تقول أربع مرات ما يأتي، ثم تدعو بما أحببت. (هذه رواية السيد عن الإمام الصادق ع. وفي مصباح الشيخ بصفة أخرى: في كل ركعة الحمد وسورة، وبعد الفراغ الحمد والمعوّذتان والإخلاص وآية الكرسي أربع مرات، ثم «سبحان الله والحمد لله ولا إله إلا الله والله أكبر» أربع مرات.)', x: ['>أربع مرات:', 'n15'], s: 'المفاتيح، ليلة النصف من رجب (6)' },
+      { id: 'N100', t: 'مئة ركعة', ic: 'salat', m: 'عن بحار الأنوار', h: 'في البحار عن نوادر الراوندي، عن ابن عباس عن النبي (ص)، مع صوم الأيام البيض وقيام لياليها: «ويصلّي ليلة النصف مئة ركعة، يقرأ في كل ركعة قل هو الله أحد عشر مرات، فإذا فرغ من هذه الصلاة استغفر سبعين مرة». وسند هذه الرواية ليس عن طريق الأئمة (ع).', s: 'بحار الأنوار 97: 50' }
+    ] });
+    day.push({ t: 'يوم النصف من رجب', items: [
+      { fast: 1, t: 'صوم اليوم الخامس عشر', h: 'ثالث الأيام البيض، وبه يتمّ صوم «عمل أم داود».' },
+      { id: 'Dg', t: 'الغُسل', ic: 'ghusl', h: GHUSL },
+      { id: 'Dz', t: 'زيارة الإمام الحسين (ع)', ic: 'ziyara', h: 'سُئل الإمام الرضا (ع): في أيّ شهر نزور الحسين (ع)؟ قال: «في النصف من رجب، والنصف من شعبان».' },
+      { id: 'Ds', t: 'صلاة سلمان: العشر الثانية', ic: 'salat', h: SALMAN, x: ['>فإذا سلّمتَ فارفع يديك إلى السماء وقل:', 'salman0', 'salman2', '>ثم امسح بهما وجهك.'], s: 'المفاتيح، يوم النصف (3)' },
+      { id: 'D4', t: 'أربع ركعات ودعاء «يا مذلّ كل جبّار»', ic: 'dua', h: 'تصلّي أربع ركعات، فإذا سلّمت بسطت يدك ودعوت بالدعاء الذي أوله: «اللهم يا مذلّ كل جبّار ويا معزّ المؤمنين، أنت كهفي حين تُعييني المذاهب». وفي الحديث: ما دعا بهذا الدعاء مكروب إلا نفّس الله كربته.', x: ['>فإذا سلّمت فابسط يدك وقل:', 'd15'], s: 'المفاتيح، يوم النصف من رجب (4)؛ إقبال الأعمال 3: 237' },
+      { id: 'Du', t: 'عمل أم داود', ic: 'dua', h: 'أهمّ أعمال هذا اليوم، ومن آثاره قضاء الحوائج وكشف الكروب ودفع ظلم الظالمين. صفته: صوم الأيام 13 و14 و15. فإذا كان عند زوال اليوم الخامس عشر اغتسلت، ثم صلّيت الظهر والعصر محسناً ركوعهما وسجودهما، في موضع خالٍ لا يشغلك فيه شاغل ولا يكلّمك إنسان. ثم تستقبل القبلة وتقرأ الحمد 100 مرة، والإخلاص 100 مرة، وآية الكرسي 10 مرات، ثم السور: الأنعام، وبني إسرائيل (الإسراء)، والكهف، ولقمان، ويس، والصافات، وحم السجدة (فصّلت)، وحم عسق (الشورى)، وحم الدخان، والفتح، والواقعة، والمُلك، ونون (القلم)، ثم «إذا السماء انشقّت» وما بعدها إلى آخر القرآن. ثم دعاء أم داود، ثم السجود. واجتهد أن تدمع عيناك فإن ذلك علامة الإجابة.', x: ['>فإذا فرغت من السور فقل وأنت مستقبل القبلة:', 'umm', '>ثم اسجد على الأرض وعفّر خدّيك وقل:', 'ummsj'], s: 'المفاتيح، يوم النصف من رجب (5)، عن مصباح المتهجد 807–812' },
+      { id: 'D50', t: 'خمسون ركعة عند ارتفاع النهار', ic: 'salat', m: 'عن الإقبال', h: 'في كل ركعة: الحمد مرة، و«قل هو الله أحد» مرة، والفلق مرة، والناس مرة.', x: ['>نص الإقبال:', 'iqd15'], s: 'إقبال الأعمال 3: 239؛ وسائل الشيعة 8: 97' },
+      { id: 'Dsd', t: 'قربان وضيافة وصدقة', ic: 'dhikr', m: 'عن الإقبال', h: 'في حديث آدم (ع): «يا آدم تقرّب إليّ يوم النصف من رجب بقربان وضيافة وصيام ودعاء واستغفار وقول: لا إله إلا الله».', s: 'إقبال الأعمال 3: 235' }
+    ] });
+  }
+  if (n === 27) {
+    night.push({ t: 'ليلة المبعث', items: [
+      { id: 'Ng', t: 'الغُسل', ic: 'ghusl' },
+      { id: 'N12', t: 'صلاة ليلة المبعث: 12 ركعة', ic: 'salat', h: 'عن الإمام الجواد (ع): إن في رجب ليلةً هي خير للناس مما طلعت عليه الشمس، وهي ليلة السابع والعشرين منه، وإن للعامل فيها من شيعتنا مثل أجر عمل ستين سنة. العمل: إذا صلّيت العشاء ثم استيقظت أيّ ساعة من الليل قبل منتصفه صلّيت 12 ركعة، تقرأ في كل ركعة الحمد وسورة خفيفة من المفصَّل (من سورة محمد ص إلى آخر القرآن)، وتسلّم بين كل ركعتين. فإذا فرغت جلست وقرأت سبع مرات كلاً من: الحمد، والمعوّذتين، و«قل هو الله أحد»، و«قل يا أيها الكافرون»، و«إنا أنزلناه»، وآية الكرسي. ثم تقول:', x: ['n27', '>ثم ادعُ بما شئت.'], s: 'المفاتيح، ليلة المبعث (1)، عن مصباح الشيخ' },
+      { id: 'Nz', t: 'زيارة أمير المؤمنين (ع)', ic: 'ziyara', h: 'وهي أفضل أعمال هذه الليلة، وله (ع) فيها ثلاث زيارات مذكورة في باب الزيارات من المفاتيح.' },
+      { id: 'Nk', t: 'دعاء «اللهم إني أسألك بالتجلّي الأعظم»', ic: 'dua', h: 'ذكره الكفعمي في البلد الأمين لليلة المبعث. وذكره السيد في الإقبال ليوم المبعث بلفظ «بالنجل الأعظم في هذا اليوم».', x: ['n27k', '>ثم اسجد وقل مئة مرة:', 'n27ks', '>ثم ارفع رأسك من السجود وقل:', 'n27kc'], s: 'المفاتيح، ليلة المبعث (3)؛ البلد الأمين 183' },
+      { id: 'Nm', t: 'اثنتا عشرة ركعة (كما في ليلة النصف)', ic: 'salat', h: 'تُصلّى هذه الليلة أيضاً صلاة ليلة النصف برواية الشيخ: 12 ركعة، في كل ركعة الحمد وسورة، وبعد الفراغ الحمد والمعوّذتان والإخلاص وآية الكرسي أربع مرات، ثم «سبحان الله والحمد لله ولا إله إلا الله والله أكبر» أربع مرات، ثم «الله الله ربي لا أشرك به شيئاً، وما شاء الله لا قوة إلا بالله العلي العظيم».' }
+    ] });
+    day.push({ t: 'يوم المبعث', items: [
+      { id: 'Dg', t: 'الغُسل', ic: 'ghusl' },
+      { fast: 1, t: 'الصوم', h: 'هذا اليوم أحد الأيام الأربعة التي خُصّت بالصيام بين أيام السنة، ويعدل صومه صيام سبعين سنة.' },
+      { id: 'Dsl', t: 'الإكثار من الصلاة على محمد وآله', ic: 'dhikr', x: ['zad2'] },
+      { id: 'Dz', t: 'زيارة النبي (ص) وأمير المؤمنين (ع)', ic: 'ziyara' },
+      { id: 'D12', t: '12 ركعة برواية الريّان بن الصلت', ic: 'salat', h: 'صام الإمام الجواد (ع) لمّا كان ببغداد يوم النصف من رجب ويوم سبع وعشرين منه، وأمر بهذه الصلاة: 12 ركعة، تقرأ في كل ركعة الحمد وسورة. فإذا فرغت قرأت أربعاً كلاً من: الحمد، و«قل هو الله أحد»، والمعوّذتين. ثم:', x: ['>أربعاً:', 'd27a', '>وأربعاً:', 'd27b', '>وأربعاً:', 'd27c'], s: 'المفاتيح، يوم المبعث (5)، عن مصباح الشيخ' },
+      { id: 'D12r', t: '12 ركعة برواية الحسين بن روح', ic: 'salat', h: '12 ركعة، تقرأ في كل ركعة فاتحة الكتاب وما تيسّر من السور، وتتشهّد وتسلّم، وتجلس وتقول بين كل ركعتين الدعاء الآتي. فإذا فرغت من الصلاة والدعاء قرأت سبع مرات كلاً من: الحمد، والإخلاص، والمعوّذتين، و«قل يا أيها الكافرون»، و«إنا أنزلناه»، وآية الكرسي.', x: ['>بين كل ركعتين:', 'd27ruh', '>وبعد السور، سبع مرات (وفي نسخة بزيادة «والحمد لله» بعد «وسبحان الله»):', 'd27e', '>ثم سبع مرات:', 'd27b', '>ثم ادعُ بما أحببت.'], s: 'المفاتيح، يوم المبعث (6)' },
+      { id: 'Da', t: 'دعاء «يا مَن أمر بالعفو والتجاوز»', ic: 'dua', h: 'دعاء الإمام موسى بن جعفر (ع)، دعا به يوم انطلقوا به نحو بغداد، وهو اليوم السابع والعشرون من رجب. رواه السيد في الإقبال، وهو دعاء مذخور من أدعية رجب.', x: ['d27afw'], s: 'المفاتيح، يوم المبعث (7)؛ مصباح المتهجد 814؛ إقبال الأعمال 3: 276' },
+      { id: 'Dk', t: 'دعاء «اللهم إني أسألك بالنجل الأعظم»', ic: 'dua', h: 'الثامن في المفاتيح: «قال في الإقبال قل: اللهم إني أسألك بالنجل الأعظم»، وهو الدعاء المارّ في ليلة المبعث برواية الكفعمي بلفظ «بالتجلّي الأعظم في هذه الليلة».', x: ['n27k', '>ثم اسجد وقل مئة مرة:', 'n27ks', '>ثم ارفع رأسك من السجود وقل:', 'n27kc'], s: 'المفاتيح، يوم المبعث (8)؛ إقبال الأعمال 3: 278' },
+      { id: 'Dsd', t: 'الصدقة وإدخال السرور على المؤمنين', ic: 'dhikr', m: 'عن الإقبال', h: 'نقل السيد عن الشيخ المفيد: «ويستحب فيه الصدقة والتطوّع بالخيرات وإدخال السرور على أهل الإيمان».', s: 'إقبال الأعمال 3: 276' }
+    ] });
+  }
+  if (n === L) day.push({ t: 'آخر يوم من رجب', items: [
+    { id: 'Dg', t: 'الغُسل', ic: 'ghusl', h: GHUSL },
+    { fast: 1, t: 'الصوم', h: 'صيام اليوم الأخير يوجب غفران الذنوب ما تقدّم منها وما تأخّر.' },
+    { id: 'Ds', t: 'صلاة سلمان: العشر الأخيرة', ic: 'salat', h: SALMAN, x: ['>فإذا سلّمتَ فارفع يديك إلى السماء وقل:', 'salman0', 'salman3', '>ثم امسح بهما وجهك وسَل حاجتك.'], s: 'المفاتيح، اليوم الأخير من الشهر' }
+  ] });
+  if (NQ[n]) {
+    const q = NQ[n], items = [{ id: 'Nq', t: 'صلاة الليلة ' + String(n) + ': ' + q[0], ic: 'salat', m: 'عن إقبال الأعمال', h: q[1],
+      note: 'قال العلامة المجلسي في زاد المعاد عن صلوات ليالي رجب: «وحيث لم أجد لها سنداً معتبراً لم أحبّ أن أوردها، وحيث كانت مشهورة جداً فقد أوردتها على سبيل الإجمال، ولو أتى بها شخص بنيّة أن مطلق الصلوات حسنة فلا بأس».',
+      x: n === 1 ? ['>نص الإقبال:', 'iq1', '>الاستغفار، سبعين مرة:', 'iq1a', '>وبعده في الإقبال دعاء «سبحانك بما تعلم ولا أعلم» ثم دعاء آخر (3: 176–177).'] : ['>نص الرواية:', 'iq' + n], s: 'إقبال الأعمال 3: ' + q[2] }];
+    if (n === 27) items.push({ id: 'Nq2', t: 'اثنتا عشرة ركعة في أيّ وقت من الليل', ic: 'salat', m: 'رواية صالح بن عقبة عن الإمام الكاظم (ع)', h: 'في كل ركعة الحمد والمعوّذتان و«قل هو الله أحد» أربع مرات. فإذا فرغت قلت وأنت في مكانك أربع مرات الذكر الوارد في النص، ثم ادعُ بما شئت.', x: ['>نص الرواية:', 'iq27b'], s: 'مصباح المتهجد 813؛ إقبال الأعمال 3: 267' });
+    night.push({ t: 'صلاة هذه الليلة', items });
+  }
+  return { night, day, occ: OCC[n] || [] };
+}
+
+/* ---------- state of one deed ---------- */
+const tgt = it => typeof it.n === 'function' ? it.n() : it.n;
+const key = it => it.fast ? 'f' : it.id;
+const isDone = (scope, it) => it.n ? (get(scope, it.id) || 0) >= tgt(it) : !!get(scope, key(it));
+function toggle(scope, it) { set(scope, key(it), it.n ? (isDone(scope, it) ? 0 : tgt(it)) : !get(scope, key(it))); }
+const hasMore = it => !!(it.h || it.x || it.l || it.note || it.n);
+const quick = R => !R.it.n || (R.scope !== 'm' && tgt(R.it) <= 100);   // a tick may complete a short daily count, never a long one
+/* What a day tab counts. A tab is one day as it is lived: the daytime of Hijri day n, then its evening, which is already the night of day n + 1.
+   By day (13): three prayers, the six du'as, both istighfars, the wird, and the fast or what stands for it (the loaf of sadaqa, else the tasbih).
+   In its evening (5): Maghrib and Isha, the two rak'ahs, the wird, the thousand. Tab 0 is the eve of the month; the last day has no night of Rajab after it. */
+function tabCore(n) {
+  const c = (S.days[n] || { c: EMPTY }).c, e = (S.days[n + 1] || { c: EMPTY }).c;
+  let d = 0, of = 0;
+  if (n >= 1) {
+    of += 13;
+    d += !!c.ap2 + !!c.ap3 + !!c.ap4;
+    DUAS.forEach(x => { d += !!c[x.id]; });
+    d += (c.isa || 0) >= 70; d += (c.isp || 0) >= 70; d += !!c.zad;
+    d += !!c.f || !!c.sdq || (c.tsb || 0) >= 100;
+  }
+  if (n < S.cfg.len) {
+    of += 5;
+    d += !!e.ap0 + !!e.ap1 + !!e.rk2 + !!e.zadn; d += (e.l1k || 0) >= 1000;
+  }
+  return { d, of };
+}
+
+/* ---------- drawing ---------- */
+let REG = [];
+const ICON = {
+  salat: '<path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18"/>',
+  dua: '<path d="M12 6.5C9 5 6 5 3 6.5v12c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0v-12C18 5 15 5 12 6.5zM12 6.5v12"/>',
+  ghusl: '<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/>',
+  ziyara: '<path d="M4 21h16M6.5 21v-6.5a5.5 5.5 0 0 1 11 0V21M12 9V5M12 3.2v.1"/>',
+  dhikr: '<circle cx="12" cy="11" r="7" stroke-width="2.6" stroke-dasharray="0.1 4.3"/><path d="M12 18v3.5"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+  moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'
+};
+const icon = k => ICON[k] ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>' : '';
+function ring(frac, done, bare) {
+  return '<svg class="mc" viewBox="0 0 32 32" aria-hidden="true"><circle class="tr" cx="16" cy="16" r="13"/>' +
+    (frac > 0 && !done ? '<circle class="pg" cx="16" cy="16" r="13" pathLength="100" stroke-dasharray="' + (frac * 100).toFixed(1) + ' 100"/>' : '') +
+    (done && !bare ? '<path class="ck" d="M10 16.6l4.1 4.1 8-9.2"/>' : '') + '</svg>';
+}
+function row(scope, it) {
+  const k = REG.push({ scope, it }) - 1, done = isDone(scope, it), n = tgt(it), v = it.n ? (get(scope, it.id) || 0) : 0;
+  return '<div class="row' + (done ? ' done' : '') + '">' +
+    '<button type="button" class="chk" data-act="tog" data-k="' + k + '" aria-pressed="' + done + '" aria-label="' + esc('تمّ: ' + it.t) + '">' + ring(it.n ? Math.min(1, v / n) : 0, done) + '</button>' +
+    '<button type="button" class="body" data-act="open" data-k="' + k + '"><span class="t">' + icon(it.ic) + '<span>' + esc(it.t) + '</span></span>' +
+    (it.m ? '<span class="m">' + esc(it.m) + '</span>' : '') + '</button>' +
+    (it.n ? '<span class="n">' + String(v) + '<i>/' + String(n) + '</i></span>' : '') +
+    (hasMore(it) ? '<span class="go" aria-hidden="true">‹</span>' : '') + '</div>';
+}
+const count = (scope, items) => String(items.filter(it => isDone(scope, it)).length) + '/' + String(items.length);
+const sec = (title, small, inner) => '<section class="sec"><h2>' + esc(title) + (small ? '<small>' + small + '</small>' : '') + '</h2>' + inner + '</section>';
+function moon(n, gold) {
+  const p = ((n - 0.35) % 29.53) / 29.53, k = Math.cos(2 * Math.PI * p), wax = p < 0.5, rx = Math.min(Math.abs(k) * 40, k > 0 ? 33 : 40).toFixed(1);   // a crescent is drawn at least 7 units thick so the first nights show
+  const d = 'M50 10A40 40 0 0 ' + (wax ? 1 : 0) + ' 50 90A' + rx + ' 40 0 0 ' + (wax ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0)) + ' 50 10Z';
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="' + esc('قمر ليلة ' + String(n) + ' من الشهر') + '"><circle class="dk" cx="50" cy="50" r="40"/><path class="lt' + (gold ? ' gd' : '') + '" d="' + d + '"/></svg>';
+}
+const themeBtn = () => '<button type="button" class="thm" data-act="theme" aria-label="' + (dark() ? 'التبديل إلى المظهر الفاتح' : 'التبديل إلى المظهر الداكن') + '">' + icon(dark() ? 'sun' : 'moon') + '</button>';
+const CHEV_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>', CHEV_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+
+function ragNote(n, rg) {
+  if (rg.a === rg.b) return '';
+  const opt = (v, label) => '<button type="button" data-act="rag" data-v="' + v + '" aria-pressed="' + (S.cfg.rag === v) + '">' + label + '</button>';
+  return '<ul class="why"><li>أول رجب جمعة هذا العام، فاختُلف في ليلة الرغائب.</li>' +
+    '<li><b>ليلة ' + String(rg.a) + ' رجب:</b> المنقول عن مكتب السيد السيستاني، ويؤتى بالعمل رجاءً.</li>' +
+    '<li><b>ليلة ' + String(rg.b) + ' رجب:</b> السيد الخامنئي والشيخ مكارم الشيرازي، إذ يُشترط أن يكون الخميس من رجب.</li>' +
+    '<li>راجع مكتب مرجعك، ثم اختر:</li></ul>' +
+    '<div class="pick" role="group" aria-label="ليلة الرغائب">' + opt('a', 'ليلة ' + String(rg.a) + ' رجب') + opt('b', 'ليلة ' + String(rg.b) + ' رجب') + opt('both', 'الليلتان') + '</div>';
+}
+function groups(n, list, rg) {
+  return list.map(g => '<div class="grp"><h3><b>' + esc(g.t) + '</b><span>' + count(n, g.items) + '</span></h3>' + (g.rag ? ragNote(n, rg) : '') + g.items.map(it => row(n, it)).join('') + '</div>').join('');
+}
+
+/* The day tab is one day as it is lived: the daytime of Hijri day n, then its evening, which is already the night of day n + 1 (m).
+   So Thursday shows نهار الخميس and then ليلة الجمعة. Tab 0 is the eve of the month (the first night only). Each deed is still saved under its own Hijri day. */
+const tabOf = now => clamp(now.night ? now.n - 1 : now.n, 0, S.cfg.len);   // the tab turns at Fajr, not at Maghrib: the night stays with the day it follows
+/* Under the band the five prayers stay pinned, and below them one section shows at a time: the daytime, the du'as, the adhkar, the night.
+   SEL is the section showing. It opens on the half of the day the clock is in, then stays where the reader put it until the day changes or the clock turns (see tick). */
+const SEL = { n: null, half: null, tab: null };
+const tally = (scope, items) => items.filter(it => isDone(scope, it)).length;
+function viewToday(want, hint) {
+  const L = S.cfg.len, now = nowDay(), cur = tabOf(now), n = want == null ? cur : want, m = n + 1, live = n === cur, inRajab = now.n >= 1 && now.n <= L;
+  const hasDay = n >= 1, hasNight = n < L, g = gdate(n), wd = WD[g.getUTCDay()], wdN = WD[(g.getUTCDay() + 1) % 7], rg = raghaib(), pc = tabCore(n), fri = g.getUTCDay() === 5;
+  const spD = hasDay ? specials(n) : null, spN = hasNight ? specials(m) : null, occ = spD ? spD.occ : [];
+  const nav = (to, label, chev, first) => to < 0 || to > L
+    ? '<span class="nav" aria-disabled="true">' + (first ? chev + label : label + chev) + '</span>'
+    : '<a class="nav" href="#day-' + to + '">' + (first ? chev + label : label + chev) + '</a>';
+  let h = '<header class="band"><div class="band-in"><div class="topline">' + nav(n - 1, 'السابق', CHEV_R, true) + '<span class="sync">' + esc(syncLabel()) + '</span>' + themeBtn() + nav(n + 1, 'التالي', CHEV_L, false) + '</div>' +
+    '<div class="moon">' + moon(Math.max(n, 1), pc.d === pc.of) + '</div>' +
+    '<div class="when"><p class="eyebrow">' + (live && inRajab ? (now.night ? 'الآن · الليل' : 'الآن · النهار') : '') + '</p>' +
+    '<h1>' + (hasDay ? '' : '<span>ليلة</span>') + '<span class="num">' + String(hasDay ? n : 1) + '</span><span>رجب</span><span class="hy">1448</span></h1>' +
+    '<p class="g">' + (hasDay ? 'نهار ' + wd + ': <b>' + shortG(g) + '</b>' : '') + (hasDay && hasNight ? '<br>' : '') +
+    (hasNight ? 'ليلة ' + wdN + ': <b>من مغرب ' + (hasDay ? wd : fmtG(g)) + '</b>' + (hasDay ? ' · ' : '<br>') + 'ليلة ' + String(m) + ' رجب' : '') + '</p>' +
+    (live ? '' : '<a class="back" href="#today">العودة إلى اليوم الحالي</a>') + '</div>' +
+    (occ.length ? '<ul class="occ">' + occ.map(o => '<li class="' + o.k + '">' + esc(o.t) + (o.q ? ' <small>(' + esc(o.q) + ')</small>' : '') + '</li>').join('') + '</ul>' : '') +
+    '<div class="meter"><span>أعمال اليوم</span><div class="bar"><i style="width:' + (pc.d / pc.of * 100).toFixed(1) + '%"></i></div><span>' + String(pc.d) + '/' + String(pc.of) + '</span></div>' +
+    '</div></header><div class="day">';
+  const tip = now.n < 1 && n === 0 ? '<p class="tip">' + (now.n === 0 ? 'يبدأ شهر رجب هذا المساء مع أذان المغرب. هذه أعمال ليلته الأولى.' : 'يبدأ شهر رجب مساء ' + fmtG(gdate(0)) + ' مع أذان المغرب.') + '</p>' : now.n > L ? '<p class="tip">انقضى شهر رجب. تقبّل الله أعمالكم وبلّغكم شهر رمضان.</p>' : '';
+
+  /* the prayers of this day in the order they come: three by day (saved under day n), then Maghrib and Isha, which open the night of day m */
+  const marks = (hasDay ? [[2, n], [3, n], [4, n]] : []).concat(hasNight ? [[0, m], [1, m]] : []);
+  const apk = REG.push({ scope: hasDay ? n : m, it: AP }) - 1;
+  let apDone = 0;
+  const five = marks.map(([i, sc]) => {
+    const it = { id: 'ap' + i, t: AP.t + ' بعد ' + AFTER[i] }, k = REG.push({ scope: sc, it }) - 1, on = isDone(sc, it);
+    apDone += on;
+    return '<button type="button" class="dot' + (on ? ' done' : '') + '" data-act="tog" data-k="' + k + '" aria-pressed="' + on + '" aria-label="' + esc('بعد صلاة ' + AFTER[i]) + '">' + icon(i < 2 ? 'moon' : 'sun') + '<span>' + AFTER[i] + '</span></button>';
+  }).join('');
+
+  /* the sections: [key, icon, name, done, of, what it draws]. The daytime counts its own deeds, plus one for the fast or what stands for it. */
+  const TB = [];
+  if (hasDay) {
+    const own = spD.day.flatMap(gr => gr.items).filter(it => !it.fast).concat(fri ? FRIDAY : []);
+    const fasted = !!get(n, 'f') || !!get(n, 'sdq') || (get(n, 'tsb') || 0) >= 100;
+    TB.push(['day', 'sun', 'النهار', tally(n, own) + fasted, own.length + 1, () => {
+      const fastHint = n > L - 3 ? 'صوم آخر الشهر: يوم واحد أمان من شدّة سكرات الموت وهول المطّلع وعذاب القبر، ويومان جواز على الصراط، وثلاثة أيام أمان يوم الفزع الأكبر وبراءة من النار.' : 'عن الإمام الكاظم (ع): من صام يوماً من رجب تباعدت عنه النار مسيرة سنة، ومن صام ثلاثة أيام وجبت له الجنة.';
+      const hasFast = spD.day.some(gr => gr.items.some(it => it.fast));
+      return sec('نهار ' + wd, shortG(g) + ' · ' + String(n) + ' رجب', groups(n, spD.day, rg) +
+        '<div class="grp"><h3><b>' + (hasFast ? 'عوض الصوم' : 'الصوم وعوضه') + '</b></h3>' + (hasFast ? '' : row(n, { fast: 1, t: 'صائم هذا اليوم', m: n > L - 3 ? 'من آخر ثلاثة أيام في الشهر' : 'تتباعد عنه النار مسيرة سنة', h: fastHint })) + row(n, SDQ) + '</div>' +
+        (fri ? '<div class="grp"><h3><b>يوم الجمعة</b><span>' + count(n, FRIDAY) + '</span></h3>' + FRIDAY.map(it => row(n, it)).join('') + '</div>' : '') +
+        (hasNight ? '' : '<p class="hint">بمغرب هذا اليوم ينقضي شهر رجب ويدخل شهر شعبان.</p>'));
+    }]);
+    TB.push(['duas', 'dua', 'أدعية', tally(n, DUAS), DUAS.length, () => sec('أدعية كل يوم', count(n, DUAS), DUAS.map(it => row(n, it)).join(''))]);
+    TB.push(['adhkar', 'dhikr', 'أذكار', tally(n, ADHKAR), ADHKAR.length, () => sec('أذكار اليوم', count(n, ADHKAR), ADHKAR.map(it => row(n, it)).join('') + '<p class="hint">يُحسب لليوم واحد من ثلاثة: الصوم، أو الصدقة عنه، أو هذا التسبيح.</p>')]);
+  }
+  if (hasNight) {
+    const own = spN.night.flatMap(gr => gr.items).concat(NIGHTLY);
+    TB.push(['night', 'moon', 'الليل', tally(m, own), own.length, () => sec('ليلة ' + wdN, 'من مغرب ' + wd + ' · ليلة ' + String(m) + ' رجب', groups(m, spN.night, rg) +
+      '<div class="grp"><h3><b>كل ليلة</b><span>' + count(m, NIGHTLY) + '</span></h3>' + NIGHTLY.map(it => row(m, it)).join('') + '</div>' +
+      (hasDay ? '<p class="hint">الليلة الهجرية تسبق نهارها: فمغرب ' + wd + ' وعشاؤه من ليلة ' + wdN + '، وهي ليلة ' + String(m) + ' رجب.</p>' : ''))]);
+  }
+  if (SEL.n !== n || !TB.some(t => t[0] === SEL.tab)) { SEL.n = n; SEL.half = now.night; SEL.tab = hasNight && (hint || (live && inRajab && now.night)) ? 'night' : TB[0][0]; }
+  const sel = TB.find(t => t[0] === SEL.tab);
+  return h + '<div class="pin"><div class="pin-in">' +
+    '<button type="button" class="mini" data-act="open" data-k="' + apk + '">' + icon('dua') + '<span>' + esc(AP.t) + '، عقب كل صلاة</span><b>' + String(apDone) + '/' + String(marks.length) + '</b><span class="go" aria-hidden="true">‹</span></button>' +
+    '<div class="five">' + five + '</div>' +
+    (TB.length > 1 ? '<div class="sects" role="tablist" aria-label="أقسام اليوم">' + TB.map(t => '<button type="button" role="tab"' + (t[3] === t[4] ? ' class="full"' : '') + ' data-act="sect" data-v="' + t[0] + '" aria-selected="' + (t === sel) + '">' +
+      icon(t[1]) + '<b>' + t[2] + '</b><i>' + (t[3] === t[4] ? '✓ ' : '') + String(t[3]) + '/' + String(t[4]) + '</i></button>').join('') + '</div>' : '') +
+    '</div></div><div class="wrap">' + tip + sel[5]() + '</div></div>';
+}
+
+function viewMonth() {
+  const L = S.cfg.len, cur = tabOf(nowDay()), rg = raghaib();
+  let fasts = 0, nights = 0, full = 0;
+  for (let n = 1; n <= L; n++) { const c = (S.days[n] || { c: EMPTY }).c, pc = tabCore(n); fasts += !!c.f; nights += !!c.rk2; full += pc.d === pc.of; }
+  let h = '<div class="wrap"><div class="titlebar"><h1 class="title">رجب 1448</h1>' + themeBtn() + '</div><p class="sub">' + shortG(gdate(1)) + ' 2026 إلى ' + shortG(gdate(L)) + ' 2027</p>' +
+    '<div class="figs"><div><b>' + String(fasts) + '</b><span>أيام صوم</span></div><div><b>' + String(nights * 2) + '<i>/60</i></b><span>ركعة من الستّين</span></div><div><b>' + String(full) + '</b><span>أيام تامّة</span></div></div>' +
+    '<div class="cal">' + ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'].map((w, i) => '<span class="wd" title="' + WD[(i + 1) % 7] + '">' + w + '</span>').join('') +
+    '';
+  /* the eve of the month (its first night) takes the cell just before day 1 */
+  const lead = (gdate(1).getUTCDay() + 6) % 7, blanks = lead ? lead - 1 : 6, ev = tabCore(0);
+  h += (blanks ? '<span style="grid-column:span ' + blanks + '"></span>' : '') +
+    '<a class="cell' + (cur === 0 ? ' now' : '') + (ev.d === ev.of ? ' full done' : '') + '" href="#day-0" aria-label="' + esc('ليلة أول رجب، مساء ' + fmtG(gdate(0)) + '، ' + String(ev.d) + ' من ' + String(ev.of)) + '">' +
+    '<span class="rg">' + ring(ev.d / ev.of, ev.d === ev.of, true) + '<svg class="ev" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span><small>' + String(gdate(0).getUTCDate()) + '</small><span class="mk"><i class="s"></i></span></a>';
+  for (let n = 1; n <= L; n++) {
+    const g = gdate(n), pc = tabCore(n), sp = specials(n), spN = n < L ? specials(n + 1) : null, c = (S.days[n] || { c: EMPTY }).c, occ = sp.occ, done = pc.d === pc.of;
+    h += '<a class="cell' + (n === cur ? ' now' : '') + (done ? ' full done' : '') + '" href="#day-' + n + '" aria-label="' + esc(String(n) + ' رجب، ' + fmtG(g) + '، ' + String(pc.d) + ' من ' + String(pc.of)) + '">' +
+      '<span class="rg">' + ring(pc.d / pc.of, done, true) + '<b>' + String(n) + '</b></span><small>' + String(g.getUTCDate()) + '</small><span class="mk">' +
+      (occ.some(o => o.k === 'b') ? '<i class="b"></i>' : '') + (occ.some(o => o.k === 'g') ? '<i class="g"></i>' : '') +
+      (sp.day.length || (spN && spN.night.length) ? '<i class="s"></i>' : '') + (c.f ? '<i class="f"></i>' : '') + '</span></a>';
+  }
+  h += '</div><p class="key"><span><i class="s"></i>أعمال خاصة</span><span><i class="b"></i>مولد أو عيد</span><span><i class="g"></i>شهادة أو وفاة</span><span><i class="f"></i>صمتُه</span></p>';
+  /* [Hijri day, label, 1 = a night]. A night is lived on the evening before its day, so it opens the tab of day - 1. */
+  const stn = [[1, 'ليلة أول رجب', 1], [1, 'أول يوم من رجب'], [13, 'الأيام البيض، وولادة أمير المؤمنين (ع)'], [15, 'ليلة النصف من رجب', 1], [15, 'النصف من رجب: عمل أم داود'], [25, 'شهادة الإمام الكاظم (ع)'], [27, 'ليلة المبعث', 1], [27, 'المبعث النبوي الشريف'], [L, 'آخر يوم: الغسل والصوم وصلاة سلمان']];
+  rg.nights.forEach(r => stn.push([r, 'ليلة الرغائب', 1]));
+  [3, 10].forEach(n => stn.push([n, OCC[n][0].t]));
+  stn.sort((a, b) => a[0] - b[0] || (b[2] || 0) - (a[2] || 0));
+  h += sec('محطّات الشهر', '', '<ul class="stn">' + stn.map(s => '<li><a href="#day-' + (s[2] ? String(s[0] - 1) + '-n' : s[0]) + '"><b>' + String(s[0]) + '<i>رجب</i></b><span>' + esc(s[1]) + '</span><small>' + (s[2] ? 'مساء ' + fmtG(gdate(s[0] - 1)) : shortG(gdate(s[0]))) + '</small></a></li>').join('') + '</ul>');
+  return h + '</div>';
+}
+
+function viewAwrad() {
+  const L = S.cfg.len;
+  const salman = [1, 15, L].map(n => ({ n, on: !!get(n, 'Ds') }));
+  let fasts = 0;
+  for (let n = 1; n <= L; n++) fasts += !!get(n, 'f');
+  const tier = clamp(fasts, 1, 30);
+  return '<div class="wrap"><div class="titlebar"><h1 class="title">أوراد الشهر</h1>' + themeBtn() + '</div><p class="sub">أعمال تُؤدّى على مدى رجب كله، لا في يوم بعينه.</p>' +
+    sec('عدّادات الشهر', count('m', MONTH), MONTH.map(it => row('m', it)).join('') + '<p class="hint">اضغط على الذكر لفتح العدّاد، ثم انقر مع كل مرة.</p>') +
+    sec('صلاة سلمان', String(salman.filter(s => s.on).length) + '/3', '<ul class="stn">' + salman.map((s, i) => '<li><a href="#day-' + s.n + '"><b>' + String(s.n) + '<i>رجب</i></b><span>' + ['العشر الأولى', 'العشر الثانية', 'العشر الأخيرة'][i] + (s.on ? ' · تمّت' : '') + '</span><small>' + shortG(gdate(s.n)) + '</small></a></li>').join('') + '</ul>') +
+    sec('مرة في الشهر', count('m', ONCE), ONCE.map(it => row('m', it)).join('')) +
+    sec('ثواب الصوم بعدد الأيام', 'صمتَ ' + String(fasts), '<div class="grp"><h3><b>' + (fasts ? 'ما رُوي لمن صام ' + dl(tier) : 'أول المراتب: من صام يوماً واحداً') + '</b></h3><p class="quote">' + esc(T['ft' + tier][0]) + '</p></div>' +
+      '<div class="row"><button type="button" class="body" data-act="open" data-k="' + (REG.push({ scope: 'm', it: LADDER }) - 1) + '"><span class="t">' + icon('dua') + '<span>كل المراتب، من يوم إلى ثلاثين</span></span><span class="m">نص الحديث عن النبي (ص)</span></button><span class="go" aria-hidden="true">‹</span></div>') +
+    '<p class="tip">عن النبي (ص): «رجب شهر الاستغفار لأمّتي، فأكثروا فيه الاستغفار فإنه غفور رحيم». فاستكثروا من قول: أستغفر الله وأسأله التوبة.</p></div>';
+}
+
+function viewAbout() {
+  const rg = raghaib(), c = S.cfg, acct = !!(window.claude && window.claude.use);   // with no account store (the page opened on its own) everything stays on the device
+  const seg = (name, opts, val) => '<div class="seg">' + opts.map(o => '<label><input type="radio" name="' + name + '" id="' + name + '-' + (o[0] || 'auto') + '" value="' + o[0] + '"' + (String(val === undefined ? c[name] : val) === String(o[0]) ? ' checked' : '') + '><span>' + o[1] + '</span></label>').join('') + '</div>';
+  return '<div class="wrap"><div class="titlebar"><h1 class="title">المزيد</h1>' + themeBtn() + '</div>' +
+    sec('ضبط الشهر', '',
+      '<div class="set"><label for="cfg-start">أول أيام رجب (نهاراً)</label><p>بحسب ثبوت الهلال عند مرجعك. ليلة أول رجب هي مساء اليوم الذي قبله.</p><input type="date" id="cfg-start" value="' + esc(c.start) + '"></div>' +
+      '<div class="set"><b>عدد أيام الشهر</b><p>يُعرف عند ثبوت هلال شعبان. أعمال اليوم الأخير تتبع هذا الاختيار.</p>' + seg('len', [[29, '29 يوماً'], [30, '30 يوماً']]) + '</div>' +
+      (rg.a === rg.b ? '' : '<div class="set"><b>ليلة الرغائب</b><p>ليلة ' + String(rg.a) + ' رجب (المنقول عن مكتب السيد السيستاني، رجاءً)، أو ليلة ' + String(rg.b) + ' رجب (السيد الخامنئي والشيخ مكارم الشيرازي).</p>' + seg('rag', [['a', 'ليلة ' + String(rg.a)], ['b', 'ليلة ' + String(rg.b)], ['both', 'الليلتان']]) + '</div>') +
+      '<div class="set"><b>هدف «قل هو الله أحد» في الشهر</b>' + seg('tw', [[100, '100'], [1000, '1000'], [10000, '10,000']]) + '</div>' +
+      '<div class="set"><label for="cfg-mg">وقت المغرب التقريبي</label><p>عنده تبدأ ليلة اليوم الهجري التالي، فتتقدّم أعمال هذه الليلة إلى أعلى صفحة اليوم.</p><input type="time" id="cfg-mg" value="' + esc(c.mg) + '"></div>' +
+      '<div class="set"><label for="cfg-fj">وقت الفجر التقريبي</label><p>عنده تنتهي الليلة، فتنتقل الصفحة إلى اليوم التالي.</p><input type="time" id="cfg-fj" value="' + esc(c.fj) + '"></div>') +
+    sec('المظهر', '', '<div class="set"><b>فاتح أو داكن</b><p>«تلقائي» يتبع إعداد جهازك. الاختيار يُحفظ على هذا الجهاز.</p>' + seg('thm', [['', 'تلقائي'], ['light', 'فاتح'], ['dark', 'داكن']], mode) + '</div>') +
+    sec('الحفظ', '', '<p class="prose"><span class="sync">' + esc(syncLabel()) + '</span>. ' + (acct ? 'العلامات تُحفظ في حسابك على Claude، خاصة بك وحدك، وتظهر على كل جهاز تفتح منه الصفحة. إن تعذّر الاتصال بقيت على هذا الجهاز إلى أن يعود.</p><claude-share></claude-share>'
+        : 'العلامات تُحفظ في هذا المتصفح على هذا الجهاز وحده، ولا تنتقل إلى جهاز آخر. مسح بيانات المتصفح يمسحها.</p>') +
+      '<div class="set"><b>تصفير العلامات</b><p>يمسح كل العلامات والعدّادات في جميع الأيام' + (acct ? '، هنا وفي حسابك' : ' على هذا الجهاز') + '. إعدادات الشهر تبقى كما هي. لا يمكن التراجع عنه.</p>' +
+      '<button type="button" class="cta ghost wipe" data-act="wipe">تصفير كل العلامات</button></div>') +
+    sec('المصادر', '', '<ul class="prose">' +
+      '<li><b>مفاتيح الجنان</b> (الشيخ عباس القمي): ترتيب الأعمال العامة والخاصة لرجب وأرقامها.</li>' +
+      '<li><b>إقبال الأعمال</b> (السيد ابن طاووس، ج 3): صلاة كل ليلة من الليالي الثلاثين، صلاة أول يوم واليوم الثالث ويوم النصف، صوم الأيام 22 و25 و26 و28 و29، ثواب الصوم بعدد الأيام، عوض الصوم، ودعاء «يا نور النور».</li>' +
+      '<li><b>فضائل الأشهر الثلاثة</b> (الشيخ الصدوق): حديث ثواب الصوم من يوم إلى ثلاثين، والرغيف ثم التسبيح لمن عجز عن الصوم، وصوم ثلاثة من أوله وأوسطه وآخره، وإحياء ليلة، والصدقة.</li>' +
+      '<li><b>مصباح المتهجّد</b> (الشيخ الطوسي): الأدعية اليومية، أعمال أول ليلة، أم داود، صلوات المبعث، صلاة سلمان، وصوم اليوم الخامس والعشرين.</li>' +
+      '<li><b>وسائل الشيعة</b> (الحر العاملي): أبواب صوم رجب (10: 471–485)، وصلواته (8: 91–100 و110–112)، والغسل (3: 334)، والعمرة (14: 300)، والزيارة (14: 465). منه صوم اليوم الثاني، وبه وُثّق ما سبق.</li>' +
+      '<li><b>بحار الأنوار</b> (العلامة المجلسي): أبواب رجب في ج 97 (26–55) وج 98 (376–406)، وأكثرها عن الإقبال. منه مئة ركعة ليلة النصف عن نوادر الراوندي. وفيه عن النوادر أيضاً عشر ركعات ليلة النصف ودعاء الليالي السبع الأخيرة، ولم يُدرجا لأن سنديهما ليسا عن طريق الأئمة (ع).</li>' +
+      '<li><b>زاد المعاد</b> (العلامة المجلسي، بتعريبه): وِرد الأشهر الثلاثة، و«لا إله إلا الله» ألف مرة كل ليلة، وأعمال الأيام 18 و21 و23 و24، والاحتياط بصلاة سلمان يوم 29. ونبّه فيه على أن صلوات الليالي لا سند معتبراً لها، ولم يورد صلاة الرغائب.</li>' +
+      '<li><b>القرآن الكريم</b>: نص السور والآيات التي تُفتح من بطاقات الصلوات بالرسم العثماني عن <a href="https://tanzil.net">مشروع تنزيل</a>، منقولاً آلياً دون تغيير.</li>' +
+      '<li>النصوص منقولة آلياً لا باليد، ومقابَلة حرفاً بحرف بنسخة ثانية: الأدعية اليومية ودعاء أم داود عن <a href="https://www.duas.org/rajab-month-dua-amaal">duas.org</a>، والأدعية الطويلة ليومَي النصف والمبعث عن طبعة المفاتيح في مكتبة مدرسة الفقاهة (lib.eshia.ir)، ونصوص الإقبال عن طبعته الحديثة مقابلةً بالقديمة.</li>' +
+      '<li>هذه الصفحة للتذكير والتنظيم. المرجع في النص هو الكتاب، وفي الأحكام والنيّات (كالإتيان بالعمل رجاءً) هو مرجع تقليدك.</li></ul>') +
+    '</div>';
+}
+
+/* ---------- routing ---------- */
+function route() {
+  const h = location.hash.slice(1);
+  const d = /^day-(\d{1,2})(-n)?$/.exec(h);
+  if (d) return { v: 'today', n: clamp(+d[1], 0, S.cfg.len), night: !!d[2] };
+  return { v: ['month', 'awrad', 'about'].includes(h) ? h : 'today' };
+}
+function render(popK) {
+  REG = [];
+  const r = route();
+  app.innerHTML = r.v === 'month' ? viewMonth() : r.v === 'awrad' ? viewAwrad() : r.v === 'about' ? viewAbout() : viewToday(r.n, r.night);
+  document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.v === r.v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (popK != null) {
+    const el = app.querySelector('[data-act="tog"][data-k="' + popK + '"]');
+    if (el) { if (el.getAttribute('aria-pressed') === 'true') el.classList.add('pop'); el.focus({ preventScroll: true }); }
+  }
+}
+addEventListener('hashchange', () => { SEL.n = null; render(); app.scrollTop = 0; });
+
+/* ---------- prayers as data: the card, the optional step by step, the surah popup ---------- */
+/* a recitation the narrations name: [how the card calls it, the key of its text in Q ('' = the worshipper's own choice)] */
+const SR = { h: ['الحمد', 'fatiha'], t: ['قل هو الله أحد', 'ikhlas'], f: ['الفلق', 'falaq'], n: ['الناس', 'nas'], k: ['قل يا أيها الكافرون', 'kafirun'], q: ['إنا أنزلناه', 'qadr'],
+  ak: ['آية الكرسي', 'kursi'], tk: ['ألهاكم التكاثر', 'takathur'], ns: ['إذا جاء نصر الله', 'nasr'], ad: ['والعاديات', 'adiyat'], kw: ['الكوثر', 'kawthar'], dh: ['والضحى', 'duha'],
+  sh: ['ألم نشرح', 'sharh'], al: ['سبّح اسم ربك الأعلى', 'ala'], ys: ['يس', 'yasin'], mk: ['تبارك المُلك', 'mulk'], am: ['آمن الرسول', 'amana'], kf: ['آخر الكهف', 'kahf'], il: ['وإلهكم إله واحد', 'ilah'],
+  sv: ['سورة', ''], lm: ['سورة خفيفة من المفصَّل', ''], my: ['ما تيسّر من السور', ''] };
+/* 'h1 t3' = الحمد once and التوحيد 3 times; 't+k3' = each of the two 3 times; no number = the narration states none */
+const recs = s => s.split(' ').map(tok => { const m = /^([a-z+]+?)([0-9]*)$/.exec(tok); return { k: m[1].split('+'), n: +m[2] || 0 }; });
+/* a prayer: n rak'ahs. One set = every rak'ah; several = the rak'ahs take them in turn. In o: f facts, rep a note under the cards, btw a text said between each two,
+   after what follows the prayer (z a wording, zk texts of T, cut a piece of a narration, rec surahs; n times), end a closing note, rw the reward. */
+const pr = (n, sets, o) => ({ n, sets: (Array.isArray(sets) ? sets : [['في كل ركعة', sets]]).filter(s => s[1]).map(s => ({ l: s[0], rec: recs(s[1]) })), ...o });
+const VOWEL = new RegExp('[' + String.fromCharCode(0x64B) + '-' + String.fromCharCode(0x65F) + String.fromCharCode(0x670, 0x640) + ']');
+/* a piece of a narration, found by its letters whatever the vowel marks: from `from` up to `to` (or to the end) */
+function cut(text, from, to) {
+  const flat = s => s.replace(/[أإآ]/g, 'ا'), at = [];
+  let bare = '';
+  for (let i = 0; i < text.length; i++) if (!VOWEL.test(text[i])) { bare += text[i]; at.push(i); }
+  bare = flat(bare);
+  const a = bare.indexOf(flat(from)), b = to && a >= 0 ? bare.indexOf(flat(to), a) : -1;
+  return a < 0 ? '' : text.slice(at[a], b > 0 ? at[b] : undefined).trim();
+}
+const SLW = 'الصلاة على النبي وآله', ISTG = 'الاستغفار';
+const P12 = () => pr(12, 'h1 al10 q10', { after: [{ p: 'عند الفراغ', z: SLW, n: 100 }, { z: ISTG, n: 100 }] });
+/* the prayer of each night, as Iqbal words it (NQ above holds the same in prose) */
+const NP = {
+  1: pr(10, 'h1 t100', { f: ['مثنى مثنى'], after: [{ p: 'الاستغفار', zk: 'iq1a', n: 70 }], end: 'وبعده في الإقبال دعاء «سبحانك بما تعلم ولا أعلم» ثم دعاء آخر (3: 176–177).' }),
+  2: pr(10, 'h1 k1'), 3: pr(10, 'h1 ns5'),
+  4: pr(100, [['الركعة الأولى', 'h1 f1'], ['الركعة الثانية', 'h1 n1']], { rep: 'وهكذا كل الركعات.' }),
+  5: pr(6, 'h1 t25'), 6: pr(2, 'h1 ak7'),
+  7: pr(4, 'h1 t3 f+n', { rep: 'لم يُذكر في الإقبال عدد للفلق والناس، وفي الوسائل (ج 8): «بالحمد والتوحيد والمعوّذتين ثلاثاً».',
+    after: [{ p: 'عند الفراغ', z: SLW, n: 10 }, { p: 'الباقيات الصالحات', cut: ['iq7', 'سبحان الله والحمد لله', '، عشر مرات'], n: 10 }] }),
+  8: pr(20, 'h1 t+k+f+n3'), 9: pr(2, 'h1 tk5'), 10: pr(12, 'h1 t3', { f: ['بعد المغرب'] }), 11: pr(12, 'h1 ak12'), 12: pr(2, 'h1 am10'),
+  13: pr(10, [['الركعة الأولى', 'h1 ad1'], ['الركعة الثانية', 'h1 tk1']], { rep: 'والباقي كذلك.' }),
+  14: pr(30, 'h1 t1 kf'), 16: pr(30, 'h t10'), 17: pr(30, 'h1 t10'), 18: pr(2, 'h1 t10 f10 n10'), 19: pr(4, 'h1 ak15 t15'), 20: pr(2, 'h1 q5'),
+  21: pr(6, 'h1 kw10 t10', { rep: 'ومن عجز عن القيام صلّاها قاعداً.' }),
+  22: pr(8, 'h1 k7', { after: [{ p: 'عند الفراغ', z: SLW, n: 10 }, { z: ISTG, n: 10 }] }),
+  23: pr(2, 'h1 dh5'), 24: pr(40, 'h1 am1 t1'), 25: pr(20, 'h1 am1 t1', { f: ['بين المغرب والعشاء'] }),
+  26: pr(12, 'h t40', { rep: 'وفي رواية: أربع مرات بدل الأربعين.' }),
+  27: P12(), 28: P12(), 29: P12(), 30: pr(10, 'h1 t10')
+};
+/* where the reward starts inside each night's narration, and where it stops when the text goes on */
+const NR = { 2: ['غفر الله له كل ذنب'], 3: ['بنى الله له قصرا'], 4: ['ينزل من كل سماء'], 5: ['أعطاه الله ثواب أربعين'], 6: ['ينادي مناد من السماء'], 7: ['اظله الله'],
+  8: ['أعطاه الله ثواب الشاكرين'], 9: ['لا يقوم من مقامه'], 10: ['يرفع الله له قصرا'], 11: ['أعطاه الله ثواب من قرء'], 12: ['أعطاه الله ثواب الآمرين'], 13: ['غفر الله له ذنوبه'],
+  14: ['والذي نفسي بيده لو كانت'], 16: ['لم يخرج من صلاته'], 17: ['لم يخرج من صلاته'], 18: ['فإذا فرغ من صلاته قال'], 19: ['أعطاه الله من الثواب'], 20: ['يعطيه الله ثواب'],
+  21: ['يأمر الله الملائكة'], 22: ['لم يخرج من الدنيا'], 23: ['أعطاه الله بكل حرف'], 24: ['كتب الله تعالى له ألف'], 25: ['حفظه الله في نفسه'], 26: ['صافحته الملائكة'],
+  27: ['كتب الله سبحانه وتعالى', ' . أقول'], 28: ['كتب الله سبحانه له ثواب'], 29: ['كتب الله سبحانه له ثواب', '، وقد تقدم'], 30: ['أعطاه الله في جنة', '، والحمد لله'] };
+const salman = v => pr(10, 'h1 t3 k3', { f: ['كل ركعتين بتسليمة'], after: [{ p: 'بعد التسليم، رافعاً يديك', zk: ['salman0', 'salman' + v] }], end: v === 3 ? 'ثم امسح بهما وجهك وسَل حاجتك.' : 'ثم امسح بهما وجهك.' });
+/* every prayer on the page by the id of its row; n is the Hijri day (or 'm' for the month's own) */
+const PRAY = {
+  Nq: n => NP[n] && { ...NP[n], rw: NR[n] ? cut(T['iq' + n][0], NR[n][0], NR[n][1]) : '' },
+  Nq2: () => pr(12, 'h+f+n+t4', { f: ['أيّ وقت من الليل'], rep: 'في الرواية: «الحمد والمعوذتين وقل هو الله أحد أربع مرات».', after: [{ p: 'وأنت في مكانك', cut: ['iq27b', 'لا إله إلا الله والله أكبر', '، ثم ادع'], n: 4 }], end: 'ثم ادعُ بما شئت.' }),
+  rk2: () => pr(2, 'h1 k3 t1', { after: [{ p: 'بعد التسليم، رافعاً يديك إلى السماء', zk: 'rak2' }], end: 'ثم أمرِر يديك على وجهك.', rw: 'عن النبي (ص): من فعل ذلك استجاب الله دعاءه وأعطاه أجر ستين حجة وعمرة.' }),
+  Rg: () => pr(12, 'h1 q3 t12', { f: ['بين المغرب والعشاء', 'بعد صوم الخميس', 'تسليمة بعد كل ركعتين'],
+    after: [{ p: 'بعد الفراغ من الصلاة', zk: 'rg1', n: 70 }, { p: 'ساجداً', zk: 'rg2', n: 70 }, { p: 'بعد رفع الرأس', zk: 'rg3', n: 70 }, { p: 'في سجدة أخرى', zk: 'rg2', n: 70 }],
+    end: 'ثم اسأل حاجتك فإنها تُقضى إن شاء الله.', rw: 'في المفاتيح: ومن فضله أن يغفر لمن صلّاها ذنوب كثيرة.' }),
+  N20: () => pr(20, 'h+t1', { f: ['بعد المغرب', 'تسليمة بين كل ركعتين'], rw: 'ليُحفظ في أهله وماله وولده، ويُجار من عذاب القبر، ويجوز على الصراط كالبرق الخاطف من غير حساب.' }),
+  N2: () => pr(2, [['الركعة الأولى', 'h sh1 t3'], ['الركعة الثانية', 'h sh t f+n']], { f: ['بعد العشاء'], after: [{ p: 'بعد التسليم', z: 'لا إله إلا الله', n: 30 }, { z: SLW, n: 30 }], rw: 'ليغفر الله ذنوبك وتخرج منها كيوم ولدتك أمك.' }),
+  N30: n => n === 1 ? pr(30, 'h k1 t3') : pr(30, 'h1 t10'),
+  N12: n => n === 15 ? pr(12, 'h4 t4 f4 n4 ak4 q4', { f: ['تسليمة بين كل ركعتين'], after: [{ p: 'بعد الفراغ', zk: 'n15', n: 4 }], end: 'ثم تدعو بما أحببت.' })
+    : pr(12, 'h lm', { f: ['بعد العشاء، قبل منتصف الليل', 'تسليمة بين كل ركعتين'], after: [{ p: 'جالساً بعد الفراغ', rec: 'h f n t k q ak', n: 7 }, { p: 'ثم تقول', zk: 'n27' }], end: 'ثم ادعُ بما شئت.', rw: 'عن الإمام الجواد (ع): للعامل فيها من شيعتنا مثل أجر عمل ستين سنة.' }),
+  N100: () => pr(100, 't10', { after: [{ p: 'عند الفراغ', z: ISTG, n: 70 }] }),
+  Nb: n => pr((n - 12) * 2, 'h1 ys mk t', { f: n === 14 ? ['بتسليمتين'] : n === 15 ? ['بثلاث تسليمات'] : null, rw: 'عن الإمام الصادق (ع): من فعل ذلك حاز فضل هذه الأشهر الثلاثة وغُفر له كل ذنب سوى الشرك.' }),
+  Nm: () => pr(12, 'h sv', { after: [{ p: 'بعد الفراغ', rec: 'h f n t ak', n: 4 }, { z: 'سبحان الله والحمد لله ولا إله إلا الله والله أكبر', n: 4 }, { z: 'الله الله ربي لا أشرك به شيئاً، وما شاء الله لا قوة إلا بالله العلي العظيم' }] }),
+  Ds: n => salman(n === 1 ? 1 : n === 15 ? 2 : 3),
+  Ds2: () => pr(10, 'h1 t3'),
+  Dq: n => n === 1 ? pr(4, [['الأولى', 'h1 t10'], ['الثانية', 'h1 t10 k3'], ['الثالثة', 'h1 t10 tk1'], ['الرابعة', 'h1 t25 ak3']], { f: ['بتسليمة واحدة', 'عن الإقبال'] })
+    : pr(4, 'h il', { rw: 'أعطاه الله من الأجر ما لا يصفه الواصفون.' }),
+  D4: () => pr(4, '', { after: [{ p: 'بعد التسليم، باسطاً يدك', zk: 'd15' }], rw: 'في الحديث: ما دعا بهذا الدعاء مكروب إلا نفّس الله كربته.' }),
+  D50: () => pr(50, 'h1 t1 f1 n1', { f: ['عند ارتفاع النهار'], rw: cut(T.iqd15[0], 'خرج من ذنوبه كيوم') }),
+  D12: () => pr(12, 'h sv', { after: [{ p: 'بعد الفراغ', rec: 'h t f n', n: 4 }, { zk: 'd27a', n: 4 }, { zk: 'd27b', n: 4 }, { zk: 'd27c', n: 4 }] }),
+  D12r: () => pr(12, 'h my', { btw: 'd27ruh', after: [{ p: 'بعد الصلاة والدعاء', rec: 'h t f n k q ak', n: 7 }, { zk: 'd27e', n: 7 }, { zk: 'd27b', n: 7 }], end: 'ثم ادعُ بما أحببت.' }),
+  f4: () => pr(4, 'h1 ak7 t5', { f: ['بين الظهر والعصر'], after: [{ p: 'بعد الصلاة', zk: 'frist', n: 10 }], rw: 'عن النبي (ص): كتب الله له من يوم صلّاها إلى يوم يموت بكل يوم ألف حسنة.' }),
+  o4: () => pr(4, [['الركعة الأولى', 'ak100'], ['الركعة الثانية', 't200']], { f: ['مع صوم يوم من رجب'], rw: 'لم يمت إلا وقد شاهد مكانه في الجنة أو شوهد له.' }),
+  o2: () => pr(2, [['في الركعتين', 't100']], { rw: 'عن النبي (ص): فكأنما صام مئة سنة في سبيل الله.' }),
+  o10: () => pr(10, 'h+k1 t3', { rw: 'عن النبي (ص): غفر الله له ذنوبه.' })
+};
+/* the wird of the three months is not a prayer: nothing is prayed (n = 0). Six recitations, three times each, then four things said; the reward is cut from its own narration. */
+PRAY.zad = PRAY.zadn = (n, it) => pr(0, '', { after: [{ rec: 'h ak k t f n', n: 3 }, { zk: 'zad1', n: 3 }, { zk: 'zad2', n: 3 }, { zk: 'zad3', n: 3 }, { zk: 'zad4', n: 400 }],
+  rep: 'في المفاتيح: «وقال: سبحان الله…» بلا عدد، ثم «وثلاثاً» لما بعده. وفي زاد المعاد (ص 18) أنه «ثلاث مرات».', rw: cut(it.h, 'غفر الله له ذنوبه') });
+const prayer = R => { const make = PRAY[R.it.id]; return (make && make(R.scope, R.it)) || null; };
+
+const rkWord = n => n === 2 ? 'ركعتان' : n <= 10 ? 'ركعات' : 'ركعة';
+const xN = n => n ? '<span class="p-x">×' + String(n) + '</span>' : '';
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.8l-5.8 3.5 1.6-6.6-5.2-4.4 6.8-.5z"/></svg>';
+let QL = [], qs = null, qAt = 0;   // QL: the recitations on screen that open a text; qs: the open popup
+function suBtn(k, n, set) {
+  const s = SR[k];
+  if (!s[1]) return '<span>' + esc(s[0]) + '</span>';
+  const i = QL.push({ key: s[1], l: s[0], n, set }) - 1;
+  return '<button type="button" class="p-su" data-act="su" data-i="' + i + '" aria-label="' + esc('اقرأ ' + Q[s[1]].t) + '">' + esc(s[0]) + '</button>';
+}
+const setCards = sets => '<div class="p-sets' + (sets.length > 1 ? ' two' : '') + '">' + sets.map(s => '<div class="p-set"><h5>' + esc(s.l) + '</h5><ul class="p-rec">' +
+  s.rec.map(r => '<li><span class="p-nms">' + r.k.map(k => suBtn(k, r.n, s.l)).join('، ') + '</span>' + xN(r.n) + '</li>').join('') + '</ul></div>').join('') + '</div>';
+function said(a) {   // one thing said after the prayer: surahs to read, the lines of a text, or a plain wording
+  if (a.rec) return '<p class="p-nms">' + recs(a.rec).map(r => suBtn(r.k[0], a.n, a.p || 'بعد الصلاة')).join('، ') + '</p>';
+  const lines = a.zk ? [].concat(a.zk).flatMap(k => T[k]) : [a.cut ? cut(T[a.cut[0]][0], a.cut[1], a.cut[2]) : a.z];
+  return lines.map(l => '<p>' + esc(l) + '</p>').join('');
+}
+/* the recitations of a wird as tiles; each opens its text */
+const tiles = a => '<ul class="p-tiles">' + recs(a.rec).map(r => '<li>' + suBtn(r.k[0], a.n, a.p || '') + '</li>').join('') + '</ul>';
+const rwBox = t => t ? '<div class="p-rw">' + STAR + '<p><small>الثواب المروي</small>' + esc(t) + '</p></div>' : '';
+const repP = t => t ? '<p class="p-rep">' + esc(t) + '</p>' : '';
+const btwBox = p => p.btw ? '<h4 class="p-h">' + icon('dua') + '<span>بين كل ركعتين، بعد التسليم</span></h4><div class="p-dz">' + T[p.btw].map(l => '<p>' + esc(l) + '</p>').join('') + '</div>' : '';
+
+/* how far the step by step has gone: K rak'ahs prayed, Z[i] times the i-th thing after it was said. Saved with the day like any tick (keys <id>K, <id>Z<i>). */
+const need = a => Math.max(1, a.n || 1);
+function prog(R) {
+  const p = R.p, id = R.it.id, A = p.after || [], K = Math.min(p.n, get(R.scope, id + 'K') || 0), Z = A.map((a, i) => Math.min(need(a), get(R.scope, id + 'Z' + i) || 0));
+  const ai = Z.findIndex((v, i) => v < need(A[i]));
+  return { K, Z, A, ai, fin: K >= p.n && ai < 0 };
+}
+function drawPrayer(keep) {
+  const R = cur, it = R.it, p = R.p, box = $('#sh-b'), y = box.scrollTop, g = prog(R), done = isDone(R.scope, it), begun = g.K > 0 || g.Z.some(v => v > 0);
+  const W = !p.n, rd = g.A.filter(a => a.rec), sy = g.A.filter(a => !a.rec);   // a wird: what is read, then what is said
+  const afterList = list => '<ol class="p-after">' + list.map(a => '<li><div class="p-dz">' + (a.p ? '<small>' + esc(a.p) + '</small>' : '') + said(a) + '</div>' + xN(a.n) + '</li>').join('') + '</ol>';
+  QL = [];
+  if (!R.step) {
+    const facts = p.f || (it.m ? [it.m] : []), cards = p.sets.length ? setCards(p.sets) : '';
+    box.innerHTML = (W ? (it.m ? '<p class="sh-m">' + esc(it.m) + '</p>' : '') + '<div class="p-hero w">' +
+        '<div><small>أولاً: اقرأ</small><div class="p-big"><b>' + String(rd.reduce((n, a) => n + recs(a.rec).length, 0)) + '</b><span>سور وآيات</span></div><small>كلٌّ منها ' + String(rd[0].n) + ' مرات</small></div>' +
+        '<div><small>ثم قُل</small><div class="p-big"><b>' + String(sy.length) + '</b><span>أذكار</span></div><small>' + sy.map(a => String(need(a))).join(' · ') + ' مرة</small></div></div>' +
+        rd.map(a => '<h4 class="p-h">' + icon('dua') + '<span>اقرأ كلاً منها</span>' + xN(a.n) + '<span>اضغط لقراءة النص</span></h4>' + tiles(a)).join('') +
+        '<h4 class="p-h">' + icon('dhikr') + '<span>ثم قُل</span></h4>' + afterList(sy) + repP(p.rep)
+      : '<div class="p-hero"><div class="p-big"><b>' + String(p.n) + '</b><span>' + rkWord(p.n) + '</span></div>' + (facts.length ? '<ul>' + facts.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' : '') + '</div>' +
+      (cards ? '<h4 class="p-h">' + icon('salat') + '<span>ماذا أقرأ؟' + (QL.length ? ' اضغط على السورة لقراءتها' : '') + '</span></h4>' + cards : '') + repP(p.rep) + btwBox(p) +
+      (g.A.length ? '<h4 class="p-h">' + icon('dhikr') + '<span>بعد الصلاة</span></h4>' + afterList(g.A) : '')) +
+      repP(p.end) + rwBox(p.rw) +
+      '<details class="p-fold"><summary>' + icon('dua') + '<span>الوصف والنص كاملاً</span></summary>' + (it.h ? '<p class="how">' + esc(it.h) + '</p>' : '') + segs(it.x) + '</details>' +
+      (it.note ? '<details class="p-fold"><summary><span>تنبيه</span></summary><p class="ref">' + esc(it.note) + '</p></details>' : '') +
+      (it.s ? '<p class="src">المصدر: ' + esc(it.s) + '</p>' : '');
+    foot.innerHTML = '<button type="button" class="cta ghost" data-act="step">' + (g.fin ? 'عرض الخطوات' : begun ? 'تابع خطوة بخطوة · ' + (W ? String(g.ai + 1) + ' من ' + String(g.A.length) : g.K < p.n ? 'الركعة ' + String(g.K + 1) : 'ما بعد الصلاة') : 'ابدأ خطوة بخطوة') + '</button>' +
+      '<button type="button" class="cta' + (done ? ' on' : '') + '" data-act="done">' + (done ? 'تمّ ✓ · اضغط للتراجع' : 'تمّ') + '</button>';
+  } else {
+    const bar = '<div class="p-top"><button type="button" class="p-link" data-act="card">' + CHEV_R + (W ? 'بطاقة الوِرد' : 'بطاقة الصلاة') + '</button>' + (begun ? '<button type="button" class="p-link" data-act="back">تراجع خطوة</button>' : '') + '</div>' +
+      '<div class="p-steps">' + (W ? g.A.map((a, i) => '<i' + (g.Z[i] >= need(a) ? ' class="on"' : '') + '></i>').join('')   // a wird: one mark for each thing read or said
+        : '<i class="on"></i><i' + (g.K >= p.n ? ' class="on"' : '') + '></i><i' + (g.fin ? ' class="on"' : '') + '></i>') + '</div>';
+    const ringSvg = (v, of = p.n, txt = String(v)) => '<svg class="p-ring" viewBox="0 0 100 100" role="img" aria-label="' + esc(String(v) + ' من ' + String(of)) + '"><circle class="p-tr" cx="50" cy="50" r="42"/>' +
+      '<circle class="p-pg" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="' + (v / of * 100).toFixed(1) + ' 100"/><text x="50" y="50">' + txt + '</text></svg>';
+    if (g.K < p.n) {   // the two rak'ahs being prayed now
+      const two = p.n - g.K >= 2, all = p.sets, sets = all.length <= 1 ? all : two ? [all[g.K % all.length], all[(g.K + 1) % all.length]] : [all[g.K % all.length]];
+      const cards = sets.length ? setCards(sets) : '';
+      box.innerHTML = bar + '<div class="p-now">' + ringSvg(g.K) + '<div><small>الآن</small><p>' + (two ? 'الركعتان ' + String(g.K + 1) + ' و' + String(g.K + 2) : 'الركعة ' + String(g.K + 1)) + '</p>' +
+        (p.n > 2 ? '<small>من ' + String(p.n) + ' ' + (p.n <= 10 ? 'ركعات' : 'ركعة') + '</small>' : '') + '</div></div>' +
+        (cards ? '<h4 class="p-h">' + icon('salat') + '<span>اقرأ</span></h4>' + cards : '') + repP(p.rep) + btwBox(p);
+      foot.innerHTML = (QL.length ? '<button type="button" class="cta" data-act="readall">اقرأ السور بالترتيب</button>' : '') +
+        '<button type="button" class="cta' + (QL.length ? ' ghost' : '') + '" data-act="pair">' + (two ? 'أتممتُ هاتين الركعتين' : 'أتممتُ هذه الركعة') + '</button>';
+    } else if (!g.fin) {   // what is said after the prayer, one at a time
+      const a = g.A[g.ai], nd = need(a), v = g.Z[g.ai];
+      box.innerHTML = bar + '<p class="p-pos">' + icon(a.rec ? 'dua' : 'dhikr') + '<span>' + esc((a.p ? a.p + ' · ' : '') + (W ? (a.rec ? 'اقرأ' : 'قُل') + ' · ' : 'بعد الصلاة: ') + String(g.ai + 1) + ' من ' + String(g.A.length)) + '</span>' + (W ? xN(a.n) : '') + '</p>' +
+        (a.rec && W ? tiles(a) : '<div class="' + (a.rec ? 'p-dz' : 'dua') + ' p-say">' + said(a) + '</div>') + (a.rec && a.n ? repP('يُقرأ كلٌّ منها ' + String(a.n) + ' مرات.') : '');
+      foot.innerHTML = a.rec ? (QL.length ? '<button type="button" class="cta" data-act="readall">اقرأها بالترتيب</button>' : '') + '<button type="button" class="cta' + (QL.length ? ' ghost' : '') + '" data-act="zok">أتممتُ القراءة</button>'
+        : nd > 1 ? '<button type="button" class="tap" data-act="zt" data-by="1" aria-label="زِد واحدة"><b>' + String(v) + '</b><small>من ' + String(nd) + '</small></button>' +
+        '<div class="padrow"><button type="button" data-act="zt" data-by="-1">−1</button><button type="button" data-act="zt" data-by="10">+10</button>' + (nd >= 100 ? '<button type="button" data-act="zt" data-by="100">+100</button>' : '') + '</div>'
+        : '<button type="button" class="cta" data-act="zok">أتممتُ</button>';
+    } else {
+      box.innerHTML = bar + '<div class="p-now">' + (W ? ringSvg(1, 1, '✓') : ringSvg(p.n)) + '<div><small>' + (W ? 'تمّ الوِرد' : 'تمّت الصلاة') + '</small><p>تقبّل الله</p></div></div>' + repP(p.end) + rwBox(p.rw);
+      foot.innerHTML = '<button type="button" class="cta on" data-act="close">تمّ ✓</button><button type="button" class="p-link" data-act="sreset">إعادة الخطوات من البداية</button>';
+    }
+  }
+  box.scrollTop = keep ? y : 0;
+}
+/* a new step has just come under the finger: taps are ignored for a moment, and the prayer is ticked once nothing is left */
+function stepped() {
+  const R = cur;
+  if (prog(R).fin && !isDone(R.scope, R.it)) { set(R.scope, R.it.id, true); try { navigator.vibrate && navigator.vibrate(60); } catch (err) { /* no vibration here */ } }
+  drawPrayer(); openedAt = performance.now();
+}
+function pairDone() { const R = cur; set(R.scope, R.it.id + 'K', Math.min(R.p.n, prog(R).K + 2)); stepped(); }
+function saidDone() { const R = cur, g = prog(R); set(R.scope, R.it.id + 'Z' + g.ai, need(g.A[g.ai])); stepped(); }
+const inRakahs = () => prog(cur).K < cur.p.n;
+
+function drawQ() {
+  const e = qs.list[qs.i], q = Q[e.key], nx = qs.list[qs.i + 1], verse = v => '<p class="q-v">' + esc(v[1]) + ' <span class="q-vn">' + String(v[0]) + '</span></p>';
+  $('#qp-t').textContent = q.t;
+  $('#qp-s').textContent = [q.s, e.set, qs.list.length > 1 ? String(qs.i + 1) + ' من ' + String(qs.list.length) : ''].filter(Boolean).join(' · ');
+  $('#qp-n').innerHTML = xN(e.n);
+  $('#qp-b').innerHTML = (q.b ? '<p class="q-bas">' + esc(q.b) + '</p>' : '') + q.v.map(verse).join('') + (q.x ? '<p class="note">' + esc(q.x.l) + '</p>' + q.x.v.map(verse).join('') : '') +
+    '<p class="q-tz">نص القرآن الكريم بالرسم العثماني عن <a href="https://tanzil.net" rel="noopener">مشروع تنزيل</a>.</p>';
+  $('#qp-f').innerHTML = (qs.i ? '<button type="button" class="q-pv" data-act="qprev">السابق</button>' : '') +
+    (e.n > 1 ? '<button type="button" class="q-rp" data-act="qrep" aria-label="عدّ مرات القراءة"><b>' + String(qs.reps) + '</b>/' + String(e.n) + '</button>' : '') +
+    '<button type="button" class="cta" data-act="qnext">' + (nx ? 'التالي: ' + esc(nx.l) : qs.fin ? (inRakahs() ? 'أتممتُ الركعتين' : 'أتممتُ القراءة') : 'إغلاق') + '</button>';
+  $('#qp-b').scrollTop = 0;
+}
+function openQ(list, i, fin) {
+  qs = { list, i, reps: 0, fin }; drawQ();
+  qp.hidden = false; $('.sh-panel').inert = true; qAt = performance.now();
+  $('#qp-f .cta').focus({ preventScroll: true });
+}
+function closeQ() {
+  if (qp.hidden) return;
+  qp.hidden = true; $('.sh-panel').inert = false; qs = null;
+  const back = foot.querySelector('.cta, .tap'); if (back) back.focus({ preventScroll: true });
+}
+qp.addEventListener('click', e => { if (e.target === qp && performance.now() - qAt > 300) closeQ(); });
+/* the taps of a prayer sheet and of the popup; true when the tap was one of them */
+function prayerAct(act, b, R) {
+  if (qp.contains(b) && performance.now() - qAt < 300) return true;
+  if (act === 'qx') { closeQ(); return true; }
+  if (act === 'qprev') { qs.i--; qs.reps = 0; drawQ(); return true; }
+  if (act === 'qrep') { qs.reps = Math.min(qs.list[qs.i].n, qs.reps + 1); b.querySelector('b').textContent = String(qs.reps); return true; }
+  if (act === 'qnext') {
+    if (qs.i < qs.list.length - 1) { qs.i++; qs.reps = 0; drawQ(); return true; }
+    const fin = qs.fin; closeQ(); if (fin) { if (inRakahs()) pairDone(); else saidDone(); }
+    return true;
+  }
+  if (!R.p) return false;
+  const p = R.p, id = R.it.id, g = prog(R);
+  if (act === 'su') { openQ(QL.slice(), +b.dataset.i); return true; }
+  if (act === 'readall') { openQ(QL.slice(), 0, true); return true; }
+  if (act === 'step' || act === 'card') { R.step = act === 'step'; drawPrayer(); return true; }
+  if (act === 'pair') { pairDone(); return true; }
+  if (act === 'back') {   // undo the last step taken
+    const i = g.K < p.n ? -1 : g.fin ? g.A.length - 1 : g.Z[g.ai] > 0 ? g.ai : g.ai - 1;
+    if (i >= 0) set(R.scope, id + 'Z' + i, 0); else set(R.scope, id + 'K', Math.max(0, Math.min(g.K, p.n) - 2));
+    drawPrayer(); return true;
+  }
+  if (act === 'zt' || act === 'zok') {
+    const nd = need(g.A[g.ai]), nv = act === 'zok' ? nd : clamp(g.Z[g.ai] + (+b.dataset.by), 0, nd);
+    set(R.scope, id + 'Z' + g.ai, nv);
+    if (nv >= nd) stepped(); else if (+b.dataset.by === 1) foot.querySelector('.tap b').textContent = String(nv); else drawPrayer(true);
+    return true;
+  }
+  if (act === 'sreset') {
+    if (b.dataset.sure !== '1') {
+      b.dataset.sure = '1'; b.textContent = 'تأكيد الإعادة من البداية';
+      setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.textContent = 'إعادة الخطوات من البداية'; } }, 3000);
+      return true;
+    }
+    set(R.scope, id + 'K', 0); g.A.forEach((a, i) => set(R.scope, id + 'Z' + i, 0));
+    drawPrayer(); return true;
+  }
+  return false;
+}
+
+/* ---------- the sheet: read a text, or count a dhikr ---------- */
+let cur = null, lastK = null, openedAt = 0;
+function segs(x) {
+  return (x || []).map(s => {
+    if (typeof s === 'string' && s[0] === '>') return '<p class="note">' + esc(s.slice(1)) + '</p>';
+    const lines = Array.isArray(s) ? [T[s[0]][s[1]]] : T[s];
+    return '<div class="dua">' + lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div>';
+  }).join('');
+}
+function openSheet(R) {
+  cur = R;
+  const it = R.it;
+  $('#sh-t').textContent = it.t;
+  R.p = prayer(R); R.step = false;   // a prayer draws its own card (drawPrayer, through drawFoot)
+  if (!R.p) $('#sh-b').innerHTML = (it.m ? '<p class="sh-m">' + esc(it.m) + '</p>' : '') + (it.h ? '<p class="how">' + esc(it.h) + '</p>' : '') + segs(it.x) +
+    (it.note ? '<p class="ref">' + esc(it.note) + '</p>' : '') + (it.l ? '<a class="ext" href="' + esc(it.l.u) + '" rel="noopener">' + esc(it.l.t) + ' ↗</a>' : '') +
+    (it.s ? '<p class="src">المصدر: ' + esc(it.s) + '</p>' : '');
+  drawFoot();
+  sheet.hidden = false; app.inert = tabs.inert = true; openedAt = performance.now();
+  $('#sh-b').scrollTop = 0;
+  const first = foot.querySelector('.tap, .cta');
+  if (first) first.focus({ preventScroll: true });
+}
+function drawFoot() {
+  if (cur.p) { drawPrayer(true); return; }
+  const it = cur.it, sc = cur.scope;
+  if (it.id === 'ap' || it.ro) { foot.innerHTML = '<button type="button" class="cta" data-act="close">إغلاق</button>'; return; }
+  const done = isDone(sc, it);
+  if (it.n) {
+    const v = get(sc, it.id) || 0, n = tgt(it);
+    foot.innerHTML = '<button type="button" class="tap' + (done ? ' full' : '') + '" data-act="inc" data-by="1" aria-label="زِد واحدة"><b>' + String(v) + '</b><small>من ' + String(n) + (it.max ? ' · حتى ' + String(it.max) : '') + '</small></button>' +
+      '<div class="padrow"><button type="button" data-act="inc" data-by="-1">−1</button><button type="button" data-act="inc" data-by="10">+10</button>' +
+      (n >= 1000 ? '<button type="button" data-act="inc" data-by="100">+100</button>' : '') + '<button type="button" data-act="fill">' + (v ? 'تصفير' : 'إتمام') + '</button></div>';
+  } else {
+    foot.innerHTML = '<button type="button" class="cta' + (done ? ' on' : '') + '" data-act="done">' + (done ? 'تمّ ✓ · اضغط للتراجع' : it.fast ? 'أنا صائم هذا اليوم' : 'تمّ') + '</button>';
+  }
+}
+function closed() {
+  if (!cur) return;
+  cur = null; render();
+  const el = lastK != null && app.querySelector('.body[data-k="' + lastK + '"]');
+  if (el) el.focus({ preventScroll: true });
+}
+function shut() { closeQ(); sheet.hidden = true; app.inert = tabs.inert = false; closed(); }
+/* a tap right after opening is the same finger still landing (some phones send it twice): it must not press a sheet button or close the sheet */
+const settling = () => performance.now() - openedAt < 300;
+sheet.addEventListener('click', e => { if (e.target === sheet && !settling()) shut(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) { if (qp.hidden) shut(); else closeQ(); } });
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || (sheet.contains(b) && settling())) return;
+  const act = b.dataset.act, R = b.dataset.k != null ? REG[+b.dataset.k] : cur;
+  if (act === 'close') { shut(); return; }
+  if (act === 'rag') { S.cfg.rag = b.dataset.v; touch('cfg'); render(); return; }
+  if (act === 'sect') {   // another section of the day: the pinned strip stays where it is on screen
+    SEL.tab = b.dataset.v; const top = app.querySelector('.band').offsetHeight; render();
+    if (app.scrollTop > top) app.scrollTop = top;
+    const t = app.querySelector('.sects [aria-selected="true"]'); if (t) t.focus({ preventScroll: true }); return;
+  }
+  if (act === 'wipe') {   // the reset asks once more, and not within half a second, since there is no way back
+    if (b.dataset.sure !== '1') {
+      b.dataset.sure = '1'; b.dataset.at = String(performance.now()); b.textContent = 'تأكيد: امسح كل العلامات'; b.classList.remove('ghost');
+      setTimeout(() => { if (b.isConnected && b.dataset.sure === '1') { b.dataset.sure = ''; b.textContent = 'تصفير كل العلامات'; b.classList.add('ghost'); } }, 4000);
+      return;
+    }
+    if (performance.now() - (+b.dataset.at) < 500) return;
+    wipeTicks(); render();
+    const w = app.querySelector('[data-act="wipe"]'); if (w) { w.textContent = 'تمّ التصفير ✓'; w.disabled = true; }
+    return;
+  }
+  if (act === 'theme') { setMode(dark() ? 'light' : 'dark'); render(); const t = app.querySelector('.thm'); if (t) t.focus({ preventScroll: true }); return; }
+  if (!R) return;
+  if (prayerAct(act, b, R)) return;
+  if ((act === 'tog' && quick(R)) || (act === 'open' && !hasMore(R.it))) { toggle(R.scope, R.it); render(b.dataset.k); return; }
+  if (act === 'open' || act === 'tog') { lastK = b.dataset.k; openSheet(R); return; }
+  if (act === 'done') { const was = isDone(R.scope, R.it); toggle(R.scope, R.it); if (was) drawFoot(); else shut(); return; }
+  if (act === 'inc' || act === 'fill') {
+    const it = R.it, n = tgt(it), cap = it.max || n, v = get(R.scope, it.id) || 0;
+    if (act === 'fill' && v && b.dataset.sure !== '1') {
+      b.dataset.sure = '1'; b.textContent = 'تأكيد التصفير';
+      setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.textContent = 'تصفير'; } }, 3000);
+      return;
+    }
+    const nv = act === 'fill' ? (v ? 0 : n) : clamp(v + (+b.dataset.by), 0, cap);
+    if (nv === v) return;
+    set(R.scope, it.id, nv);
+    if (act === 'inc' && +b.dataset.by === 1 && nv !== n) {   // the common tap: change the number only, keep the button under the finger
+      foot.querySelector('.tap b').textContent = String(nv);
+      foot.querySelector('.tap').classList.toggle('full', nv >= n);
+      foot.querySelector('[data-act="fill"]').textContent = 'تصفير';
+    } else {
+      drawFoot();
+      if (nv === n && v < n) try { navigator.vibrate && navigator.vibrate(60); } catch (err) { /* no vibration here */ }
+      const tap = foot.querySelector('.tap'); if (tap) tap.focus({ preventScroll: true });
+    }
+  }
+});
+app.addEventListener('change', e => {
+  const el = e.target, c = S.cfg;
+  if (el.name === 'thm') { setMode(el.value); render(); const t = document.getElementById(el.id); if (t) t.focus({ preventScroll: true }); return; }
+  if (el.id === 'cfg-start' && el.value) c.start = el.value;
+  else if (el.id === 'cfg-mg' && el.value) c.mg = el.value;
+  else if (el.id === 'cfg-fj' && el.value) c.fj = el.value;
+  else if (el.name === 'len') c.len = +el.value;
+  else if (el.name === 'rag') c.rag = el.value;
+  else if (el.name === 'tw') c.tw = +el.value;
+  else return;
+  S.cfg = cleanCfg(c); touch('cfg');
+  const id = el.id; render();
+  const back = id && document.getElementById(id); if (back) back.focus({ preventScroll: true });
+});
+
+render();
+if (!(window.claude && window.claude.use)) addEventListener('load', cloud, { once: true }); else cloud();
+/* the open day follows the clock, every quarter of an hour and whenever the page comes back to the front: when Maghrib or Fajr has passed, that half's section shows again */
+function tick() {
+  if (!sheet.hidden || document.hidden || route().v !== 'today' || /^#day-/.test(location.hash)) return;
+  const y = app.scrollTop, turned = SEL.half !== nowDay().night;
+  if (turned) SEL.n = null;
+  render(); app.scrollTop = turned ? 0 : y;
+}
+setInterval(tick, 15 * 60000);
+document.addEventListener('visibilitychange', tick);
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* the browser decides */ }
+</script>
+</body>
+</html>

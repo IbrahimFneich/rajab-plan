@@ -1,0 +1,4 @@
+.DS_Store
+__pycache__/
+# a global ignore may hide docs/, but GitHub Pages serves the app from it
+!docs/
