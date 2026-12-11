@@ -54,7 +54,8 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{position:relative;margin:0;background:var(--milk);color:var(--ink);font:400 15px/1.6 var(--ui);display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html{overflow:hidden}
+body{position:relative;margin:0;background:var(--milk);color:var(--ink);font:400 15px/1.6 var(--ui);display:flex;flex-direction:column;overflow:hidden;overflow:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 h1,h2,h3,p,ul{margin:0;padding:0}
 ul{list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
@@ -192,8 +193,8 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .set p{font-size:12.5px;color:var(--ink2);line-height:1.7;margin-top:2px}
 .set input[type=date],.set input[type=time]{margin-top:8px;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;max-width:100%}
 .seg{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px}
-.seg label{display:inline-flex;align-items:center;min-height:42px;font-size:14px;color:var(--ink2);border-bottom:2px solid transparent;cursor:pointer}
-.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{position:relative;display:inline-flex;align-items:center;min-height:42px;font-size:14px;color:var(--ink2);border-bottom:2px solid transparent;cursor:pointer}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 .seg input:checked+span{color:var(--ink);font-weight:600}
 .seg label:has(input:checked){border-bottom-color:var(--honey)}
 .seg label:has(input:focus-visible){outline:2px solid var(--honey);outline-offset:2px}
@@ -333,7 +334,7 @@ claude-share{display:block;margin-top:12px}
 .q-rp b{font:700 22px var(--display)}
 @media (prefers-reduced-motion:reduce){.pop .mc,.dot.pop{animation:none}.meter .bar i{transition:none}.tap:active{transform:none}}
 </style>
-<script>try{var m=localStorage.getItem('rajab1448-theme');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+<script>var m='';try{m=localStorage.getItem('rajab1448-theme')}catch(e){}if(m!=='auto')document.documentElement.setAttribute('data-mode',m==='dark'?'dark':'light')</script>
 </head>
 <body>
 <main id="app" tabindex="-1"></main>
@@ -366,8 +367,9 @@ claude-share{display:block;margin-top:12px}
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app'), sheet = $('#sheet'), foot = $('#sh-f'), tabs = $('.tabs');
 /* the version shown in settings, and what changed in each one, newest first: written for the people who use the page. The web app's build refuses an update whose number or note is missing. */
-const VER='1.0.4';
+const VER='1.0.5';
 const NOTES=[
+['1.0.5','11 كانون الأول 2026',['المظهر الفاتح صار هو الأصل، و«تلقائي» و«داكن» ما زالا في «المزيد».','إصلاح: الشريط السفلي كان يرتفع إلى وسط الشاشة عند اختيار المظهر في «المزيد».']],
 ['1.0.4','11 كانون الأول 2026',['على الهواتف الضيقة: سطر «يا مَن أرجوه لكلّ خير» وسطر الإصدار يظهران كاملين بلا اقتطاع.']],
 ['1.0.3','11 كانون الأول 2026',['نص السور والآيات يظهر الآن بخط المصحف: كلام متصل داخل إطار، ورقم كل آية داخل علامة نهايتها.','كل سورة وكل ذكر في بطاقات الصلوات يحمل عدده دائماً، و«×1» لما يُقرأ مرة واحدة.','سطر «يا مَن أرجوه لكلّ خير» أعلى صفحة اليوم صار أوضح: بطاقة بإطار وعدّاد ظاهر.','جديد: رقم الإصدار في «المزيد»، والضغط عليه يعرض ما تغيّر في كل إصدار.']],
 ['1.0.2','10 كانون الأول 2026',['ليلة أول رجب صار لها أقسامها: الرغائب، أول رجب، صلاة الليلة، كل ليلة.','زيارة الإمام الحسين (ع) تُفتح بنصها الكامل عن مفاتيح الجنان، في أول رجب وفي نصفه.','تنبيه تحت دعاء الركعتين اليومي يذكر لفظه في المفاتيح والإقبال والبحار.']],
@@ -407,10 +409,10 @@ let canStore = true;
 const root = document.documentElement, THEME = KEY + '-theme';
 let mode = root.getAttribute('data-mode') || '';
 const dark = () => mode ? mode === 'dark' : root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-function setMode(m) {   // '' follows the system; kept on this device only
+function setMode(m) {   // '' follows the system (stored as 'auto'); with nothing stored the page is light. Kept on this device only
   mode = m;
   if (m) root.setAttribute('data-mode', m); else root.removeAttribute('data-mode');
-  try { if (m) localStorage.setItem(THEME, m); else localStorage.removeItem(THEME); } catch (e) { /* stays for this visit */ }
+  try { localStorage.setItem(THEME, m || 'auto'); } catch (e) { /* stays for this visit */ }
 }
 try {
   const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -962,7 +964,7 @@ function viewAbout() {
       '<div class="set"><b>هدف «قل هو الله أحد» في الشهر</b>' + seg('tw', [[100, '100'], [1000, '1000'], [10000, '10,000']]) + '</div>' +
       '<div class="set"><label for="cfg-mg">وقت المغرب التقريبي</label><p>عنده تبدأ ليلة اليوم الهجري التالي، فتتقدّم أعمال هذه الليلة إلى أعلى صفحة اليوم.</p><input type="time" id="cfg-mg" value="' + esc(c.mg) + '"></div>' +
       '<div class="set"><label for="cfg-fj">وقت الفجر التقريبي</label><p>عنده تنتهي الليلة، فتنتقل الصفحة إلى اليوم التالي.</p><input type="time" id="cfg-fj" value="' + esc(c.fj) + '"></div>') +
-    sec('المظهر', '', '<div class="set"><b>فاتح أو داكن</b><p>«تلقائي» يتبع إعداد جهازك. الاختيار يُحفظ على هذا الجهاز.</p>' + seg('thm', [['', 'تلقائي'], ['light', 'فاتح'], ['dark', 'داكن']], mode) + '</div>') +
+    sec('المظهر', '', '<div class="set"><b>فاتح أو داكن</b><p>الأصل هو الفاتح، و«تلقائي» يتبع إعداد جهازك. الاختيار يُحفظ على هذا الجهاز.</p>' + seg('thm', [['light', 'فاتح'], ['dark', 'داكن'], ['', 'تلقائي']], mode) + '</div>') +
     sec('الحفظ', '', '<p class="prose"><span class="sync">' + esc(syncLabel()) + '</span>. ' + (acct ? 'العلامات تُحفظ في حسابك على Claude، خاصة بك وحدك، وتظهر على كل جهاز تفتح منه الصفحة. إن تعذّر الاتصال بقيت على هذا الجهاز إلى أن يعود.</p><claude-share></claude-share>'
         : 'العلامات تُحفظ في هذا المتصفح على هذا الجهاز وحده، ولا تنتقل إلى جهاز آخر. مسح بيانات المتصفح يمسحها.</p>') +
       '<div class="set"><b>تصفير العلامات</b><p>يمسح كل العلامات والعدّادات في جميع الأيام' + (acct ? '، هنا وفي حسابك' : ' على هذا الجهاز') + '. إعدادات الشهر تبقى كما هي. لا يمكن التراجع عنه.</p>' +
