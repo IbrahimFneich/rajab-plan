@@ -25,7 +25,7 @@ marja' for rulings.
 
 - **Quran text:** Uthmani script from the [Tanzil Project](https://tanzil.net) (Creative Commons Attribution 3.0),
   copied by script and unchanged.
-- **Fonts:** Amiri, Aref Ruqaa and Readex Pro, under the SIL Open Font License 1.1. Their licence texts are in
+- **Fonts:** Amiri, Amiri Quran (for the Quran verses), Aref Ruqaa and Readex Pro, under the SIL Open Font License 1.1. Their licence texts are in
   `fonts/`.
 
 ## Build
@@ -39,3 +39,6 @@ python3 get_fonts.py    # only when the page starts using another font or weight
 
 `build.py` reads the page file (`SRC_PAGE` names it), swaps the web fonts for the copies in `fonts/`, adds the
 icon, the manifest and the service worker, and refuses to build if the page would load anything from another site.
+
+Every update has a version, `1.0.N`, and a release note; the app shows both under المزيد. The page holds them
+(`VER` and `NOTES`), and `build.py` refuses an update whose number or note is missing.

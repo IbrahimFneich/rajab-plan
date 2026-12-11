@@ -22,6 +22,7 @@
   --display:'Aref Ruqaa','Amiri','Geeza Pro',serif;
   --ui:'Readex Pro','Geeza Pro','Segoe UI',Tahoma,sans-serif;
   --naskh:'Amiri','Geeza Pro','Traditional Arabic',serif;
+  --quran:'Amiri Quran','Amiri','Geeza Pro','Traditional Arabic',serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -129,9 +130,10 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .day{min-height:100%}
 .pin{position:sticky;top:0;z-index:2;background:var(--milk);border-bottom:1px solid var(--line)}
 .pin-in{max-width:560px;margin:0 auto;padding:4px 16px 0}
-.mini{display:flex;align-items:center;gap:6px;width:100%;min-height:40px;font-size:12.5px;color:var(--ink2)}
+.mini{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;margin:4px 0 7px;padding:0 6px 0 12px;border:1.5px solid var(--honey);border-radius:12px;background:var(--paper);font-size:14px;font-weight:500;color:var(--ink)}
 .mini>span:first-of-type{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini b{font-weight:500;font-variant-numeric:tabular-nums}
+.mini b{font-weight:600;font-size:12.5px;font-variant-numeric:tabular-nums;direction:ltr;padding:2px 9px;border-radius:99px;background:var(--honey2)}
+.mini>svg{color:var(--honey)}
 .mini svg,.dot svg,.sects svg{flex:none;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .five{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
 .five:last-child{margin-bottom:10px}
@@ -313,9 +315,15 @@ claude-share{display:block;margin-top:12px}
 .qp-h small{font-size:12px;color:var(--ink2)}
 .qp-h button{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:26px;line-height:1;color:var(--ink2);margin-inline-end:-10px}
 .qp-b{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:6px 18px 14px}
-.q-bas{font:400 21px/2.1 var(--naskh);text-align:center;color:var(--ink2)}
-.q-v{font:400 25px/2.25 var(--naskh);border-bottom:1px solid var(--line)}
-.q-vn{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:50%;border:1px solid var(--honey);font:500 11px/1 var(--ui);vertical-align:middle;direction:ltr;margin-inline:2px}
+.q-page{margin-top:10px;padding:6px 14px 10px;border:1px solid var(--honey);border-radius:10px;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--honey)}
+.q-bas{font:400 23px/2.4 var(--quran);text-align:center}
+.q-tx{font:400 24px/2.4 var(--quran);text-align:justify;text-align-last:center}
+.q-page .note{font-family:var(--ui)}
+/* the end-of-ayah mark is the face's own glyph; the number is laid over it from the same baseline (1.279em is the glyph's width), so it sits the same in every browser */
+.q-vn{white-space:nowrap;color:var(--honey)}
+.q-vn::before{content:"\06DD"}
+.q-vn b{display:inline-block;width:2.907em;margin-right:-2.907em;text-align:center;vertical-align:.19em;font:600 .44em/1 var(--ui);color:var(--ink);direction:ltr}
+.q-vn.l b{width:3.366em;margin-right:-3.366em;vertical-align:.27em;font-size:.38em}
 .q-tz{font-size:11.5px;color:var(--ink2);margin-top:10px}
 .q-tz a{color:inherit}
 .qp-f{flex:none;display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line)}
@@ -357,6 +365,12 @@ claude-share{display:block;margin-top:12px}
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app'), sheet = $('#sheet'), foot = $('#sh-f'), tabs = $('.tabs');
+/* the version shown in settings, and what changed in each one, newest first: written for the people who use the page. The web app's build refuses an update whose number or note is missing. */
+const VER='1.0.3';
+const NOTES=[
+['1.0.3','11 كانون الأول 2026',['نص السور والآيات يظهر الآن بخط المصحف: كلام متصل داخل إطار، ورقم كل آية داخل علامة نهايتها.','كل سورة وكل ذكر في بطاقات الصلوات يحمل عدده دائماً، و«×1» لما يُقرأ مرة واحدة.','سطر «يا مَن أرجوه لكلّ خير» أعلى صفحة اليوم صار أوضح: بطاقة بإطار وعدّاد ظاهر.','جديد: رقم الإصدار في «المزيد»، والضغط عليه يعرض ما تغيّر في كل إصدار.']],
+['1.0.2','10 كانون الأول 2026',['ليلة أول رجب صار لها أقسامها: الرغائب، أول رجب، صلاة الليلة، كل ليلة.','زيارة الإمام الحسين (ع) تُفتح بنصها الكامل عن مفاتيح الجنان، في أول رجب وفي نصفه.','تنبيه تحت دعاء الركعتين اليومي يذكر لفظه في المفاتيح والإقبال والبحار.']],
+['1.0.1','10 كانون الأول 2026',['أول إصدار للتطبيق: يُثبَّت على الشاشة الرئيسية ويعمل بلا إنترنت بعد أول فتح.','خطة شهر رجب يوماً بيوم: أعمال النهار ثم ليلة اليوم التالي، مع علامات وعدّادات تُحفظ على الجهاز.','بطاقات الصلوات مع «خطوة بخطوة»، والسور تُفتح كاملة عند الضغط على اسمها.','زر «تصفير كل العلامات» في «المزيد».']]];
 const T = JSON.parse($('#texts').textContent), Q = JSON.parse($('#quran').textContent), qp = $('#qp');
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -952,6 +966,7 @@ function viewAbout() {
         : 'العلامات تُحفظ في هذا المتصفح على هذا الجهاز وحده، ولا تنتقل إلى جهاز آخر. مسح بيانات المتصفح يمسحها.</p>') +
       '<div class="set"><b>تصفير العلامات</b><p>يمسح كل العلامات والعدّادات في جميع الأيام' + (acct ? '، هنا وفي حسابك' : ' على هذا الجهاز') + '. إعدادات الشهر تبقى كما هي. لا يمكن التراجع عنه.</p>' +
       '<button type="button" class="cta ghost wipe" data-act="wipe">تصفير كل العلامات</button></div>') +
+    sec('الإصدار', '', '<button type="button" class="mini" data-act="notes">' + STAR + '<span>ما الجديد في هذا الإصدار وما قبله</span><b>' + VER + '</b><span class="go" aria-hidden="true">‹</span></button>') +
     sec('المصادر', '', '<ul class="prose">' +
       '<li><b>مفاتيح الجنان</b> (الشيخ عباس القمي): ترتيب الأعمال العامة والخاصة لرجب وأرقامها.</li>' +
       '<li><b>إقبال الأعمال</b> (السيد ابن طاووس، ج 3): صلاة كل ليلة من الليالي الثلاثين، صلاة أول يوم واليوم الثالث ويوم النصف، صوم الأيام 22 و25 و26 و28 و29، ثواب الصوم بعدد الأيام، عوض الصوم، ودعاء «يا نور النور».</li>' +
@@ -962,6 +977,7 @@ function viewAbout() {
       '<li><b>زاد المعاد</b> (العلامة المجلسي، بتعريبه): وِرد الأشهر الثلاثة، و«لا إله إلا الله» ألف مرة كل ليلة، وأعمال الأيام 18 و21 و23 و24، والاحتياط بصلاة سلمان يوم 29. ونبّه فيه على أن صلوات الليالي لا سند معتبراً لها، ولم يورد صلاة الرغائب.</li>' +
       '<li><b>القرآن الكريم</b>: نص السور والآيات التي تُفتح من بطاقات الصلوات بالرسم العثماني عن <a href="https://tanzil.net">مشروع تنزيل</a>، منقولاً آلياً دون تغيير.</li>' +
       '<li>النصوص منقولة آلياً لا باليد، ومقابَلة حرفاً بحرف بنسخة ثانية: الأدعية اليومية ودعاء أم داود عن <a href="https://www.duas.org/rajab-month-dua-amaal">duas.org</a>، والأدعية الطويلة ليومَي النصف والمبعث عن طبعة المفاتيح في مكتبة مدرسة الفقاهة (lib.eshia.ir)، ونصوص الإقبال عن طبعته الحديثة مقابلةً بالقديمة. وزيارتا الإمام الحسين (ع): الأولى عن duas.org، والثانية عن طبعة «كليات مفاتيح الجنان»، وكلتاهما مقابَلة بطبعة المفاتيح العربية، والثانية ببحار الأنوار (98: 345) أيضاً.</li>' +
+      '<li>الأعداد في بطاقات الصلوات: ما سمّته الرواية من سورة أو ذكر ولم تذكر له عدداً كُتب «×1»، أي مرة واحدة.</li>' +
       '<li>هذه الصفحة للتذكير والتنظيم. المرجع في النص هو الكتاب، وفي الأحكام والنيّات (كالإتيان بالعمل رجاءً) هو مرجع تقليدك.</li></ul>') +
     '</div>';
 }
@@ -991,7 +1007,7 @@ const SR = { h: ['الحمد', 'fatiha'], t: ['قل هو الله أحد', 'ikhl
   ak: ['آية الكرسي', 'kursi'], tk: ['ألهاكم التكاثر', 'takathur'], ns: ['إذا جاء نصر الله', 'nasr'], ad: ['والعاديات', 'adiyat'], kw: ['الكوثر', 'kawthar'], dh: ['والضحى', 'duha'],
   sh: ['ألم نشرح', 'sharh'], al: ['سبّح اسم ربك الأعلى', 'ala'], ys: ['يس', 'yasin'], mk: ['تبارك المُلك', 'mulk'], am: ['آمن الرسول', 'amana'], kf: ['آخر الكهف', 'kahf'], il: ['وإلهكم إله واحد', 'ilah'],
   sv: ['سورة', ''], lm: ['سورة خفيفة من المفصَّل', ''], my: ['ما تيسّر من السور', ''] };
-/* 'h1 t3' = الحمد once and التوحيد 3 times; 't+k3' = each of the two 3 times; no number = the narration states none */
+/* 'h1 t3' = الحمد once and التوحيد 3 times; 't+k3' = each of the two 3 times; no number = the narration states none, and the card shows it as once (xN) */
 const recs = s => s.split(' ').map(tok => { const m = /^([a-z+]+?)([0-9]*)$/.exec(tok); return { k: m[1].split('+'), n: +m[2] || 0 }; });
 /* a prayer: n rak'ahs. One set = every rak'ah; several = the rak'ahs take them in turn. In o: f facts, rep a note under the cards, btw a text said between each two,
    after what follows the prayer (z a wording, zk texts of T, cut a piece of a narration, rec surahs; n times), end a closing note, rw the reward. */
@@ -1014,7 +1030,7 @@ const NP = {
   2: pr(10, 'h1 k1'), 3: pr(10, 'h1 ns5'),
   4: pr(100, [['الركعة الأولى', 'h1 f1'], ['الركعة الثانية', 'h1 n1']], { rep: 'وهكذا كل الركعات.' }),
   5: pr(6, 'h1 t25'), 6: pr(2, 'h1 ak7'),
-  7: pr(4, 'h1 t3 f+n', { rep: 'لم يُذكر في الإقبال عدد للفلق والناس، وفي الوسائل (ج 8): «بالحمد والتوحيد والمعوّذتين ثلاثاً».',
+  7: pr(4, 'h1 t3 f+n', { rep: 'لم يُذكر في الإقبال عدد للفلق والناس فكُتبا مرة، وفي الوسائل (ج 8): «بالحمد والتوحيد والمعوّذتين ثلاثاً».',
     after: [{ p: 'عند الفراغ', z: SLW, n: 10 }, { p: 'الباقيات الصالحات', cut: ['iq7', 'سبحان الله والحمد لله', '، عشر مرات'], n: 10 }] }),
   8: pr(20, 'h1 t+k+f+n3'), 9: pr(2, 'h1 tk5'), 10: pr(12, 'h1 t3', { f: ['بعد المغرب'] }), 11: pr(12, 'h1 ak12'), 12: pr(2, 'h1 am10'),
   13: pr(10, [['الركعة الأولى', 'h1 ad1'], ['الركعة الثانية', 'h1 tk1']], { rep: 'والباقي كذلك.' }),
@@ -1067,7 +1083,7 @@ PRAY.zad = PRAY.zadn = (n, it) => pr(0, '', { after: [{ rec: 'h ak k t f n', n: 
 const prayer = R => { const make = PRAY[R.it.id]; return (make && make(R.scope, R.it)) || null; };
 
 const rkWord = n => n === 2 ? 'ركعتان' : n <= 10 ? 'ركعات' : 'ركعة';
-const xN = n => n ? '<span class="p-x">×' + String(n) + '</span>' : '';
+const xN = n => '<span class="p-x">×' + String(n || 1) + '</span>';
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.8l-5.8 3.5 1.6-6.6-5.2-4.4 6.8-.5z"/></svg>';
 let QL = [], qs = null, qAt = 0;   // QL: the recitations on screen that open a text; qs: the open popup
 function suBtn(k, n, set) {
@@ -1157,11 +1173,11 @@ function saidDone() { const R = cur, g = prog(R); set(R.scope, R.it.id + 'Z' + g
 const inRakahs = () => prog(cur).K < cur.p.n;
 
 function drawQ() {
-  const e = qs.list[qs.i], q = Q[e.key], nx = qs.list[qs.i + 1], verse = v => '<p class="q-v">' + esc(v[1]) + ' <span class="q-vn">' + String(v[0]) + '</span></p>';
+  const e = qs.list[qs.i], q = Q[e.key], nx = qs.list[qs.i + 1], verse = v => '<span class="q-v">' + esc(v[1]) + '\u00a0<span class="q-vn' + (v[0] > 99 ? ' l' : '') + '"><b>' + String(v[0]) + '</b></span></span> ', run = vs => '<p class="q-tx">' + vs.map(verse).join('') + '</p>';
   $('#qp-t').textContent = q.t;
   $('#qp-s').textContent = [q.s, e.set, qs.list.length > 1 ? String(qs.i + 1) + ' من ' + String(qs.list.length) : ''].filter(Boolean).join(' · ');
   $('#qp-n').innerHTML = xN(e.n);
-  $('#qp-b').innerHTML = (q.b ? '<p class="q-bas">' + esc(q.b) + '</p>' : '') + q.v.map(verse).join('') + (q.x ? '<p class="note">' + esc(q.x.l) + '</p>' + q.x.v.map(verse).join('') : '') +
+  $('#qp-b').innerHTML = '<div class="q-page">' + (q.b ? '<p class="q-bas">' + esc(q.b) + '</p>' : '') + run(q.v) + (q.x ? '<p class="note">' + esc(q.x.l) + '</p>' + run(q.x.v) : '') + '</div>' +
     '<p class="q-tz">نص القرآن الكريم بالرسم العثماني عن <a href="https://tanzil.net" rel="noopener">مشروع تنزيل</a>.</p>';
   $('#qp-f').innerHTML = (qs.i ? '<button type="button" class="q-pv" data-act="qprev">السابق</button>' : '') +
     (e.n > 1 ? '<button type="button" class="q-rp" data-act="qrep" aria-label="عدّ مرات القراءة"><b>' + String(qs.reps) + '</b>/' + String(e.n) + '</button>' : '') +
@@ -1242,6 +1258,13 @@ function openSheet(R) {
   const first = foot.querySelector('.tap, .cta');
   if (first) first.focus({ preventScroll: true });
 }
+/* what changed in each version: this one in full, the earlier ones folded */
+function openNotes() {
+  lastK = null;
+  openSheet({ it: { id: 'ver', t: 'ما الجديد', ro: 1 }, scope: 'm' });
+  const list = n => '<ul class="prose">' + n[2].map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>', name = n => 'الإصدار ' + n[0] + ' · ' + n[1];
+  $('#sh-b').innerHTML = NOTES.map((n, i) => i ? '<details class="p-fold"><summary><span>' + name(n) + '</span></summary>' + list(n) + '</details>' : '<p class="sh-m">' + name(n) + '</p>' + list(n)).join('');
+}
 function drawFoot() {
   if (cur.p) { drawPrayer(true); return; }
   const it = cur.it, sc = cur.scope;
@@ -1273,6 +1296,7 @@ document.addEventListener('click', e => {
   if (!b || (sheet.contains(b) && settling())) return;
   const act = b.dataset.act, R = b.dataset.k != null ? REG[+b.dataset.k] : cur;
   if (act === 'close') { shut(); return; }
+  if (act === 'notes') { openNotes(); return; }
   if (act === 'rag') { S.cfg.rag = b.dataset.v; touch('cfg'); render(); return; }
   if (act === 'sect') {   // another section of the day: the pinned strip stays where it is on screen
     SEL.tab = b.dataset.v; const top = app.querySelector('.band').offsetHeight; render();

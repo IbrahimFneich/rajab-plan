@@ -6,8 +6,11 @@ worker. Everything is written to docs/, the folder GitHub Pages serves.
 
 Run it again after every change to the page:   python3 build.py
 SRC_PAGE names another page file, OUT_DIR another output folder (a test build, for example).
+
+Every update carries a version, 1.0.N, and a release note; settings show both. The page holds them (VER and NOTES),
+and this script refuses an update whose number or note is missing.
 """
-import glob, hashlib, json, os, re, shutil
+import glob, hashlib, json, os, re, shutil, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.environ.get('SRC_PAGE') or os.path.expanduser('~/.claude/scratch/rajab-plan/index.html')
@@ -46,6 +49,17 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 </body>"""
 assert page.count('</body>') == 1, 'expected one </body> in the page'
 page = page.replace('</body>', TAIL)
+
+# The version and its release note. N is the number of commits on origin/main when the update is built: the first
+# commit was 1.0.0 and every update lands as one commit. A rebuild that changes nothing keeps the number it has.
+ver = re.findall(r"const VER='(\d+\.\d+\.\d+)';", page)
+assert len(ver) == 1, 'the page needs exactly one const VER line'
+noted = re.search(r"const NOTES=\[\n\['(\d+\.\d+\.\d+)'", page)
+assert noted and noted.group(1) == ver[0], 'write the release note for %s at the top of NOTES in the page (it starts with %s)' % (ver[0], noted.group(1) if noted else 'nothing')
+git = lambda *a: subprocess.run(['git', '-C', HERE] + list(a), capture_output=True).stdout.decode('utf-8', 'replace')
+count = git('rev-list', '--count', 'origin/main').strip()
+if count and page != git('show', 'origin/main:docs/index.html'):
+    assert ver[0] == '1.0.' + count, 'this build changes the app: set VER to 1.0.%s in the page and write its note (the page says %s)' % (count, ver[0])
 
 os.makedirs(os.path.join(OUT, 'fonts'), exist_ok=True)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
@@ -90,4 +104,4 @@ self.addEventListener('fetch', e => {
 });
 """ % (version, json.dumps(files))
 open(os.path.join(OUT, 'sw.js'), 'w', encoding='utf-8').write(SW)
-print('built', os.path.relpath(OUT, HERE), '| cache', version, '| page', len(page.encode('utf-8')), 'bytes |', len(files), 'files kept for offline')
+print('built', os.path.relpath(OUT, HERE), '| version', ver[0], '| cache', version, '| page', len(page.encode('utf-8')), 'bytes |', len(files), 'files kept for offline')

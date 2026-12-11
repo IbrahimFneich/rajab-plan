@@ -1,6 +1,6 @@
-"""Download the page's three web fonts once, so the app serves them itself and works with no internet.
+"""Download the page's four web fonts once, so the app serves them itself and works with no internet.
 
-Only the Arabic and Latin subsets are kept. The fonts are Amiri, Aref Ruqaa and Readex Pro, all under the
+Only the Arabic and Latin subsets are kept. The fonts are Amiri, Amiri Quran (the face of the Quran verses), Aref Ruqaa and Readex Pro, all under the
 SIL Open Font License 1.1; their licence texts are saved beside them (fonts/OFL-*.txt).
 Run it again only if the page starts using another font or weight.
 """
@@ -8,11 +8,11 @@ import os, re, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'fonts')
-CSS_URL = 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Readex+Pro:wght@300;400;500;600&display=swap'
+CSS_URL = 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Readex+Pro:wght@300;400;500;600&display=swap'
 # a browser's name, so the answer lists woff2 files split by script
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 KEEP = ('arabic', 'latin')
-LICENCES = {'Amiri': 'amiri', 'ArefRuqaa': 'arefruqaa', 'ReadexPro': 'readexpro'}
+LICENCES = {'Amiri': 'amiri', 'AmiriQuran': 'amiriquran', 'ArefRuqaa': 'arefruqaa', 'ReadexPro': 'readexpro'}
 
 
 def get(url):
