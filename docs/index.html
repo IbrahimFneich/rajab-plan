@@ -142,9 +142,19 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:c
 .mini>span:first-of-type{flex:1;min-width:0;line-height:1.45;padding:6px 0}
 .mini b{font-weight:600;font-size:12.5px;font-variant-numeric:tabular-nums;direction:ltr;padding:2px 9px;border-radius:99px;background:var(--honey2)}
 .mini>svg{color:var(--honey)}
-.mini svg,.dot svg,.sects svg{flex:none;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mini svg,.dot svg,.sects svg,.btw svg{flex:none;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .five{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
 .five:last-child{margin-bottom:10px}
+/* the flag of a prayer that falls between two of the five: --at is where the gap between them lies, as a share of the bar from its start */
+.btw{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:9px;padding:6px 12px;border-radius:12px;background:var(--honey2);font-size:13.5px;line-height:1.45;text-align:start}
+.btw::before{content:"";position:absolute;top:-7px;inset-inline-start:calc((100% + 5px) * var(--at) - 9.5px);border:7px solid transparent;border-top:0;border-bottom-color:var(--honey2)}
+.btw>span:first-of-type{flex:1;min-width:0}
+.btw b{font-weight:600}
+.btw i{font-style:normal;font-weight:600}
+.btw.done{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink2)}
+.btw.done::before{border-bottom-color:var(--line)}
+.btw+.btw{margin-top:5px}
+.btw+.btw::before{display:none}
 .dot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:12.5px}
 .dot.done{background:var(--honey);border-color:var(--honey);color:var(--on-honey)}
 .dot.pop{animation:pop .3s ease-out}
@@ -374,8 +384,9 @@ claude-share{display:block;margin-top:12px}
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app'), sheet = $('#sheet'), foot = $('#sh-f'), tabs = $('.tabs');
 /* the version shown in settings, and what changed in each one, newest first: written for the people who use the page. The web app's build refuses an update whose number or note is missing. */
-const VER='1.0.6';
+const VER='1.0.7';
 const NOTES=[
+['1.0.7','11 كانون الأول 2026',['جديد: تذكير تحت شريط الصلوات حين تكون في اليوم صلاة بين فريضتين، كأربع ركعات الجمعة بين الظهر والعصر، وصلاة الرغائب بين المغرب والعشاء.','الضغط على التذكير يفتح بطاقة الصلاة، ويتحوّل إلى علامة ✓ بعد أدائها.']],
 ['1.0.6','11 كانون الأول 2026',['جديد: حجم الخط في أعلى «المزيد»: صغير أو عادي أو كبير، ويكبّر النصوص والأزرار معاً.','الحجم «عادي» صار هو الأصل، وهو أكبر من السابق. الحجم السابق هو «صغير».']],
 ['1.0.5','11 كانون الأول 2026',['المظهر الفاتح صار هو الأصل، و«تلقائي» و«داكن» ما زالا في «المزيد».','إصلاح: الشريط السفلي كان يرتفع إلى وسط الشاشة عند اختيار المظهر في «المزيد».']],
 ['1.0.4','11 كانون الأول 2026',['على الهواتف الضيقة: سطر «يا مَن أرجوه لكلّ خير» وسطر الإصدار يظهران كاملين بلا اقتطاع.']],
@@ -886,6 +897,20 @@ function viewToday(want, hint) {
     return '<button type="button" class="dot' + (on ? ' done' : '') + '" data-act="tog" data-k="' + k + '" aria-pressed="' + on + '" aria-label="' + esc('بعد صلاة ' + AFTER[i]) + '">' + icon(i < 2 ? 'moon' : 'sun') + '<span>' + AFTER[i] + '</span></button>';
   }).join('');
 
+  /* a prayer the narration places between two of the five (or right after Maghrib) is easy to forget: it gets a flag under the bar,
+     with its tip on the gap between the two. The time is the first fact of the prayer's own card (PRAY), so nothing is restated here. */
+  const flags = [];
+  const flag = (items, sc) => items.forEach(it => {
+    const p = PRAY[it.id] && prayer({ scope: sc, it }), when = (p && p.f && p.f[0]) || '';
+    const i = marks.findIndex(mk => mk[0] === (/^بين الظهر والعصر/.test(when) ? 3 : /^(بين المغرب والعشاء|بعد المغرب)/.test(when) ? 0 : -1));
+    if (i < 0 || i > marks.length - 2) return;
+    const on = isDone(sc, it), what = it.t.replace(when, '').replace(/\s+/g, ' ').trim();
+    flags.push('<button type="button" class="btw' + (on ? ' done' : '') + '" data-act="open" data-k="' + (REG.push({ scope: sc, it }) - 1) + '" style="--at:' + String((i + 1) / marks.length) + '">' +
+      icon('salat') + '<span><b>' + esc(when) + '</b>' + (what ? ': ' + esc(what) : '') + '</span>' + (on ? '<i aria-label="تمّت">✓</i>' : '<span class="go" aria-hidden="true">‹</span>') + '</button>');
+  });
+  if (hasDay) flag(spD.day.flatMap(gr => gr.items).concat(fri ? FRIDAY : []), n);
+  if (hasNight) flag(spN.night.flatMap(gr => gr.items), m);
+
   /* the sections: [key, icon, name, done, of, what it draws]. The daytime counts its own deeds, plus one for the fast or what stands for it. */
   const TB = [];
   if (hasDay) {
@@ -915,7 +940,7 @@ function viewToday(want, hint) {
   const sel = TB.find(t => t[0] === SEL.tab);
   return h + '<div class="pin"><div class="pin-in">' +
     '<button type="button" class="mini" data-act="open" data-k="' + apk + '">' + icon('dua') + '<span>' + esc(AP.t) + '، عقب كل صلاة</span><b>' + String(apDone) + '/' + String(marks.length) + '</b></button>' +
-    '<div class="five">' + five + '</div>' +
+    '<div class="five">' + five + '</div>' + flags.join('') +
     (TB.length > 1 ? '<div class="sects" role="tablist" aria-label="أقسام اليوم">' + TB.map(t => '<button type="button" role="tab"' + (t[3] === t[4] ? ' class="full"' : '') + ' data-act="sect" data-v="' + t[0] + '" aria-selected="' + (t === sel) + '">' +
       icon(t[1]) + '<b>' + t[2] + '</b><i>' + (t[3] === t[4] ? '✓ ' : '') + String(t[3]) + '/' + String(t[4]) + '</i></button>').join('') + '</div>' : '') +
     '</div></div><div class="wrap">' + tip + sel[5]() + '</div></div>';
