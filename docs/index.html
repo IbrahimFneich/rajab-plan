@@ -55,13 +55,16 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 html{overflow:hidden}
+/* text size (settings): 's' is the size the page was drawn at; 'n', the default, and 'b' draw the whole page larger, buttons and spacing with it */
+:root[data-size="n"] body{zoom:1.12}
+:root[data-size="b"] body{zoom:1.3}
 body{position:relative;margin:0;background:var(--milk);color:var(--ink);font:400 15px/1.6 var(--ui);display:flex;flex-direction:column;overflow:hidden;overflow:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 h1,h2,h3,p,ul{margin:0;padding:0}
 ul{list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--honey);outline-offset:2px;border-radius:6px}
-main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:0}
+main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;outline:0}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px 32px}
 
 /* the night band */
@@ -72,6 +75,10 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nav[aria-disabled="true"]{opacity:.3}
 .sync{text-align:center;flex:1}
+:root[data-size="b"] .topline{flex-wrap:wrap;row-gap:0}
+:root[data-size="b"] .topline .sync{order:9;flex:1 1 100%;padding-bottom:4px}
+/* at the largest size a line of verse holds few words, and justified text would tear them apart */
+:root[data-size="b"] .q-tx{text-align:center}
 .thm{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
 .thm svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .titlebar{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
@@ -132,7 +139,7 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .pin{position:sticky;top:0;z-index:2;background:var(--milk);border-bottom:1px solid var(--line)}
 .pin-in{max-width:560px;margin:0 auto;padding:4px 16px 0}
 .mini{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;margin:4px 0 7px;padding:0 10px 0 12px;border:1.5px solid var(--honey);border-radius:12px;background:var(--paper);font-size:13.5px;font-weight:500;color:var(--ink)}
-.mini>span:first-of-type{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini>span:first-of-type{flex:1;min-width:0;line-height:1.45;padding:6px 0}
 .mini b{font-weight:600;font-size:12.5px;font-variant-numeric:tabular-nums;direction:ltr;padding:2px 9px;border-radius:99px;background:var(--honey2)}
 .mini>svg{color:var(--honey)}
 .mini svg,.dot svg,.sects svg{flex:none;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -162,11 +169,11 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .figs b{font:700 32px/1.05 var(--display);font-variant-numeric:tabular-nums}
 .figs b i{font:400 13px var(--ui);color:var(--ink2);font-style:normal}
 .figs span{font-size:12px;color:var(--ink2)}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;margin-top:18px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 0;margin-top:18px}
 .wd{font-size:11.5px;color:var(--ink2);text-align:center;padding-bottom:4px}
 .cell{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0 5px;text-decoration:none;border-radius:10px;min-width:0}
-.cell .rg{position:relative;width:40px;height:40px;display:grid;place-items:center}
-.cell .rg .mc{position:absolute;inset:0;width:40px;height:40px}
+.cell .rg{position:relative;width:min(40px,100%);aspect-ratio:1;display:grid;place-items:center}
+.cell .rg .mc{position:absolute;inset:0;width:100%;height:100%}
 .cell .rg .ev{position:relative;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cell .rg b{position:relative;font:700 18px/1 var(--display);font-variant-numeric:tabular-nums}
 .cell.full .rg b{color:var(--on-honey)}
@@ -181,11 +188,11 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12px;color:var(--ink2)}
 .key span{display:inline-flex;align-items:center;gap:5px}
 .key i{width:7px;height:7px;border-radius:50%;display:inline-block}
-.stn a{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.stn a{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .stn b{font:700 22px/1 var(--display);font-variant-numeric:tabular-nums}
 .stn b i{font:400 11px var(--ui);color:var(--ink2);font-style:normal;margin-inline-start:3px}
 .stn span{font-size:14.5px;line-height:1.5}
-.stn small{font-size:12px;color:var(--ink2);white-space:nowrap}
+.stn small{font-size:12px;line-height:1.45;color:var(--ink2);max-width:8em;text-align:end}
 
 /* more */
 .set{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -221,7 +228,7 @@ claude-share{display:block;margin-top:12px}
 .sh-head{flex:none;display:flex;align-items:center;gap:8px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
 .sh-head h3{flex:1;font:700 23px/1.35 var(--display);text-wrap:balance}
 .sh-head button{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:26px;line-height:1;color:var(--ink2);margin-inline-end:-10px}
-.sh-body{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 18px 20px}
+.sh-body{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 18px 20px}
 .sh-m{font-size:13px;color:var(--ink2);margin-bottom:8px}
 .how{font-size:14.5px;line-height:1.95}
 .note{font-size:13.5px;line-height:1.8;color:var(--ink2);margin:18px 0 4px;padding-inline-start:10px;border-inline-start:2px solid var(--honey)}
@@ -249,7 +256,7 @@ claude-share{display:block;margin-top:12px}
 .sh-body .p-h{display:flex;align-items:center;gap:6px;font:600 13px/1.5 var(--ui);color:var(--ink2);margin:18px 0 6px}
 .p-h svg,.p-fold summary svg,.p-pos svg,.p-link svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .p-sets{display:grid;gap:10px}
-.p-sets.two{grid-template-columns:1fr 1fr}
+.p-sets.two{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .p-set{border:1px solid var(--line);border-radius:14px;padding:10px 12px 6px;min-width:0}
 .p-set h5{font:700 17px/1.3 var(--display);margin-bottom:2px}
 .p-rec li{display:flex;align-items:center;gap:8px;min-height:44px;border-top:1px solid var(--line)}
@@ -315,7 +322,7 @@ claude-share{display:block;margin-top:12px}
 .qp-h h3{font:700 23px/1.3 var(--display)}
 .qp-h small{font-size:12px;color:var(--ink2)}
 .qp-h button{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:26px;line-height:1;color:var(--ink2);margin-inline-end:-10px}
-.qp-b{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:6px 18px 14px}
+.qp-b{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:6px 18px 14px}
 .q-page{margin-top:10px;padding:6px 14px 10px;border:1px solid var(--honey);border-radius:10px;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--honey)}
 .q-bas{font:400 23px/2.4 var(--quran);text-align:center}
 .q-tx{font:400 24px/2.4 var(--quran);text-align:justify;text-align-last:center}
@@ -327,14 +334,14 @@ claude-share{display:block;margin-top:12px}
 .q-vn.l b{width:3.366em;margin-right:-3.366em;vertical-align:.27em;font-size:.38em}
 .q-tz{font-size:11.5px;color:var(--ink2);margin-top:10px}
 .q-tz a{color:inherit}
-.qp-f{flex:none;display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line)}
-.qp-f .cta{flex:1;min-height:50px;font-size:15px}
+.qp-f{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line)}
+.qp-f .cta{flex:1 1 120px;min-height:50px;font-size:15px}
 .q-pv{flex:none;min-width:74px;border:1.5px solid var(--ink);border-radius:14px;font-size:14px;text-align:center}
 .q-rp{flex:none;min-width:86px;border-radius:14px;background:var(--honey2);direction:ltr;text-align:center;font-variant-numeric:tabular-nums;touch-action:manipulation}
 .q-rp b{font:700 22px var(--display)}
 @media (prefers-reduced-motion:reduce){.pop .mc,.dot.pop{animation:none}.meter .bar i{transition:none}.tap:active{transform:none}}
 </style>
-<script>var m='';try{m=localStorage.getItem('rajab1448-theme')}catch(e){}if(m!=='auto')document.documentElement.setAttribute('data-mode',m==='dark'?'dark':'light')</script>
+<script>var m='',z='';try{m=localStorage.getItem('rajab1448-theme');z=localStorage.getItem('rajab1448-size')}catch(e){}if(m!=='auto')document.documentElement.setAttribute('data-mode',m==='dark'?'dark':'light');document.documentElement.setAttribute('data-size',z==='s'||z==='b'?z:'n')</script>
 </head>
 <body>
 <main id="app" tabindex="-1"></main>
@@ -367,8 +374,9 @@ claude-share{display:block;margin-top:12px}
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app'), sheet = $('#sheet'), foot = $('#sh-f'), tabs = $('.tabs');
 /* the version shown in settings, and what changed in each one, newest first: written for the people who use the page. The web app's build refuses an update whose number or note is missing. */
-const VER='1.0.5';
+const VER='1.0.6';
 const NOTES=[
+['1.0.6','11 كانون الأول 2026',['جديد: حجم الخط في أعلى «المزيد»: صغير أو عادي أو كبير، ويكبّر النصوص والأزرار معاً.','الحجم «عادي» صار هو الأصل، وهو أكبر من السابق. الحجم السابق هو «صغير».']],
 ['1.0.5','11 كانون الأول 2026',['المظهر الفاتح صار هو الأصل، و«تلقائي» و«داكن» ما زالا في «المزيد».','إصلاح: الشريط السفلي كان يرتفع إلى وسط الشاشة عند اختيار المظهر في «المزيد».']],
 ['1.0.4','11 كانون الأول 2026',['على الهواتف الضيقة: سطر «يا مَن أرجوه لكلّ خير» وسطر الإصدار يظهران كاملين بلا اقتطاع.']],
 ['1.0.3','11 كانون الأول 2026',['نص السور والآيات يظهر الآن بخط المصحف: كلام متصل داخل إطار، ورقم كل آية داخل علامة نهايتها.','كل سورة وكل ذكر في بطاقات الصلوات يحمل عدده دائماً، و«×1» لما يُقرأ مرة واحدة.','سطر «يا مَن أرجوه لكلّ خير» أعلى صفحة اليوم صار أوضح: بطاقة بإطار وعدّاد ظاهر.','جديد: رقم الإصدار في «المزيد»، والضغط عليه يعرض ما تغيّر في كل إصدار.']],
@@ -409,6 +417,11 @@ let canStore = true;
 const root = document.documentElement, THEME = KEY + '-theme';
 let mode = root.getAttribute('data-mode') || '';
 const dark = () => mode ? mode === 'dark' : root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+let size = root.getAttribute('data-size') || 'n';
+function setSize(v) {   // 's', 'n' (the default) or 'b'; kept on this device only
+  size = v; root.setAttribute('data-size', v);
+  try { localStorage.setItem(KEY + '-size', v); } catch (e) { /* stays for this visit */ }
+}
 function setMode(m) {   // '' follows the system (stored as 'auto'); with nothing stored the page is light. Kept on this device only
   mode = m;
   if (m) root.setAttribute('data-mode', m); else root.removeAttribute('data-mode');
@@ -957,6 +970,8 @@ function viewAbout() {
   const rg = raghaib(), c = S.cfg, acct = !!(window.claude && window.claude.use);   // with no account store (the page opened on its own) everything stays on the device
   const seg = (name, opts, val) => '<div class="seg">' + opts.map(o => '<label><input type="radio" name="' + name + '" id="' + name + '-' + (o[0] || 'auto') + '" value="' + o[0] + '"' + (String(val === undefined ? c[name] : val) === String(o[0]) ? ' checked' : '') + '><span>' + o[1] + '</span></label>').join('') + '</div>';
   return '<div class="wrap"><div class="titlebar"><h1 class="title">المزيد</h1>' + themeBtn() + '</div>' +
+    sec('المظهر', '', '<div class="set"><b>حجم الخط</b><p>يكبّر النصوص والأزرار معاً. الاختيار يُحفظ على هذا الجهاز.</p>' + seg('size', [['s', 'صغير'], ['n', 'عادي'], ['b', 'كبير']], size) + '</div>' +
+      '<div class="set"><b>فاتح أو داكن</b><p>الأصل هو الفاتح، و«تلقائي» يتبع إعداد جهازك. الاختيار يُحفظ على هذا الجهاز.</p>' + seg('thm', [['light', 'فاتح'], ['dark', 'داكن'], ['', 'تلقائي']], mode) + '</div>') +
     sec('ضبط الشهر', '',
       '<div class="set"><label for="cfg-start">أول أيام رجب (نهاراً)</label><p>بحسب ثبوت الهلال عند مرجعك. ليلة أول رجب هي مساء اليوم الذي قبله.</p><input type="date" id="cfg-start" value="' + esc(c.start) + '"></div>' +
       '<div class="set"><b>عدد أيام الشهر</b><p>يُعرف عند ثبوت هلال شعبان. أعمال اليوم الأخير تتبع هذا الاختيار.</p>' + seg('len', [[29, '29 يوماً'], [30, '30 يوماً']]) + '</div>' +
@@ -964,7 +979,6 @@ function viewAbout() {
       '<div class="set"><b>هدف «قل هو الله أحد» في الشهر</b>' + seg('tw', [[100, '100'], [1000, '1000'], [10000, '10,000']]) + '</div>' +
       '<div class="set"><label for="cfg-mg">وقت المغرب التقريبي</label><p>عنده تبدأ ليلة اليوم الهجري التالي، فتتقدّم أعمال هذه الليلة إلى أعلى صفحة اليوم.</p><input type="time" id="cfg-mg" value="' + esc(c.mg) + '"></div>' +
       '<div class="set"><label for="cfg-fj">وقت الفجر التقريبي</label><p>عنده تنتهي الليلة، فتنتقل الصفحة إلى اليوم التالي.</p><input type="time" id="cfg-fj" value="' + esc(c.fj) + '"></div>') +
-    sec('المظهر', '', '<div class="set"><b>فاتح أو داكن</b><p>الأصل هو الفاتح، و«تلقائي» يتبع إعداد جهازك. الاختيار يُحفظ على هذا الجهاز.</p>' + seg('thm', [['light', 'فاتح'], ['dark', 'داكن'], ['', 'تلقائي']], mode) + '</div>') +
     sec('الحفظ', '', '<p class="prose"><span class="sync">' + esc(syncLabel()) + '</span>. ' + (acct ? 'العلامات تُحفظ في حسابك على Claude، خاصة بك وحدك، وتظهر على كل جهاز تفتح منه الصفحة. إن تعذّر الاتصال بقيت على هذا الجهاز إلى أن يعود.</p><claude-share></claude-share>'
         : 'العلامات تُحفظ في هذا المتصفح على هذا الجهاز وحده، ولا تنتقل إلى جهاز آخر. مسح بيانات المتصفح يمسحها.</p>') +
       '<div class="set"><b>تصفير العلامات</b><p>يمسح كل العلامات والعدّادات في جميع الأيام' + (acct ? '، هنا وفي حسابك' : ' على هذا الجهاز') + '. إعدادات الشهر تبقى كما هي. لا يمكن التراجع عنه.</p>' +
@@ -1346,6 +1360,7 @@ document.addEventListener('click', e => {
 });
 app.addEventListener('change', e => {
   const el = e.target, c = S.cfg;
+  if (el.name === 'size') { setSize(el.value); render(); const t = document.getElementById(el.id); if (t) t.focus({ preventScroll: true }); return; }
   if (el.name === 'thm') { setMode(el.value); render(); const t = document.getElementById(el.id); if (t) t.focus({ preventScroll: true }); return; }
   if (el.id === 'cfg-start' && el.value) c.start = el.value;
   else if (el.id === 'cfg-mg' && el.value) c.mg = el.value;
