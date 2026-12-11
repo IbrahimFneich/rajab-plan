@@ -130,7 +130,7 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .day{min-height:100%}
 .pin{position:sticky;top:0;z-index:2;background:var(--milk);border-bottom:1px solid var(--line)}
 .pin-in{max-width:560px;margin:0 auto;padding:4px 16px 0}
-.mini{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;margin:4px 0 7px;padding:0 6px 0 12px;border:1.5px solid var(--honey);border-radius:12px;background:var(--paper);font-size:14px;font-weight:500;color:var(--ink)}
+.mini{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;margin:4px 0 7px;padding:0 10px 0 12px;border:1.5px solid var(--honey);border-radius:12px;background:var(--paper);font-size:13.5px;font-weight:500;color:var(--ink)}
 .mini>span:first-of-type{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini b{font-weight:600;font-size:12.5px;font-variant-numeric:tabular-nums;direction:ltr;padding:2px 9px;border-radius:99px;background:var(--honey2)}
 .mini>svg{color:var(--honey)}
@@ -366,8 +366,9 @@ claude-share{display:block;margin-top:12px}
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app'), sheet = $('#sheet'), foot = $('#sh-f'), tabs = $('.tabs');
 /* the version shown in settings, and what changed in each one, newest first: written for the people who use the page. The web app's build refuses an update whose number or note is missing. */
-const VER='1.0.3';
+const VER='1.0.4';
 const NOTES=[
+['1.0.4','11 كانون الأول 2026',['على الهواتف الضيقة: سطر «يا مَن أرجوه لكلّ خير» وسطر الإصدار يظهران كاملين بلا اقتطاع.']],
 ['1.0.3','11 كانون الأول 2026',['نص السور والآيات يظهر الآن بخط المصحف: كلام متصل داخل إطار، ورقم كل آية داخل علامة نهايتها.','كل سورة وكل ذكر في بطاقات الصلوات يحمل عدده دائماً، و«×1» لما يُقرأ مرة واحدة.','سطر «يا مَن أرجوه لكلّ خير» أعلى صفحة اليوم صار أوضح: بطاقة بإطار وعدّاد ظاهر.','جديد: رقم الإصدار في «المزيد»، والضغط عليه يعرض ما تغيّر في كل إصدار.']],
 ['1.0.2','10 كانون الأول 2026',['ليلة أول رجب صار لها أقسامها: الرغائب، أول رجب، صلاة الليلة، كل ليلة.','زيارة الإمام الحسين (ع) تُفتح بنصها الكامل عن مفاتيح الجنان، في أول رجب وفي نصفه.','تنبيه تحت دعاء الركعتين اليومي يذكر لفظه في المفاتيح والإقبال والبحار.']],
 ['1.0.1','10 كانون الأول 2026',['أول إصدار للتطبيق: يُثبَّت على الشاشة الرئيسية ويعمل بلا إنترنت بعد أول فتح.','خطة شهر رجب يوماً بيوم: أعمال النهار ثم ليلة اليوم التالي، مع علامات وعدّادات تُحفظ على الجهاز.','بطاقات الصلوات مع «خطوة بخطوة»، والسور تُفتح كاملة عند الضغط على اسمها.','زر «تصفير كل العلامات» في «المزيد».']]];
@@ -898,7 +899,7 @@ function viewToday(want, hint) {
   if (SEL.n !== n || !TB.some(t => t[0] === SEL.tab)) { SEL.n = n; SEL.half = now.night; SEL.tab = hasDay && hasNight && (hint || (live && inRajab && now.night)) ? 'night' : TB[0][0]; }
   const sel = TB.find(t => t[0] === SEL.tab);
   return h + '<div class="pin"><div class="pin-in">' +
-    '<button type="button" class="mini" data-act="open" data-k="' + apk + '">' + icon('dua') + '<span>' + esc(AP.t) + '، عقب كل صلاة</span><b>' + String(apDone) + '/' + String(marks.length) + '</b><span class="go" aria-hidden="true">‹</span></button>' +
+    '<button type="button" class="mini" data-act="open" data-k="' + apk + '">' + icon('dua') + '<span>' + esc(AP.t) + '، عقب كل صلاة</span><b>' + String(apDone) + '/' + String(marks.length) + '</b></button>' +
     '<div class="five">' + five + '</div>' +
     (TB.length > 1 ? '<div class="sects" role="tablist" aria-label="أقسام اليوم">' + TB.map(t => '<button type="button" role="tab"' + (t[3] === t[4] ? ' class="full"' : '') + ' data-act="sect" data-v="' + t[0] + '" aria-selected="' + (t === sel) + '">' +
       icon(t[1]) + '<b>' + t[2] + '</b><i>' + (t[3] === t[4] ? '✓ ' : '') + String(t[3]) + '/' + String(t[4]) + '</i></button>').join('') + '</div>' : '') +
@@ -966,7 +967,7 @@ function viewAbout() {
         : 'العلامات تُحفظ في هذا المتصفح على هذا الجهاز وحده، ولا تنتقل إلى جهاز آخر. مسح بيانات المتصفح يمسحها.</p>') +
       '<div class="set"><b>تصفير العلامات</b><p>يمسح كل العلامات والعدّادات في جميع الأيام' + (acct ? '، هنا وفي حسابك' : ' على هذا الجهاز') + '. إعدادات الشهر تبقى كما هي. لا يمكن التراجع عنه.</p>' +
       '<button type="button" class="cta ghost wipe" data-act="wipe">تصفير كل العلامات</button></div>') +
-    sec('الإصدار', '', '<button type="button" class="mini" data-act="notes">' + STAR + '<span>ما الجديد في هذا الإصدار وما قبله</span><b>' + VER + '</b><span class="go" aria-hidden="true">‹</span></button>') +
+    sec('الإصدار', '', '<button type="button" class="mini" data-act="notes">' + STAR + '<span>ما الجديد في كل إصدار</span><b>' + VER + '</b><span class="go" aria-hidden="true">‹</span></button>') +
     sec('المصادر', '', '<ul class="prose">' +
       '<li><b>مفاتيح الجنان</b> (الشيخ عباس القمي): ترتيب الأعمال العامة والخاصة لرجب وأرقامها.</li>' +
       '<li><b>إقبال الأعمال</b> (السيد ابن طاووس، ج 3): صلاة كل ليلة من الليالي الثلاثين، صلاة أول يوم واليوم الثالث ويوم النصف، صوم الأيام 22 و25 و26 و28 و29، ثواب الصوم بعدد الأيام، عوض الصوم، ودعاء «يا نور النور».</li>' +
