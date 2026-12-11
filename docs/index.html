@@ -146,13 +146,16 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:c
 .five{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
 .five:last-child{margin-bottom:10px}
 /* the flag of a prayer that falls between two of the five: --at is where the gap between them lies, as a share of the bar from its start */
-.btw{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:9px;padding:6px 12px;border-radius:12px;background:var(--honey2);font-size:13.5px;line-height:1.45;text-align:start}
-.btw::before{content:"";position:absolute;top:-7px;inset-inline-start:calc((100% + 5px) * var(--at) - 9.5px);border:7px solid transparent;border-top:0;border-bottom-color:var(--honey2)}
+.btw{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:9px;padding:6px 12px;border-radius:12px;background:var(--honey2);font-size:13.5px;line-height:1.45;text-align:start;animation:flag 1.8s ease-in-out infinite}
+.btw::before{content:"";position:absolute;top:-5px;inset-inline-start:calc((100% + 5px) * var(--at) - 7.5px);width:10px;height:10px;border-start-start-radius:2px;transform:rotate(45deg);background:inherit}
+/* it blinks softly until the prayer is ticked: the colour deepens and eases back, the tip with it since it takes the flag's own background */
+@keyframes flag{50%{background-color:var(--honey)}}
+@supports (color:color-mix(in srgb,red,blue)){@keyframes flag{50%{background-color:color-mix(in srgb,var(--honey) 50%,var(--honey2))}}}
 .btw>span:first-of-type{flex:1;min-width:0}
 .btw b{font-weight:600}
 .btw i{font-style:normal;font-weight:600}
-.btw.done{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink2)}
-.btw.done::before{border-bottom-color:var(--line)}
+.btw.done{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink2);animation:none}
+.btw.done::before{background:var(--milk);box-shadow:inset 1.5px 1.5px 0 var(--line)}
 .btw+.btw{margin-top:5px}
 .btw+.btw::before{display:none}
 .dot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:12.5px}
@@ -349,7 +352,7 @@ claude-share{display:block;margin-top:12px}
 .q-pv{flex:none;min-width:74px;border:1.5px solid var(--ink);border-radius:14px;font-size:14px;text-align:center}
 .q-rp{flex:none;min-width:86px;border-radius:14px;background:var(--honey2);direction:ltr;text-align:center;font-variant-numeric:tabular-nums;touch-action:manipulation}
 .q-rp b{font:700 22px var(--display)}
-@media (prefers-reduced-motion:reduce){.pop .mc,.dot.pop{animation:none}.meter .bar i{transition:none}.tap:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.pop .mc,.dot.pop,.btw{animation:none}.meter .bar i{transition:none}.tap:active{transform:none}}
 </style>
 <script>var m='',z='';try{m=localStorage.getItem('rajab1448-theme');z=localStorage.getItem('rajab1448-size')}catch(e){}if(m!=='auto')document.documentElement.setAttribute('data-mode',m==='dark'?'dark':'light');document.documentElement.setAttribute('data-size',z==='s'||z==='b'?z:'n')</script>
 </head>
@@ -384,8 +387,9 @@ claude-share{display:block;margin-top:12px}
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app'), sheet = $('#sheet'), foot = $('#sh-f'), tabs = $('.tabs');
 /* the version shown in settings, and what changed in each one, newest first: written for the people who use the page. The web app's build refuses an update whose number or note is missing. */
-const VER='1.0.7';
+const VER='1.0.8';
 const NOTES=[
+['1.0.8','11 كانون الأول 2026',['تذكير الصلاة بين الفريضتين صار يومض وميضاً خفيفاً ليلفت النظر، ويتوقف بعد أدائها.']],
 ['1.0.7','11 كانون الأول 2026',['جديد: تذكير تحت شريط الصلوات حين تكون في اليوم صلاة بين فريضتين، كأربع ركعات الجمعة بين الظهر والعصر، وصلاة الرغائب بين المغرب والعشاء.','الضغط على التذكير يفتح بطاقة الصلاة، ويتحوّل إلى علامة ✓ بعد أدائها.']],
 ['1.0.6','11 كانون الأول 2026',['جديد: حجم الخط في أعلى «المزيد»: صغير أو عادي أو كبير، ويكبّر النصوص والأزرار معاً.','الحجم «عادي» صار هو الأصل، وهو أكبر من السابق. الحجم السابق هو «صغير».']],
 ['1.0.5','11 كانون الأول 2026',['المظهر الفاتح صار هو الأصل، و«تلقائي» و«داكن» ما زالا في «المزيد».','إصلاح: الشريط السفلي كان يرتفع إلى وسط الشاشة عند اختيار المظهر في «المزيد».']],
