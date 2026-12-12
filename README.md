@@ -42,5 +42,8 @@ reminder and an organiser: the book is the reference for a text, and one's own m
 `docs/` is generated; do not edit it by hand. It is written by the app's own builder (`tool/site.py` in the app's
 repository), which builds the browser version and fills this folder.
 
+Every update has a version, `1.0.N`, and a release note; the app shows both under المزيد, in «ما الجديد». The builder
+refuses to fill `docs/` with a changed site whose version has not moved.
+
 `build.py` and `get_fonts.py` built the first page and are kept for its history. Running `build.py` would put the
 first page back in `docs/`.
