@@ -55,13 +55,14 @@
     if ('serviceWorker' in navigator) addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
     // The files this opening has loaded are named to the worker in charge, which keeps them (see sw.js). Said again
     // when a new worker takes charge: on a first visit, and when this app replaces an older page at the same address.
-    const hand = () => { const w = navigator.serviceWorker && navigator.serviceWorker.controller; if (w) w.postMessage(performance.getEntriesByType('resource').map(x => x.name)); };
+    let shown = false;
+    const hand = () => { const w = shown && navigator.serviceWorker && navigator.serviceWorker.controller; if (w) w.postMessage(performance.getEntriesByType('resource').map(x => x.name)); };
     if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', hand);
     addEventListener('flutter-first-frame', () => {
       const wait = document.getElementById('wait');
       if (wait) wait.remove();
-      hand();
-      setTimeout(hand, 6000); // and what arrived after the first picture
+      shown = true;
+      setTimeout(hand, 4000); // a little after the first picture, so that keeping the files does not slow the app's first seconds
     });
   </script>
   <!--
@@ -72,6 +73,24 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script>
+    // The app comes in two builds. A browser that can run WebAssembly gets the lighter one. If that one fails to
+    // start, this phone is marked and the page opens again with the JavaScript build, which every browser runs.
+    // (flutter_bootstrap.js reads the mark.)
+    (function () {
+      try { if (localStorage.getItem('rajab-engine') === 'js') return; } catch (e) { /* storage closed: the lighter build is tried each time */ }
+      var settled = false;
+      function fall() {
+        if (settled) return;
+        settled = true;
+        try { localStorage.setItem('rajab-engine', 'js'); } catch (e) { return; }
+        location.reload();
+      }
+      addEventListener('flutter-first-frame', function () { settled = true; });
+      addEventListener('error', fall);
+      addEventListener('unhandledrejection', fall);
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
