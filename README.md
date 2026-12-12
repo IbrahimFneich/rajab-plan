@@ -1,9 +1,10 @@
-# خطة شهر رجب
+# خطة رجب وشعبان وشهر رمضان
 
-A phone-first planner and checklist, in Arabic, for the deeds of the month of Rajab: each day with the night
-that follows it, the daily supplications and adhkar, a prayer card for every night, counters, and the full texts.
+A phone-first planner and checklist, in Arabic, for the deeds of three months: Rajab, Sha'ban and Ramadan. Each day
+comes with the night that follows it: the daily supplications and adhkar, a prayer card for every night, counters, and
+the full texts. The month is chosen under "المزيد", and each month keeps its own ticks.
 
-It is one web page that installs like an app and works with no internet after the first visit.
+It installs like an app and works with no internet after the first visit.
 
 ## Use it
 
@@ -13,32 +14,33 @@ Open the site that this repository's GitHub Pages serves, then:
 - **iPhone (Safari):** Share, then "Add to Home Screen".
 
 Ticks and counts are kept in the browser on that phone only. Nothing is sent anywhere, and there is no account.
-"المزيد" holds the settings: the first day of the month, its length, the Maghrib and Fajr times, the look, and a
-reset for all ticks.
+"المزيد" holds the settings: the month, its first day and its length, the Maghrib and Fajr times, the look, and a
+reset for the ticks of the month on screen.
+
+The first opening downloads the app once (about 12 MB), so it takes longer than later ones.
+
+## From the first page to the app
+
+This address first served one small web page that knew only Rajab. It now serves the browser version of the app that
+holds the three months. Ticks made in the first page are taken over once, as the app's Rajab, the first time the app is
+opened on the same phone and browser.
 
 ## Sources
 
-The deeds and texts follow Mafatih al-Jinan, Iqbal al-A'mal, Fada'il al-Ashhur al-Thalatha, Misbah al-Mutahajjid,
-Wasa'il al-Shi'a, Bihar al-Anwar and Zad al-Ma'ad. The page lists them with what it took from each under
-"المزيد" then "المصادر". It is a reminder and an organiser: the book is the reference for a text, and one's own
-marja' for rulings.
+The deeds and texts follow Mafatih al-Jinan, Iqbal al-A'mal, Misbah al-Mutahajjid, al-Kafi, al-Balad al-Amin,
+al-Sahifa al-Sajjadiyya, Fada'il al-Ashhur al-Thalatha, Wasa'il al-Shi'a, Bihar al-Anwar, Zad al-Ma'ad and Masar
+al-Shi'a. The app lists them with what it took from each, month by month, under "المزيد" then "المصادر". It is a
+reminder and an organiser: the book is the reference for a text, and one's own marja' for rulings.
 
 - **Quran text:** Uthmani script from the [Tanzil Project](https://tanzil.net) (Creative Commons Attribution 3.0),
   copied by script and unchanged.
-- **Fonts:** Amiri, Amiri Quran (for the Quran verses), Aref Ruqaa and Readex Pro, under the SIL Open Font License 1.1. Their licence texts are in
-  `fonts/`.
+- **Fonts:** Amiri, Amiri Quran (for the Quran verses), Aref Ruqaa and Readex Pro, under the SIL Open Font License 1.1.
+  Their licence texts are in `fonts/`.
 
 ## Build
 
-`docs/` is generated; do not edit it by hand.
+`docs/` is generated; do not edit it by hand. It is written by the app's own builder (`tool/site.py` in the app's
+repository), which builds the browser version and fills this folder.
 
-```
-python3 build.py        # page -> docs/
-python3 get_fonts.py    # only when the page starts using another font or weight
-```
-
-`build.py` reads the page file (`SRC_PAGE` names it), swaps the web fonts for the copies in `fonts/`, adds the
-icon, the manifest and the service worker, and refuses to build if the page would load anything from another site.
-
-Every update has a version, `1.0.N`, and a release note; the app shows both under المزيد. The page holds them
-(`VER` and `NOTES`), and `build.py` refuses an update whose number or note is missing.
+`build.py` and `get_fonts.py` built the first page and are kept for its history. Running `build.py` would put the
+first page back in `docs/`.
