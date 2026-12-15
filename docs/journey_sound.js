@@ -15,7 +15,9 @@ window.JourneySound = (function () {
   var CHORD = [[1, 3, 5, 6, 9], [0, 2, 3, 6, 7], [3, 5, 6, 7, 8]];   // D add9, G add9 over D, D6
   var BEAT = [0, 1, 0, 2, 0, 1, 2, 1, 0];   // the chord of each beat, home at the end
   var BELL = [4, 9 / 2, 5, 6, 20 / 3, 8];   // D5 E5 F#5 A5 B5 D6: the major pentatonic
-  var ac = null, M = null, on = false, nap = 0, at = 0, tap = null, tick = 0;
+  var ac = null, M = null, on = false, nap = 0, at = 0, tap = null, tick = 0, hush = null;
+  // a fiftieth of a second of silence, for loud() below
+  var SILENT = 'data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YaAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
 
   function hall(c, s) {   // a room's echo: soft (low-passed) noise that dies away over s seconds, the same every time
     var n = c.sampleRate * s | 0, b = c.createBuffer(2, n, c.sampleRate), x = 11;
@@ -85,18 +87,29 @@ window.JourneySound = (function () {
   }
   function rise(m, t) { [4, 5, 6, 8].forEach(function (r, k) { pluck(m, t + 0.25 * k, r, 0.06); }); }
 
+  // The music plays even when an iPhone is on silent, as music does. iPhones since iOS 17 are told so directly; an
+  // older one changes its mind for a page that plays an <audio> in the same tap, so it gets a silent one, looping.
+  // Other phones and computers have no such switch and are left alone.
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function loud() {
+    try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; return; } } catch (e) { /* older browsers */ }
+    if (!IOS) return;
+    if (!hush) { hush = new Audio(SILENT); hush.loop = true; hush.setAttribute('playsinline', ''); }
+    var r = hush.play(); if (r && r.catch) r.catch(function () {});
+  }
+
   function apply() {   // fade to where the switch says: in over 3.5 s, out over 1 s and then rest
     if (!ac) return;
     var g = M.master.gain, now = ac.currentTime;
     clearTimeout(nap);
     g.cancelScheduledValues(now); g.setValueAtTime(g.value, now);
     if (on) { var r = ac.resume(); if (r && r.catch) r.catch(function () {}); g.linearRampToValueAtTime(LEVEL, now + 3.5); }
-    else { g.linearRampToValueAtTime(0, now + 1); nap = setTimeout(function () { if (!on) ac.suspend(); }, 1200); }
+    else { g.linearRampToValueAtTime(0, now + 1); nap = setTimeout(function () { if (!on) { ac.suspend(); if (hush) hush.pause(); } }, 1200); }
   }
   function wake() {   // call it inside a tap: browsers let sound start only there
+    loud();
     if (!ac) {
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { /* older browsers */ }
       ac = new AC(); M = mix(ac, ac.destination); beat(at);
       ahead(M, 5); tick = setInterval(function () { ahead(M, ac.currentTime + 5); }, 1000);   // a resting context's clock stands still
       var s = ac.createBufferSource(); s.buffer = ac.createBuffer(1, 1, 22050); s.connect(ac.destination); s.start(0);  // iOS opens the sound for something started in the tap
@@ -110,6 +123,7 @@ window.JourneySound = (function () {
     set: function (v) { on = !!v; apply(); },   // true while the journey is on screen, running, and its speaker is on
     swell: function (amt) { if (M && on) swellAt(M, ac.currentTime, amt); },
     get state() { return ac ? ac.state : 'none'; },
+    get hush() { return hush ? (hush.paused ? 'paused' : 'playing') : 'none'; },   // for tests: the older iPhones' silent <audio>
     level: function () {   // for tests: how loud it is now, 0 to 1
       if (!ac) return 0;
       if (!tap) { tap = ac.createAnalyser(); tap.fftSize = 2048; M.master.connect(tap); }
