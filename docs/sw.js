@@ -1,6 +1,6 @@
 // Keeps the app's files on the phone, so that it opens without internet after a first visit.
 // tool/site.py stamps __BUILD__ with the build's own mark: a new build is a new store, and the old one is dropped.
-const CACHE = 'app-3589562249';
+const CACHE = 'app-65d61438b8';
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.add('index.html')).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const keep = (req, res) => { if (res.ok && res.status === 200) { const c = res.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return res; };
