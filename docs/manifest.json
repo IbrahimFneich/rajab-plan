@@ -1,6 +1,6 @@
 {
-    "name": "خطة رجب",
-    "short_name": "خطة رجب",
+    "name": "خطة الشهر",
+    "short_name": "خطة الشهر",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#11153A",
