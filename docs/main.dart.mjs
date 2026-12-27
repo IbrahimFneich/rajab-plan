@@ -661,7 +661,7 @@ class CompiledApp {
       nC: x0 => x0.vendor,
       nD: x0 => x0.region,
       nE: x0 => x0.offsetX,
-      nF: Function.prototype.call.bind(DataView.prototype.setBigInt64),
+      nF: Function.prototype.call.bind(DataView.prototype.getBigInt64),
       nG: (x0,x1,x2) => x0.setSelectionRange(x1,x2),
       nH: (x0,x1) => x0.decode(x1),
       nI: x0 => x0.name,
@@ -671,7 +671,7 @@ class CompiledApp {
       oC: (x0,x1) => x0.createTextNode(x1),
       oD: x0 => x0.script,
       oE: (o, p, r) => o.replace(p, () => r),
-      oF: (o, start, length) => new BigInt64Array(o.buffer, o.byteOffset + start, length),
+      oF: Function.prototype.call.bind(DataView.prototype.setBigInt64),
       oG: s => {
         if (/[[\]{}()*+?.\\^$|]/.test(s)) {
             s = s.replace(/[[\]{}()*+?.\\^$|]/g, '\\$&');
@@ -686,7 +686,7 @@ class CompiledApp {
       pC: (x0,x1) => { x0.id = x1 },
       pD: x0 => x0.language,
       pE: (o, p, r) => o.replaceAll(p, () => r),
-      pF: Function.prototype.call.bind(DataView.prototype.getBigInt64),
+      pF: (o, start, length) => new BigInt64Array(o.buffer, o.byteOffset + start, length),
       pG: x0 => x0.keyCode,
       pH: x0 => x0.first(),
       pI: x0 => x0.frameCount,
