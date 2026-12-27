@@ -1,0 +1,8 @@
+City coordinates: GeoNames (https://www.geonames.org/)
+
+The latitude and longitude of the cities offered for prayer times were taken from the GeoNames geographical
+database ("cities500" table), which is licensed under the Creative Commons Attribution 4.0 International
+License: https://creativecommons.org/licenses/by/4.0/
+
+Changes made: 187 cities were selected and their coordinates rounded to four decimal places. The city and
+country names shown in the app are the app's own.
